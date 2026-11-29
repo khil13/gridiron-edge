@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { SPOTS, defenseSpots, defenseExtras, rankTone, recentValues } from './matchup.js'
+import { SPOTS, defenseSpots, defenseExtras, rankTone, recentValues, playerAverage } from './matchup.js'
 
 const split = (over = {}) => ({
   QB: { passingYards: 2400, rushingYards: 120 },
@@ -27,6 +27,7 @@ describe('defenseSpots', () => {
     expect(d.spots.map((s) => s.rank)).toEqual([...d.spots.map((s) => s.rank)].sort((a, b) => a - b))
     const rbRec = d.spots.find((s) => s.key === 'RB.receivingYards')
     expect(rbRec.perGame).toBe(44) // 440 over 10 games
+    expect(rbRec.leagueAvg).toBe(44) // the only team in this table
     expect(rbRec.rank).toBe(2)
     expect(d.isPrior).toBe(false)
   })
@@ -102,5 +103,13 @@ describe('recentValues', () => {
     expect(recentValues(recent, 'jahmyr gibbs|RB', 'receptions').map((g) => g.value)).toEqual([0, 0])
     expect(recentValues(recent, 'nobody|WR', 'receptions')).toEqual([])
     expect(recentValues(null, 'x', 'y')).toEqual([])
+  })
+})
+
+describe('playerAverage', () => {
+  it('is the player\'s own per-game number, not the defense\'s', () => {
+    expect(playerAverage({ stats: { games: 10, rushingYards: 447 } }, 'rushingYards')).toEqual({ value: 44.7, games: 10, priorSeason: false })
+    expect(playerAverage({ stats: { games: 0, rushingYards: 0 } }, 'rushingYards')).toBeNull()
+    expect(playerAverage({ stats: { games: 17, receptions: 60 }, statsPriorSeason: true }, 'receptions').priorSeason).toBe(true)
   })
 })

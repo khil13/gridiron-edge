@@ -5,7 +5,7 @@ import { getTeam } from '../data/teams.js'
 import { fetchGameRosters } from '../data/providers/playerData.js'
 import { projectVolume, VOLUME_MARKETS, normPropName, isRuledOut } from '../lib/props.js'
 import { quantileFor } from '../lib/distributions.js'
-import { defenseSpots, defenseExtras, rankTone, recentValues } from '../lib/matchup.js'
+import { defenseSpots, defenseExtras, rankTone, recentValues, playerAverage } from '../lib/matchup.js'
 import { teamRecord } from '../lib/ratings.js'
 import { fmtSpread, ordinal } from '../lib/format.js'
 
@@ -72,9 +72,11 @@ export default function MatchupTab({ game, data }) {
           <DefensePanel defense={game.home} offense={game.away} game={game} data={data} rosters={state.rosters} recent={state.recent} />
           <DefensePanel defense={game.away} offense={game.home} game={game} data={data} rosters={state.rosters} recent={state.recent} />
           <p className="dim" style={{ fontSize: 11, margin: 0, maxWidth: '84ch' }}>
-            Each defense&apos;s five softest spots that have a lead player on the other side. Rank is out of
-            32 by what it allows per game (1st allows the most; for sacks, 1st makes the most); it uses last
-            season&apos;s numbers until a team has played this season. <strong>Projection</strong> is this
+            Each defense&apos;s five softest spots that have a lead player on the other side. <strong>Allows</strong> is
+            what the defense gives up per game to every player at that position combined (all its running backs,
+            say, not just the starter), next to the league average for the same spot; <strong>his average</strong> is
+            the player&apos;s own. Rank is out of 32 by what it allows per game (1st allows the most; for sacks, 1st
+            makes the most); it uses last season&apos;s numbers until a team has played this season. <strong>Projection</strong> is this
             app&apos;s own for that player in this game, with the range the middle half of results falls
             in. <strong>Last 5</strong> is what he actually did in his last five games, newest first.
             {' '}<strong>How much a soft spot matters, measured:</strong> over the last two seasons, lead
@@ -134,7 +136,7 @@ function DefensePanel({ defense, offense, game, data, rosters, recent }) {
       }
     }
     const recentKey = player ? `${normPropName(player.name)}|${player.position === 'FB' ? 'RB' : player.position}` : null
-    rows.push({ spot, player, projection, last5: recentKey ? recentValues(recent, recentKey, spot.stat) : [] })
+    rows.push({ spot, player, projection, average: player ? playerAverage(player, spot.stat) : null, last5: recentKey ? recentValues(recent, recentKey, spot.stat) : [] })
   }
 
   return (
@@ -161,14 +163,15 @@ function DefensePanel({ defense, offense, game, data, rosters, recent }) {
             <thead>
               <tr>
                 <th>Allowed to</th>
-                <th>Per game</th>
+                <th>{defense} allows</th>
                 <th>Player</th>
+                <th>His average</th>
                 <th>Projection</th>
                 <th>Last 5</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ spot, player, projection, last5 }) => (
+              {rows.map(({ spot, player, projection, average, last5 }) => (
                 <tr key={spot.key}>
                   <td data-label="Allowed to">
                     <span className="row gap-2" style={{ flexWrap: 'wrap', minWidth: 0, flex: '1 1 auto' }}>
@@ -177,7 +180,11 @@ function DefensePanel({ defense, offense, game, data, rosters, recent }) {
                       {spot.mattered && <Badge tone="quiet">has mattered</Badge>}
                     </span>
                   </td>
-                  <td className="num" data-label="Per game">{fmtValue(spot.stat, spot.perGame)}</td>
+                  <td className="num" data-label={`${defense} allows`}>
+                    <span style={{ minWidth: 0, flex: '1 1 auto', textAlign: 'right' }} title={`What the ${defTeam.name} defense allows per game to every ${spot.to.replace(/s$/, '')} it faces, combined`}>
+                      {fmtValue(spot.stat, spot.perGame)} <span className="dim">a game to all {spot.to}{spot.leagueAvg != null ? ` · avg ${fmtValue(spot.stat, spot.leagueAvg)}` : ''}</span>
+                    </span>
+                  </td>
                   <td data-label="Player">
                     {player
                       ? (
@@ -187,6 +194,11 @@ function DefensePanel({ defense, offense, game, data, rosters, recent }) {
                           {player.injury && !/active/i.test(player.injury) && <Badge tone="live">{player.injury}</Badge>}
                         </span>
                       )
+                      : <span className="dim">—</span>}
+                  </td>
+                  <td className="num" data-label="His average">
+                    {average
+                      ? <span>{fmtValue(spot.stat, average.value)} <span className="dim">a game{average.priorSeason ? ', last season' : ''}</span></span>
                       : <span className="dim">—</span>}
                   </td>
                   <td className="num" data-label="Projection">
