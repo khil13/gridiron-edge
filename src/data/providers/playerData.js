@@ -362,7 +362,6 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
   // name-matching gap), since neither the current nor the prior wall-clock
   // year existed as a key at all.
   const statsSeason = season ?? PLAYER_STATS_META.latestSeason ?? new Date().getFullYear()
-  let usedPriorSeason = false
   let statsNote = null
 
   // The ESPN roster feed itself sometimes embeds season stats already; the
@@ -381,7 +380,6 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
   // teammate ESPN left completely empty from ever reaching the bundled
   // nflverse data that actually had them. The check belongs per PLAYER.
   const withStatic = async (roster) => {
-    let priorSeason = false
     const players = await Promise.all(roster.players.map(async (p) => {
       const ngs = await staticNgs(p.name, p.position)
       const withNgs = ngs ? { ...p, ngs } : p
@@ -389,14 +387,12 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
       if ((p.stats?.games ?? 0) >= 1) return priorStats ? { ...withNgs, priorStats } : withNgs
       const found = await staticStats(p.name, p.position, statsSeason)
       if (!found) return withNgs
-      if (found.priorSeason) priorSeason = true
       // When last season IS the stats being used, there is nothing earlier
       // bundled to regress toward — priorStats stays off rather than
       // pointing a season's totals back at themselves.
       const base = { ...withNgs, stats: found.stats, tds: found.stats.tds, statsPriorSeason: found.priorSeason }
       return !found.priorSeason && priorStats ? { ...base, priorStats } : base
     }))
-    if (priorSeason) usedPriorSeason = true
     return { ...roster, players }
   }
   ;[home, away] = await Promise.all([withStatic(home), withStatic(away)])
@@ -405,6 +401,15 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
     statsNote = "No player in either roster matched this season's bundled stats snapshot, " +
       'so yardage markets use a positional average instead of real per-game rates.'
   }
+
+  // True only when NOBODY on either roster has a rate from this season —
+  // opening week, really. It used to turn true when any single player fell
+  // back to last season (a backup who hasn't played yet, say), which put a
+  // "Last season" badge over a whole Props tab of this season's numbers.
+  // Each player still carries his own `statsPriorSeason` flag.
+  const rated = [...home.players, ...away.players].filter((p) => (p.stats?.games ?? 0) >= 1)
+  const usedPriorSeason = rated.length > 0 && rated.every((p) => p.statsPriorSeason)
+  const priorSeasonPlayers = rated.filter((p) => p.statsPriorSeason).length
 
   const posted = findPosted(game)
   const players = applyProjectedStarter(
@@ -420,6 +425,7 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
     hasSeasonStats: players.some((p) => (p.stats?.games ?? 0) >= 1),
     statsSeason,
     usedPriorSeason,
+    priorSeasonPlayers,
     statsNote,
     notes: [home.note, away.note].filter(Boolean)
   }

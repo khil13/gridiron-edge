@@ -130,13 +130,19 @@ export const poissonPush = (lambda, line) =>
 /* ---------- Player projections ---------- */
 
 /**
- * The real, official NFL designation for "will not play this game" — not
- * Questionable or Doubtful, which the roster feed's own comment already
- * notes might still suit up. Shared by the touchdown pool (below) and the
- * volume table (PropsTab.jsx) so a ruled-out player is dropped from both
- * the same way, from the same signal.
+ * Whether a player cannot play this game: ruled Out on the injury report,
+ * or on a reserve list (injured reserve, PUP, non-football injury), or
+ * suspended. Questionable and Doubtful players might still suit up, so
+ * they stay in. Shared by the touchdown pool (below), the volume table
+ * (PropsTab.jsx) and the Matchup tab so an unavailable player is dropped
+ * from all of them the same way.
+ *
+ * Injured reserve used to be left in on purpose (only an exact "Out"
+ * matched), which put players who cannot play — Alec Pierce on IR, say —
+ * into the projections with a real-looking line.
  */
-export const isRuledOut = (status) => /^out$/i.test(String(status || '').trim())
+const UNAVAILABLE = /^(out|injured reserve|ir|injured reserve - designated for return|reserve\/injured|physically unable to perform|pup|reserve\/pup|non-football injury|nfi|reserve\/nfi|suspended|reserve\/suspended)$/i
+export const isRuledOut = (status) => UNAVAILABLE.test(String(status || '').trim())
 
 /**
  * Project every listed player's anytime-touchdown probability.

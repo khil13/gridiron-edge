@@ -93,3 +93,21 @@ describe('spotting a quarterback change', () => {
     expect(p.qbOut.home.points).not.toBe(QB_OUT_POINTS)
   })
 })
+
+describe('who counts as the regular starter', () => {
+  it('is whoever started most of the last six games, ties to the more recent', async () => {
+    const { primaryQb } = await import('./gameReplay.js')
+    expect(primaryQb(['Winston', 'Winston', 'McCarthy', 'McCarthy', 'McCarthy', 'McCarthy'])).toBe('McCarthy')
+    expect(primaryQb(['Willis', 'Willis', 'McCord', 'McCord'])).toBe('McCord')
+    expect(primaryQb(['Only'])).toBeNull()
+  })
+  it('does not call a weeks-old change a new one', () => {
+    const model = {
+      fit: { qb: { applied: 0.65 } },
+      regularStarters: { NYG: { name: 'J.J. McCarthy' } },
+      qbRatings: { 'Jameis Winston': { team: 'NYG', rating: 0, seasonPlays: 300 }, 'J.J. McCarthy': { team: 'NYG', rating: -0.09, seasonPlays: 200 } }
+    }
+    const c = quarterbackChanges({ home: 'IND', away: 'NYG' }, { starterQbOut: {} }, model, { away: 'J.J. McCarthy' })
+    expect(c.away).toBeNull()
+  })
+})

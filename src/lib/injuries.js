@@ -31,8 +31,15 @@ export function starterQbOut(team, injuryReport) {
   return injuryReport?.starterQbOut?.[team] ?? null
 }
 
-/** A team's regular starter: its quarterback with the most plays this season. */
+/**
+ * A team's regular starter: whoever started most of its last six games
+ * (game-model.json, the same rule the quarterback fit was built on), or —
+ * for an older model file without that — its quarterback with the most
+ * plays this season.
+ */
 export function regularQb(team, model) {
+  const regular = model?.regularStarters?.[team]
+  if (regular?.name) return { name: regular.name, ...(model.qbRatings?.[regular.name] ?? {}), seasonPlays: model.qbRatings?.[regular.name]?.seasonPlays ?? REGULAR_MIN_PLAYS, fromStarts: true }
   let best = null
   for (const [name, r] of Object.entries(model?.qbRatings ?? {})) {
     if (r.team === team && r.seasonPlays > 0 && (!best || r.seasonPlays > best.seasonPlays)) best = { name, ...r }
@@ -40,7 +47,7 @@ export function regularQb(team, model) {
   return best
 }
 
-/** Plays a regular starter needs this season before a different projected starter counts as a change. */
+/** Without recent starts on file, plays a "regular" needs this season before a different projected starter counts as a change. */
 export const REGULAR_MIN_PLAYS = 150
 
 /**
@@ -60,7 +67,7 @@ export function quarterbackChanges(game, injuryReport, qbModel = null, projected
       change = { name: reported.name, injury: reported.injury ?? null, reason: 'injury-report' }
     } else if (projected && qbModel) {
       const regular = regularQb(team, qbModel)
-      if (regular && regular.name !== projected && regular.seasonPlays >= REGULAR_MIN_PLAYS) {
+      if (regular && regular.name !== projected && (regular.fromStarts || regular.seasonPlays >= REGULAR_MIN_PLAYS)) {
         change = { name: regular.name, injury: null, reason: 'projected-starter' }
       }
     }
