@@ -51,21 +51,29 @@ function defenseSeason(team, source = TEAM_DEFENSE) {
 const round1 = (n) => Math.round(n * 10) / 10
 
 /**
- * Every spot for one defense with its per-game average and league rank
- * (1 = allows the most), softest first.
+ * Every spot for one defense with its per-game average, the league's
+ * average for the same spot, and its league rank (1 = allows the most),
+ * softest first. The per-game number is what the defense allowed to
+ * EVERY player at that position combined — all its running backs, all
+ * its receivers — not what any one player averages.
  *
- * @returns {{ season, isPrior, games, spots: Array<{...spot, perGame, rank}> } | null}
+ * @returns {{ season, isPrior, games, spots: Array<{...spot, perGame, leagueAvg, rank}> } | null}
  */
 export function defenseSpots(team, { source = TEAM_DEFENSE } = {}) {
   const found = defenseSeason(team, source)
   if (!found) return null
   const { data } = found
+  const table = Object.values(source.seasons?.[found.season] ?? {}).filter((t) => t?.games > 0 && t.byPosition)
+  const leagueAvg = (spot) => {
+    const vals = table.map((t) => t.byPosition[spot.position]?.[spot.stat]).map((v, i) => (v == null ? null : v / table[i].games)).filter((v) => v != null)
+    return vals.length ? round1(vals.reduce((s, v) => s + v, 0) / vals.length) : null
+  }
   const spots = SPOTS
     .map((spot) => {
       const total = data.byPosition?.[spot.position]?.[spot.stat]
       const rank = data.ranks?.[spot.key]
       if (total == null || rank == null) return null
-      return { ...spot, perGame: round1(total / data.games), rank }
+      return { ...spot, perGame: round1(total / data.games), leagueAvg: leagueAvg(spot), rank }
     })
     .filter(Boolean)
     .sort((a, b) => a.rank - b.rank || b.perGame - a.perGame)
@@ -121,6 +129,14 @@ export function rankTone(rank, goodForOffenseWhen = 'high') {
   if (!high && !low) return null
   const favoursOffense = goodForOffenseWhen === 'high' ? high : low
   return favoursOffense ? 'pos' : 'neg'
+}
+
+/** A player's own season average for one stat, or null with no games on record. */
+export function playerAverage(player, stat) {
+  const games = player?.stats?.games ?? 0
+  const total = player?.stats?.[stat]
+  if (!games || total == null) return null
+  return { value: round1(total / games), games, priorSeason: !!player.statsPriorSeason }
 }
 
 /** A player's last few real values of one stat from player-recent.json, newest first. */
