@@ -70,14 +70,7 @@ export function replayModel(games, { settings = DEFAULT_SETTINGS } = {}) {
       { [g.home]: { elo: h.elo, ppg: h.ppg, papg: h.papg }, [g.away]: { elo: a.elo, ppg: a.ppg, papg: a.papg } },
       settings
     )
-    const primary = (t) => {
-      if (t.starts.length < 2) return null
-      const counts = new Map()
-      for (const q of t.starts) counts.set(q, (counts.get(q) ?? 0) + 1)
-      let best = null
-      for (const q of t.starts) if (!best || counts.get(q) > counts.get(best)) best = q
-      return best
-    }
+    const primary = (t) => primaryQb(t.starts)
 
     records.push({
       season: g.season,
@@ -127,6 +120,24 @@ export function replayModel(games, { settings = DEFAULT_SETTINGS } = {}) {
     }
   }
   return records
+}
+
+/**
+ * A team's regular quarterback from its recent starters (oldest first):
+ * whoever started the most of them, ties going to the more recent. The
+ * same rule decides "regular" in the replay the quarterback fit is built
+ * on and in the live app, so a change means the same thing in both.
+ */
+export function primaryQb(starts) {
+  if (!starts || starts.length < 2) return null
+  const counts = new Map()
+  for (const q of starts) counts.set(q, (counts.get(q) ?? 0) + 1)
+  let best = null
+  for (let i = starts.length - 1; i >= 0; i--) {
+    const q = starts[i]
+    if (!best || counts.get(q) > counts.get(best)) best = q
+  }
+  return best
 }
 
 /** Whether a side started someone other than its regular quarterback. */

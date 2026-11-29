@@ -316,11 +316,20 @@ const NGS_ROWS = [
  * pulled in to build the props above.
  */
 function PlayerCompare({ rosters, game }) {
+  // Only players who can play, and each side opens on its most productive
+  // skill player (rushing plus receiving yards a game) rather than whoever
+  // sorts first alphabetically, which put an injured-reserve receiver up front.
   const skillPlayers = useMemo(
-    () => [...rosters.players].sort((a, b) => a.name.localeCompare(b.name)),
+    () => rosters.players.filter((p) => !isRuledOut(p.injury)).sort((a, b) => a.name.localeCompare(b.name)),
     [rosters.players]
   )
-  const byTeam = (team) => skillPlayers.find((p) => p.team === team) ?? skillPlayers[0]
+  const yardsPerGame = (p) => {
+    const g = p.stats?.games ?? 0
+    return g ? ((p.stats.receivingYards ?? 0) + (p.stats.rushingYards ?? 0)) / g : -1
+  }
+  const byTeam = (team) =>
+    [...skillPlayers].filter((p) => p.team === team).sort((x, y) => yardsPerGame(y) - yardsPerGame(x))[0] ??
+    skillPlayers[0]
 
   const [aId, setAId] = useState(() => byTeam(game.home)?.id ?? null)
   const [bId, setBId] = useState(() => byTeam(game.away)?.id ?? null)
@@ -400,7 +409,9 @@ function PlayerCompare({ rosters, game }) {
           )}
           <p className="dim" style={{ fontSize: 11, marginTop: 'var(--s3)', marginBottom: 0 }}>
             {a.name} vs {b.name}, {a.stats?.games ?? 0} and {b.stats?.games ?? 0} games respectively
-            {rosters.usedPriorSeason ? ` (${rosters.statsSeason} rates — no games played yet this season)` : ''}.
+            {a.statsPriorSeason || b.statsPriorSeason
+              ? ` (${[a, b].filter((p) => p.statsPriorSeason).map((p) => p.name).join(' and ')}: last season's numbers — no games this season yet)`
+              : ''}.
           </p>
         </div>
       )}
@@ -790,7 +801,7 @@ function Volume({ analysis, entered, onPrice }) {
                     </span>
                   </td>
                   <td className="num dim" data-label="Rate">
-                    <span>{v.synthetic ? `${v.perGame}/g league avg` : `${v.perGame}/g over ${v.games}`}</span>
+                    <span>{v.synthetic ? `${v.perGame}/g league avg` : `${v.perGame}/g over ${v.games}${v.player.statsPriorSeason ? ' last season' : ''}`}</span>
                     {v.shrinkage && v.shrinkage.weight < 0.9 && (
                       <div
                         style={{ fontSize: 10, marginTop: 2 }}

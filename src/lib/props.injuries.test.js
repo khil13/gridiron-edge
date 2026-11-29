@@ -14,8 +14,16 @@ describe('isRuledOut', () => {
     expect(isRuledOut('Active')).toBe(false)
   })
 
-  it('does not match an inactive-roster status that happens to contain other words', () => {
-    expect(isRuledOut('Injured Reserve')).toBe(false)
+  it('treats reserve lists and suspensions as unable to play', () => {
+    expect(isRuledOut('Injured Reserve')).toBe(true)
+    expect(isRuledOut('injured reserve')).toBe(true)
+    expect(isRuledOut('Physically Unable to Perform')).toBe(true)
+    expect(isRuledOut('Suspended')).toBe(true)
+  })
+
+  it('does not match a status that only contains one of those words', () => {
+    expect(isRuledOut('Out of practice: rest')).toBe(false)
+    expect(isRuledOut('Day-To-Day')).toBe(false)
   })
 
   it('handles missing input', () => {

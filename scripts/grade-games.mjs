@@ -32,7 +32,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GAMES_URL, GAME_COLUMNS, playerWeekUrl, fetchCSV, requireColumns, toGame, team, num } from './lib/nflverse.mjs'
-import { replayModel, gradeAgainstLines, ols, qbChanged } from '../src/lib/gameReplay.js'
+import { replayModel, gradeAgainstLines, ols, qbChanged, primaryQb, PRIMARY_QB_WINDOW } from '../src/lib/gameReplay.js'
 import { QB_RATING, qbRating, qbDropPoints } from '../src/lib/qbValue.js'
 import { isDivisional, pairKey, meetings, pairSignal, teamDivisionForm, divisionalAdjustment, shrink } from '../src/lib/divisional.js'
 
@@ -233,6 +233,20 @@ async function main() {
     }
   }
 
+  // Each team's regular starter right now, by the same rule the replay
+  // used: most starts in its last PRIMARY_QB_WINDOW games.
+  const regularStarters = {}
+  for (const t of new Set(finished.flatMap((g) => [g.home, g.away]))) {
+    const starts = finished
+      .filter((g) => (g.home === t || g.away === t) && g.season >= season - 1)
+      .sort((a, b) => (a.date < b.date ? -1 : 1))
+      .map((g) => (g.home === t ? g.homeQb : g.awayQb))
+      .filter(Boolean)
+      .slice(-PRIMARY_QB_WINDOW)
+    const name = primaryQb(starts)
+    if (name) regularStarters[t] = { name, lastStarts: starts }
+  }
+
   const payload = {
     generatedAt: new Date().toISOString(),
     source: 'nflverse/nfldata games.csv and nflverse weekly player stats',
@@ -241,6 +255,7 @@ async function main() {
     fit: { qb: qbFit, weather: weatherFit },
     windAngle,
     grading,
+    regularStarters,
     qbRatings
   }
   mkdirSync(dirname(OUT), { recursive: true })
