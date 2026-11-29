@@ -2,10 +2,10 @@ import { useState, useMemo } from 'react'
 import TeamMark from '../components/TeamMark.jsx'
 import { Segmented, Badge } from '../components/Controls.jsx'
 import { StatBar } from '../components/Charts.jsx'
-import { SEASON_2025, recordOf } from '../data/season2025.js'
+import { SEASON_2025 } from '../data/season2025.js'
 import { TEAMS, getTeam, DIVISIONS, CONFERENCES } from '../data/teams.js'
 import { fmtSigned, fmtPct, fmtRecord, tint } from '../lib/format.js'
-import { movers } from '../lib/ratings.js'
+import { movers, teamRecord } from '../lib/ratings.js'
 import { href } from '../lib/router.js'
 import { useStore } from '../lib/store.jsx'
 import { projectGame } from '../lib/model.js'
@@ -34,6 +34,11 @@ export default function TeamsView({ data, initialView }) {
     initialView === 'power' ? 'power' : initialView === 'compare' ? 'compare' : 'standings'
   )
   const [conf, setConf] = useState('AFC')
+  // This season's standings once any game has been replayed into the
+  // ratings; last season's final table stays one tap away.
+  const hasCurrent = (data.ratingsState?.applied ?? 0) > 0
+  const [standingsSeason, setStandingsSeason] = useState('current')
+  const showCurrent = hasCurrent && standingsSeason === 'current'
 
   return (
     <div className="page">
@@ -41,7 +46,9 @@ export default function TeamsView({ data, initialView }) {
         <div>
           <div className="eyebrow">
             {view === 'standings'
-              ? `2025 final · ${SEASON_2025.champion} won Super Bowl LX`
+              ? showCurrent
+                ? `${data.season ?? ''} standings · ${data.ratingsState.applied} games played`
+                : `2025 final · ${SEASON_2025.champion} won Super Bowl LX`
               : view === 'compare'
                 ? 'Head to head'
                 : data.ratingsState?.applied
@@ -61,6 +68,14 @@ export default function TeamsView({ data, initialView }) {
               { value: 'compare', label: 'Compare' }
             ]}
           />
+          {view === 'standings' && hasCurrent && (
+            <Segmented
+              label="Season"
+              value={standingsSeason}
+              onChange={setStandingsSeason}
+              options={[{ value: 'current', label: String(data.season ?? 'This season') }, { value: 'last', label: '2025' }]}
+            />
+          )}
           {view === 'standings' && (
             <Segmented
               label="Conference"
@@ -72,9 +87,76 @@ export default function TeamsView({ data, initialView }) {
         </div>
       </header>
 
-      {view === 'standings' ? <Standings conf={conf} data={data} />
+      {view === 'standings' ? (showCurrent ? <CurrentStandings conf={conf} data={data} /> : <Standings conf={conf} data={data} />)
         : view === 'power' ? <Power data={data} />
         : <Compare data={data} />}
+    </div>
+  )
+}
+
+/* ---------- Standings: this season, by division ---------- */
+
+/**
+ * This season's records, from the same replay of finished games the
+ * ratings are built on (ratings.js applyResults), so the standings, the
+ * Card and every game page agree.
+ */
+function CurrentStandings({ conf, data }) {
+  const teams = Object.keys(TEAMS)
+    .map((abbr) => ({ abbr, team: getTeam(abbr), rating: data.ratings[abbr] }))
+    .filter((row) => row.team.conference === conf && row.rating)
+  const pct = (r) => {
+    const g = (r.w ?? 0) + (r.l ?? 0) + (r.t ?? 0)
+    return g ? ((r.w ?? 0) + 0.5 * (r.t ?? 0)) / g : 0
+  }
+  const byRecord = (a, b) => pct(b.rating) - pct(a.rating) ||
+    ((b.rating.pointsFor ?? 0) - (b.rating.pointsAgainst ?? 0)) - ((a.rating.pointsFor ?? 0) - (a.rating.pointsAgainst ?? 0))
+
+  return (
+    <div style={{ display: 'grid', gap: 'var(--s4)', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))' }}>
+      {DIVISIONS.map((div) => (
+        <section className="panel" key={div}>
+          <div className="panel-head">
+            <h2 style={{ fontSize: 'var(--t-base)' }}>{conf} {div}</h2>
+            <span className="eyebrow">Current rating</span>
+          </div>
+          <div className="tbl-scroll">
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Team</th><th>W</th><th>L</th>
+                  <th className="hide-sm">PCT</th>
+                  <th className="hide-sm">Diff</th>
+                  <th>Rating</th><th>vs Avg</th>
+                </tr>
+              </thead>
+              <tbody>
+                {teams.filter((t) => t.team.division === div).sort(byRecord).map((r) => {
+                  const diff = (r.rating.pointsFor ?? 0) - (r.rating.pointsAgainst ?? 0)
+                  return (
+                    <tr key={r.abbr}>
+                      <td>
+                        <a className="row gap-3" href={href(`team/${r.abbr}`)}>
+                          <TeamMark abbr={r.abbr} size={20} />
+                          <span className="team-name truncate">
+                            <span className="team-location-sm">{r.team.location} </span>{r.team.name}
+                          </span>
+                        </a>
+                      </td>
+                      <td className="num">{r.rating.w ?? 0}</td>
+                      <td className="num">{(r.rating.l ?? 0)}{r.rating.t ? <span className="dim">-{r.rating.t}</span> : null}</td>
+                      <td className="num dim hide-sm">{pct(r.rating).toFixed(3).replace(/^0/, '')}</td>
+                      <td className={`num hide-sm ${diff > 0 ? 'pos' : diff < 0 ? 'neg' : 'dim'}`}>{diff > 0 ? '+' : ''}{diff}</td>
+                      <td className="num">{Math.round(r.rating.elo)}</td>
+                      <td className={`num ${r.rating.pointsVsAverage > 0 ? 'pos' : 'neg'}`}>{fmtSigned(r.rating.pointsVsAverage)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
     </div>
   )
 }
@@ -299,8 +381,8 @@ function Compare({ data }) {
   const ratingB = data.ratings[teamB]
   const effA = data.efficiencyTable?.[teamA]
   const effB = data.efficiencyTable?.[teamB]
-  const recA = recordOf(teamA)
-  const recB = recordOf(teamB)
+  const recA = teamRecord(ratingA, data.ratingsState?.applied)
+  const recB = teamRecord(ratingB, data.ratingsState?.applied)
 
   const matchup = useMemo(() => {
     const homeAbbr = site === 'b' ? teamB : teamA
@@ -349,14 +431,14 @@ function Compare({ data }) {
             <TeamMark abbr={teamA} size={28} />
             <span>
               <span className="team-name" style={{ display: 'block' }}>{a.full}</span>
-              {recA && <span className="dim mono" style={{ fontSize: 11 }}>{recA.w}-{recA.l} · {recA.result}</span>}
+              {recA && <span className="dim mono" style={{ fontSize: 11 }}>{recA.text}{recA.lastSeason ? ' last season' : ''}</span>}
             </span>
           </a>
           <a href={href(`team/${teamB}`)} className="row gap-3" style={{ flexDirection: 'row-reverse', textAlign: 'right' }}>
             <TeamMark abbr={teamB} size={28} />
             <span>
               <span className="team-name" style={{ display: 'block' }}>{b.full}</span>
-              {recB && <span className="dim mono" style={{ fontSize: 11 }}>{recB.w}-{recB.l} · {recB.result}</span>}
+              {recB && <span className="dim mono" style={{ fontSize: 11 }}>{recB.text}{recB.lastSeason ? ' last season' : ''}</span>}
             </span>
           </a>
         </div>

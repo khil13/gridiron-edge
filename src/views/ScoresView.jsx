@@ -4,6 +4,7 @@ import { Tabs, Empty, Badge } from '../components/Controls.jsx'
 import { fmtDay, dayKey, relativeDay, fmtOdds } from '../lib/format.js'
 import { getTeam } from '../data/teams.js'
 import { href } from '../lib/router.js'
+import { teamRecord } from '../lib/ratings.js'
 
 /**
  * The front page. Games first, always — the analytics live one tap deeper.
@@ -168,7 +169,7 @@ export default function ScoresView({ data }) {
             <span className="dim mono" style={{ fontSize: 11 }}>{games.length} game{games.length === 1 ? '' : 's'}</span>
           </div>
           <div className="card-grid">
-            {games.map((g) => <GameCard key={g.id} game={g} />)}
+            {games.map((g) => <GameCard key={g.id} game={g} recordOf={(abbr) => teamRecord(data.ratings?.[abbr], data.ratingsState?.applied)} />)}
           </div>
         </section>
       ))}
