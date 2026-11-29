@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { loadSlate, dataMode, REFRESH_MS } from '../data/provider.js'
 import { fetchGameSummary, fetchSeasonResults } from '../data/providers/espnProvider.js'
-import { fetchGameWeather } from '../data/providers/weatherProvider.js'
+import { fetchGameWeather, fetchForecastsBatch } from '../data/providers/weatherProvider.js'
 import { stadiumFor } from '../data/stadiums.js'
 import { applyResults, restDaysFor } from './ratings.js'
 import { load, save } from './storage.js'
@@ -19,6 +19,8 @@ import { simulateGame } from './simulation.js'
 import { confidenceFor } from './confidence.js'
 import { applyInjuryAdjustment } from './injuries.js'
 import { applyDivisionalAdjustment } from './divisional.js'
+import { applyWeatherAdjustment } from './weatherAdjust.js'
+import { findPosted } from '../data/postedMarkets.js'
 import { recordSnapshot, getHistory } from './priceHistory.js'
 import { computeEdges, consensusPlays } from './edges.js'
 import { useStore } from './store.jsx'
@@ -26,6 +28,7 @@ import ratingsFile from '../data/generated/ratings.json'
 import teamEfficiencyFile from '../data/generated/team-efficiency.json'
 import injuryReportFile from '../data/generated/injury-report.json'
 import divisionModelFile from '../data/generated/division-model.json'
+import gameModelFile from '../data/generated/game-model.json'
 
 export function useSlate(oddsKey) {
   const [state, setState] = useState({ loading: true, games: [], warnings: [], source: 'bundled', label: '' })
@@ -81,6 +84,7 @@ export function useDataset() {
       : 0
 
   const current = useCurrentRatings(ratingsFile.ratings, settings, slate.source, season, throughWeek)
+  const slateWeather = useSlateWeather(slate.games)
 
   // A real price is only ever a snapshot of right now (see priceHistory.js) —
   // recording it is a side effect, so it happens here in an effect, not in
@@ -174,11 +178,23 @@ export function useDataset() {
       // history earns (divisional.js): fitted walk-forward against closing
       // lines, shrunk for uncertainty and capped at 1.5 points, so it can
       // never outweigh this season's ratings, injuries or a QB change.
-      const projection = applyDivisionalAdjustment(
+      //
+      // The quarterback shift is sized by who is out and who replaces him
+      // (qbValue.js), and the total then takes the measured roof and wind
+      // effects (weatherAdjust.js) from the forecast at the home stadium.
+      const posted = findPosted(game)
+      const projectedStarters = posted ? { home: posted.homeQb, away: posted.awayQb } : null
+      const stadium = game.neutral ? null : stadiumFor(game.home)
+      const projection = applyWeatherAdjustment(
         game,
-        applyInjuryAdjustment(game, project(game), injuryReportFile, settings),
-        divisionModelFile,
-        settings
+        applyDivisionalAdjustment(
+          game,
+          applyInjuryAdjustment(game, project(game), injuryReportFile, settings, { qbModel: gameModelFile, projectedStarters }),
+          divisionModelFile,
+          settings
+        ),
+        { roof: stadium?.roof ?? null, windMph: slateWeather[game.id]?.windMph ?? null },
+        gameModelFile.fit?.weather
       )
       const epaProjection = projectEpa(game)
       const modelAgreement = combineProjections(projection, epaProjection, settings)
@@ -226,6 +242,10 @@ export function useDataset() {
       efficiencyTable,
       board,
       simulatedPrices: !slate.markets,
+      // 'odds-api' (live, every book), 'nflverse' (one posted consensus line,
+      // refreshed daily) or 'simulated' (generated, labeled as such).
+      pricesSource: slate.markets ? (slate.oddsMeta?.source ?? 'odds-api') : 'simulated',
+      gameModel: gameModelFile,
       oddsMeta: slate.oddsMeta ?? null,
       dataMode,
       // This season's real finished games (not the bundled 2025 sample) —
@@ -236,7 +256,7 @@ export function useDataset() {
       season
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- historyTick isn't read directly; it forces this memo to re-run getHistory() after a new real snapshot lands.
-  }, [slate, settings, current, historyTick])
+  }, [slate, settings, current, historyTick, slateWeather])
 }
 
 /**
@@ -288,6 +308,60 @@ export function useGameSummary(game, source) {
 }
 
 /**
+ * Kickoff forecasts for every outdoor or retractable-roof game on the slate
+ * in the next week, for the weather adjustment to totals. One batched
+ * request to Open-Meteo (free, no key) for the whole slate, cached for three
+ * hours and shared with the game page; a game with no forecast simply gets
+ * no wind adjustment.
+ */
+const slateWeatherCache = new Map()
+const WEATHER_TTL_MS = 3 * 3600e3
+export function useSlateWeather(games) {
+  const [map, setMap] = useState({})
+  const key = (games ?? []).map((g) => `${g.id}:${g.kickoff}:${g.status}`).join('|')
+
+  useEffect(() => {
+    let alive = true
+    const now = Date.now()
+    const wanted = (games ?? []).filter((g) => {
+      if (g.neutral || g.status === 'final' || !g.kickoff) return false
+      const roof = stadiumFor(g.home)?.roof
+      if (!roof || roof === 'dome') return false
+      const t = new Date(g.kickoff).getTime()
+      return t > now - 6 * 3600e3 && t < now + 7 * 86400e3
+    })
+    const fresh = {}
+    const toFetch = []
+    for (const g of wanted) {
+      const hit = slateWeatherCache.get(`${g.id}:${g.kickoff}`)
+      if (hit && now - hit.at < WEATHER_TTL_MS) fresh[g.id] = hit.weather
+      else toFetch.push(g)
+    }
+    setMap(fresh)
+    if (!toFetch.length) return () => { alive = false }
+    const spots = toFetch.map((g) => {
+      const st = stadiumFor(g.home)
+      return { key: `${g.id}:${g.kickoff}`, id: g.id, lat: st.lat, lon: st.lon, kickoff: g.kickoff }
+    })
+    fetchForecastsBatch(spots)
+      .then((byKey) => {
+        const got = {}
+        for (const sp of spots) {
+          const weather = byKey[sp.key] ?? null
+          slateWeatherCache.set(sp.key, { at: Date.now(), weather })
+          if (weather) got[sp.id] = weather
+        }
+        if (alive) setMap((m) => ({ ...m, ...got }))
+      })
+      .catch(() => { /* no forecast: no wind adjustment, nothing invented */ })
+    return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` captures every field read from games
+  }, [key])
+
+  return map
+}
+
+/**
  * Real forecast for a game's venue, fetched lazily when a game page opens.
  *
  * Skipped entirely for a dome (weather is never a factor there) and for a
@@ -306,6 +380,13 @@ export function useGameWeather(game) {
   useEffect(() => {
     if (!eligible) {
       setState({ loading: false, weather: null, error: null })
+      return
+    }
+
+    // Already fetched with the rest of the slate: reuse it rather than ask again.
+    const shared = slateWeatherCache.get(`${game.id}:${game.kickoff}`)
+    if (shared?.weather && Date.now() - shared.at < WEATHER_TTL_MS) {
+      setState({ loading: false, weather: shared.weather, error: null })
       return
     }
 

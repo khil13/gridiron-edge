@@ -48,11 +48,20 @@ jobs:
         continue-on-error: true
         run: npm run prop-accuracy
 
+      # Replay the game model against closing lines, refit the quarterback
+      # and weather adjustments, and re-rate every quarterback
+      # (scripts/grade-games.mjs). Same rule as above: allowed to fail
+      # without blocking the commit, then turns the run red.
+      - name: Grade the game model
+        id: games
+        continue-on-error: true
+        run: npm run game-model
+
       - name: Commit if the snapshot changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/player-stats.json src/data/generated/player-stats-meta.json src/data/generated/team-defense.json src/data/generated/player-ngs.json src/data/generated/player-recent.json src/data/generated/prop-accuracy.json"
+          FILES="src/data/generated/player-stats.json src/data/generated/player-stats-meta.json src/data/generated/team-defense.json src/data/generated/player-ngs.json src/data/generated/player-recent.json src/data/generated/prop-accuracy.json src/data/generated/game-model.json"
           if git diff --quiet -- $FILES; then
             echo "No change in player stats, team defense, NGS or the projection record this run."
             exit 0
@@ -70,7 +79,8 @@ jobs:
           gh workflow run deploy.yml --ref main
 
       - name: Fail the run if grading failed
-        if: steps.grade.outcome == 'failure'
+        if: steps.grade.outcome == 'failure' || steps.games.outcome == 'failure'
         run: |
-          echo "::error::npm run prop-accuracy failed — the projection track record was not refreshed."
+          [ "${{ steps.grade.outcome }}" = failure ] && echo "::error::npm run prop-accuracy failed — the projection track record was not refreshed."
+          [ "${{ steps.games.outcome }}" = failure ] && echo "::error::npm run game-model failed — the game model's fit and track record were not refreshed."
           exit 1

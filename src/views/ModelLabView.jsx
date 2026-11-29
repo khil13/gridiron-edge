@@ -110,17 +110,28 @@ export default function ModelLabView({ data }) {
           <div>
             <div className="eyebrow">Sportsbook prices</div>
             <h2 style={{ fontSize: 'var(--t-lg)', marginTop: 4 }}>
-              {data.simulatedPrices ? 'Using simulated prices' : 'Live prices connected'}
+              {data.pricesSource === 'simulated' ? 'Using simulated prices' : data.pricesSource === 'nflverse' ? 'Using posted lines (nflverse)' : 'Live prices connected'}
             </h2>
           </div>
-          {data.simulatedPrices
+          {data.pricesSource === 'simulated'
             ? <Badge tone="quiet">Simulated</Badge>
+            : data.pricesSource === 'nflverse' ? <Badge tone="quiet">Posted lines</Badge>
             : <Badge tone="edge">Live</Badge>}
         </div>
 
         <div style={{ padding: 'var(--s4)' }}>
           <p className="dim" style={{ fontSize: 12, marginTop: 0, maxWidth: '75ch' }}>
-            {data.simulatedPrices ? (
+            {data.pricesSource === 'nflverse' ? (
+              <>
+                No odds key is set, so every EV and edge is computed against the real lines nflverse posts
+                for upcoming games ({data.oddsMeta?.matched ?? 0} on this slate), refreshed daily: one consensus
+                price per game, not every book, and not live. Games without a posted line yet have no prices.
+                A free key from{' '}
+                <a href="https://the-odds-api.com" target="_blank" rel="noreferrer"
+                   style={{ color: 'var(--gold)' }}>the-odds-api.com</a>{' '}
+                adds live prices from every book.
+              </>
+            ) : data.simulatedPrices ? (
               <>
                 Every EV, stake and edge in this app is currently computed against prices
                 the app generated itself. They are coherent, but they are not real, so the

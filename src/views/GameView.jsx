@@ -5,7 +5,7 @@ import { WinProbChart, Sparkline, ProbBar, StatBar, Histogram } from '../compone
 import { Tabs, Badge, Empty } from '../components/Controls.jsx'
 import { IconBack } from '../components/Icons.jsx'
 import { getTeam } from '../data/teams.js'
-import { recordOf } from '../data/season2025.js'
+import { teamRecord } from '../lib/ratings.js'
 import { useStore } from '../lib/store.jsx'
 import { useGameSummary, useGameWeather } from '../lib/useDataset.js'
 import { travelMilesFor } from '../data/stadiums.js'
@@ -17,7 +17,6 @@ import DivisionalTab from './DivisionalTab.jsx'
 import { isDivisional } from '../lib/divisional.js'
 import { toSlipLeg } from '../lib/edges.js'
 import { winProbabilityPath, liveWinProbability } from '../lib/model.js'
-import { QB_OUT_POINTS } from '../lib/injuries.js'
 import {
   fmtOdds, fmtSpread, fmtPct, fmtSigned, fmtKickoff, fmtDay, fmtTime, fmtMoney, readable
 } from '../lib/format.js'
@@ -81,7 +80,7 @@ export default function GameView({ game, data }) {
         </div>
 
         <div className="row spread-between gap-4 gh-grid">
-          <Side team={away} score={game.awayScore} show={isFinal || isLive} align="left" />
+          <Side team={away} score={game.awayScore} show={isFinal || isLive} align="left" record={teamRecord(data.ratings?.[away.abbr], data.ratingsState?.applied)} />
           <div className="gh-middle" style={{ textAlign: 'center', flex: '0 0 auto' }}>
             <div className="eyebrow row gap-2" style={{ justifyContent: 'center' }}>
               {isLive && <span className="live-dot" />}
@@ -95,7 +94,7 @@ export default function GameView({ game, data }) {
                   : fmtTime(game.kickoff)}
             </div>
           </div>
-          <Side team={home} score={game.homeScore} show={isFinal || isLive} align="right" />
+          <Side team={home} score={game.homeScore} show={isFinal || isLive} align="right" record={teamRecord(data.ratings?.[home.abbr], data.ratingsState?.applied)} />
         </div>
 
         {proj && (
@@ -119,10 +118,10 @@ export default function GameView({ game, data }) {
             />
             {(proj.qbOut?.home || proj.qbOut?.away) && (
               <p className="dim" style={{ fontSize: 11, marginBottom: 0, marginTop: 6 }}>
-                {proj.qbOut.home && `${home.abbr}'s starting QB (${proj.qbOut.home.name}) is Out.`}
-                {proj.qbOut.home && proj.qbOut.away && ' '}
-                {proj.qbOut.away && `${away.abbr}'s starting QB (${proj.qbOut.away.name}) is Out.`}
-                {' '}The number above is adjusted for it — see the Model tab for how much.
+                {[['home', home.abbr], ['away', away.abbr]].map(([side, abbr]) => proj.qbOut[side] && (
+                  <span key={side}>{qbChangeText(abbr, proj.qbOut[side])} </span>
+                ))}
+                The number above is adjusted for it — see the Model tab for how much.
               </p>
             )}
             {live?.redZonePossession && (
@@ -175,8 +174,7 @@ const tintOf = (hex) => {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, 0.18)`
 }
 
-function Side({ team, score, show, align }) {
-  const rec = recordOf(team.abbr)
+function Side({ team, score, show, align, record }) {
   return (
     <a
       href={href(`team/${team.abbr}`)}
@@ -194,7 +192,7 @@ function Side({ team, score, show, align }) {
         <div className="gh-name" style={{ minWidth: 0 }}>
           <div className="eyebrow truncate">{team.location}</div>
           <h1 style={{ fontSize: 'var(--t-xl)' }} className="truncate">{team.name}</h1>
-          {rec && <div className="mono dim" style={{ fontSize: 11 }}>{rec.w}-{rec.l} in 2025</div>}
+          {record && <div className="mono dim" style={{ fontSize: 11 }}>{record.text}{record.lastSeason ? ' last season' : ''}</div>}
         </div>
         {show && <div className="team-score gh-score">{score}</div>}
       </div>
@@ -301,6 +299,8 @@ function Overview({ game, path, data }) {
             </div>
             {game.market.simulated ? (
               <Badge tone="quiet">Simulated</Badge>
+            ) : game.market.source === 'nflverse' ? (
+              <Badge tone="quiet">Posted line</Badge>
             ) : (
               <Badge tone="edge">Observed live</Badge>
             )}
@@ -365,6 +365,7 @@ function OddsTab({ game }) {
             <h2 style={{ fontSize: 'var(--t-lg)', marginTop: 4 }}>Odds comparison</h2>
           </div>
           {game.market.simulated && <Badge tone="quiet">Simulated prices</Badge>}
+          {game.market.source === 'nflverse' && <Badge tone="quiet">Posted line · nflverse, refreshed daily</Badge>}
         </div>
         <div className="tbl-scroll">
           <table className="tbl responsive">
@@ -399,7 +400,9 @@ function OddsTab({ game }) {
                     </Cell>
                   </td>
                   <td className="num" data-label="Total">
-                    <span>{b.total.line} <span className="dim">o{fmtOdds(b.total.over)}/u{fmtOdds(b.total.under)}</span></span>
+                    {b.total
+                      ? <span>{b.total.line} <span className="dim">o{fmtOdds(b.total.over)}/u{fmtOdds(b.total.under)}</span></span>
+                      : <span className="dim">not posted</span>}
                   </td>
                   <td className="num" data-label={`${game.away} ML`}><Cell best={b.moneyline.away === bestMlAway}>{fmtOdds(b.moneyline.away)}</Cell></td>
                   <td className="num" data-label={`${game.home} ML`}><Cell best={b.moneyline.home === bestMlHome}>{fmtOdds(b.moneyline.home)}</Cell></td>
@@ -457,8 +460,17 @@ function OddsTab({ game }) {
 
 const Cell = ({ best, children }) => (best ? <span className="best-price">{children}</span> : <span>{children}</span>)
 
+/** One sentence on a quarterback change: who, why, and who replaces him. */
+function qbChangeText(abbr, c) {
+  const why = c.reason === 'projected-starter'
+    ? `is not listed as this game's starter${c.backup ? ` (nflverse projects ${c.backup})` : ''}`
+    : `is Out${c.injury ? ` (${c.injury})` : ''}${c.backup ? `; ${c.backup} is the likely replacement` : ''}`
+  return `${abbr}'s regular starter ${c.name} ${why}.`
+}
+
 function holdOf(book) {
   const p = (a) => (a > 0 ? 100 / (a + 100) : Math.abs(a) / (Math.abs(a) + 100))
+  if (book.spread.home.price == null || book.spread.away.price == null) return '—'
   return `${((p(book.spread.home.price) + p(book.spread.away.price) - 1) * 100).toFixed(1)}%`
 }
 
@@ -490,12 +502,25 @@ function ModelTab({ game, data }) {
     ],
     weatherRow({ roof, weather, loading: weatherLoading, error: weatherError }),
     (proj.qbOut?.home || proj.qbOut?.away) && [
-      'Starting QB out',
-      fmtSigned((proj.qbOut.away ? QB_OUT_POINTS : 0) - (proj.qbOut.home ? QB_OUT_POINTS : 0)),
-      [
-        proj.qbOut.home && `${game.home}: ${proj.qbOut.home.name}${proj.qbOut.home.injury ? ` (${proj.qbOut.home.injury})` : ''}`,
-        proj.qbOut.away && `${game.away}: ${proj.qbOut.away.name}${proj.qbOut.away.injury ? ` (${proj.qbOut.away.injury})` : ''}`
-      ].filter(Boolean).join(' · ') + ` — a fixed ${QB_OUT_POINTS}-point estimate, not a player-specific one`
+      'Quarterback change',
+      fmtSigned((proj.qbOut.away?.points ?? 0) - (proj.qbOut.home?.points ?? 0)),
+      [['home', game.home], ['away', game.away]]
+        .filter(([side]) => proj.qbOut[side])
+        .map(([side, abbr]) => {
+          const c = proj.qbOut[side]
+          return `${abbr}: ${c.name} → ${c.backup ?? 'unknown backup'}, ${c.points} pts${c.basis === 'flat' ? ' (no rating for him; flat estimate)' : ''}`
+        })
+        .join(' · ') + ' — sized by both quarterbacks\' expected points added per play, scaled by a factor fitted on every QB change since 2010'
+    ],
+    proj.divisional && [
+      'Division game',
+      `${fmtSigned(proj.divisional.marginShift, 2)} / ${fmtSigned(proj.divisional.totalShift, 2)}`,
+      `Margin / total shift from divisional history, measured against closing lines and capped — see the Divisional History tab`
+    ],
+    proj.weather && [
+      'Roof and wind',
+      fmtSigned(proj.weather.totalShift, 1),
+      `On the total: ${proj.weather.parts.map((p) => `${p.label} ${fmtSigned(p.points, 1)}`).join(' · ')} — measured on every game since 2008`
     ],
     proj.shrunk && ['Preseason shrink', `×${(1 - settings.preseasonShrink).toFixed(2)}`, 'Starters play limited snaps'],
     ['Projected margin', fmtSigned(proj.margin), `${game.home} perspective`],

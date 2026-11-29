@@ -23,9 +23,11 @@ export default function App() {
   const route = useRoute()
   const data = useDataset()
 
-  const footNote = data.simulatedPrices
+  const footNote = data.pricesSource === 'simulated'
     ? 'Records, schedule and results are real; sportsbook prices in this build are simulated.'
-    : 'Prices are live from your configured sportsbook feed.'
+    : data.pricesSource === 'nflverse'
+      ? 'Records, schedule, results and lines are real; lines are the ones nflverse posts for upcoming games, refreshed daily.'
+      : 'Prices are live from your configured sportsbook feed.'
 
   return (
     <ErrorBoundary>

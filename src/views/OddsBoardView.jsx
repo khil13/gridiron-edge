@@ -5,6 +5,7 @@ import { useStore } from '../lib/store.jsx'
 import { toSlipLeg } from '../lib/edges.js'
 import { fmtOdds, fmtPct, fmtMoney, fmtKickoff, fmtSigned } from '../lib/format.js'
 import { href } from '../lib/router.js'
+import { trackRecord } from '../lib/leanRecord.js'
 
 /**
  * The board. One row per candidate play across the whole slate, ranked by
@@ -34,13 +35,16 @@ export default function OddsBoardView({ data }) {
   }, [data.games, market, sharpOnly, threshold])
 
   const qualified = rows.filter((r) => r.ev >= settings.minEdge)
+  const track = trackRecord(data.gameModel)
 
   return (
     <div className="page">
       <header className="page-head">
         <div>
           <div className="eyebrow">
-            {data.simulatedPrices ? 'Simulated prices · set VITE_ODDS_API_KEY for live' : 'Live prices'}
+            {data.pricesSource === 'simulated' ? 'Simulated prices · set VITE_ODDS_API_KEY for live'
+              : data.pricesSource === 'nflverse' ? 'Posted lines from nflverse · one consensus price, refreshed daily'
+              : 'Live prices'}
           </div>
           <h1 className="page-title">Odds board</h1>
         </div>
@@ -65,6 +69,15 @@ export default function OddsBoardView({ data }) {
           />
         </div>
       </header>
+
+      {track && data.pricesSource !== 'simulated' && (
+        <p className="dim" style={{ fontSize: 12, margin: '0 0 var(--s4)', maxWidth: '90ch' }}>
+          <strong>Read EV here as the model&apos;s opinion, not a proven edge.</strong> Replayed against closing
+          lines on every game since {track.from}, the model&apos;s spread leans won {fmtPct(track.spread.winPct, 1)} and
+          its total leans {fmtPct(track.total.winPct, 1)} ({track.spread.n.toLocaleString()} games); break-even at −110
+          is 52.4%. See the Card for the record by size of disagreement.
+        </p>
+      )}
 
       <div className="panel" style={{ padding: 'var(--s4)', marginBottom: 'var(--s4)' }}>
         <div style={{ display: 'grid', gap: 'var(--s4)', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', alignItems: 'end' }}>

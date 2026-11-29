@@ -1,6 +1,8 @@
-name: Update divisional history
+name: Update posted lines and divisional history
 
-# Keeps src/data/generated/division-history.json and division-model.json
+# Keeps src/data/generated/posted-lines.json (the real lines nflverse posts
+# for upcoming games, used in place of simulated prices without an odds key),
+# division-history.json and division-model.json
 # current with nflverse's schedule file (nflverse/nfldata games.csv):
 # finished division games, the walk-forward fit that decides how much that
 # history moves a projection, and the lines nflverse posts for upcoming
@@ -25,21 +27,22 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run posted-lines
       - run: npm run division-history
 
       - name: Commit if the history changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/division-history.json src/data/generated/division-model.json"
+          FILES="src/data/generated/posted-lines.json src/data/generated/division-history.json src/data/generated/division-model.json"
           if git diff --quiet -- $FILES; then
-            echo "No change in divisional history this run."
+            echo "No change in posted lines or divisional history this run."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add $FILES
-          git commit -m 'Update divisional history'
+          git commit -m 'Update posted lines and divisional history'
           git pull --rebase
           git push
           # A push made with the workflow's own token does not start other
