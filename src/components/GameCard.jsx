@@ -2,7 +2,6 @@ import TeamMark from './TeamMark.jsx'
 import EdgeRail from './EdgeRail.jsx'
 import { Badge } from './Controls.jsx'
 import { getTeam } from '../data/teams.js'
-import { recordOf } from '../data/season2025.js'
 import { fmtSpread, fmtOdds, fmtKickoff, fmtPct, relativeDay, tint, readable } from '../lib/format.js'
 import { href } from '../lib/router.js'
 
@@ -10,7 +9,12 @@ import { href } from '../lib/router.js'
  * One game, at a glance: who is playing, who is winning, what the market
  * charges, and whether the model disagrees enough to care.
  */
-export default function GameCard({ game }) {
+/**
+ * @param {Function} [recordOf] (abbr) => { text } this season's record
+ *   (ratings.js teamRecord); omitted, no record is shown rather than last
+ *   season's.
+ */
+export default function GameCard({ game, recordOf = null }) {
   const { home, away, status, projection, market, topPlay } = game
   const isFinal = status === 'final'
   const isLive = status === 'live'
@@ -58,6 +62,7 @@ export default function GameCard({ game }) {
           dimmed={isFinal && !awayWon}
           price={consensus ? fmtSpread(consensus.spread.away.line) : null}
           winProb={projection?.awayWinProb}
+          record={recordOf?.(away)}
         />
         <TeamRow
           abbr={home}
@@ -66,6 +71,7 @@ export default function GameCard({ game }) {
           dimmed={isFinal && !homeWon}
           price={consensus ? fmtSpread(consensus.spread.home.line) : null}
           winProb={projection?.homeWinProb}
+          record={recordOf?.(home)}
         />
 
         {!isFinal && market && projection && (
@@ -114,16 +120,15 @@ export default function GameCard({ game }) {
   )
 }
 
-function TeamRow({ abbr, score, showScore, dimmed, price, winProb }) {
+function TeamRow({ abbr, score, showScore, dimmed, price, winProb, record }) {
   const team = getTeam(abbr)
-  const rec = recordOf(abbr)
   return (
     <div className={`team-line${dimmed ? ' lost' : ''}`}>
       <TeamMark abbr={abbr} size={26} />
       <span className="grow truncate">
         <span className="team-name">{team.location} </span>
         <span className="team-name">{team.name}</span>
-        {rec && <span className="team-rec"> {rec.w}-{rec.l}</span>}
+        {record?.text && <span className="team-rec"> {record.text}</span>}
       </span>
       {showScore ? (
         <span className="team-score">{score ?? 0}</span>

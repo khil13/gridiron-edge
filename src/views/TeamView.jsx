@@ -3,14 +3,17 @@ import GameCard from '../components/GameCard.jsx'
 import { Badge, Empty } from '../components/Controls.jsx'
 import { IconBack } from '../components/Icons.jsx'
 import { getTeam } from '../data/teams.js'
-import { SEASON_2025, recordOf } from '../data/season2025.js'
+import { SEASON_2025, recordOf as lastSeasonRecordOf } from '../data/season2025.js'
+import { teamRecord } from '../lib/ratings.js'
 import { fmtSigned, tint, readable } from '../lib/format.js'
 import { href } from '../lib/router.js'
 
 export default function TeamView({ abbr, data }) {
   const team = getTeam(abbr)
   const rating = data.ratings[abbr]
-  const record = recordOf(abbr)
+  const lastSeasonRecord = lastSeasonRecordOf(abbr)
+  const current = teamRecord(data.ratings[abbr], data.ratingsState?.applied)
+  const recordFor = (a) => teamRecord(data.ratings?.[a], data.ratingsState?.applied)
   const rank = data.rankings.find((r) => r.abbr === abbr)
 
   if (!rating) {
@@ -43,8 +46,13 @@ export default function TeamView({ abbr, data }) {
               {team.location} <span style={{ color: readable(team.primary) }}>{team.name}</span>
             </h1>
             <div className="row gap-3" style={{ flexWrap: 'wrap' }}>
-              <span className="mono dim">{record.w}-{record.l} in 2025</span>
-              <Badge tone={record.result?.startsWith('Won') ? 'chalk' : 'quiet'}>{record.result}</Badge>
+              {current && <span className="mono">{current.text}{current.lastSeason ? ' last season' : ' this season'}</span>}
+              {lastSeasonRecord && (
+                <span className="mono dim">2025: {lastSeasonRecord.w}-{lastSeasonRecord.l}</span>
+              )}
+              {lastSeasonRecord?.result && (
+                <Badge tone={lastSeasonRecord.result.startsWith('Won') ? 'chalk' : 'quiet'}>2025: {lastSeasonRecord.result}</Badge>
+              )}
             </div>
           </div>
           <div className="row gap-5">
@@ -58,7 +66,7 @@ export default function TeamView({ abbr, data }) {
       <h2 style={{ fontSize: 'var(--t-lg)', marginBottom: 'var(--s3)' }}>Next up</h2>
       {upcoming.length ? (
         <div className="card-grid" style={{ marginBottom: 'var(--s6)' }}>
-          {upcoming.map((g) => <GameCard key={g.id} game={g} />)}
+          {upcoming.map((g) => <GameCard key={g.id} game={g} recordOf={recordFor} />)}
         </div>
       ) : (
         <div style={{ marginBottom: 'var(--s6)' }}>
