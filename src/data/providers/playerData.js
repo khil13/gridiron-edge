@@ -14,6 +14,7 @@
 
 import { normPropName } from '../../lib/props.js'
 import PLAYER_STATS_META from '../generated/player-stats-meta.json'
+import { findPosted } from '../postedMarkets.js'
 
 // Loaded lazily and cached: the snapshot is a few hundred KB and only ever
 // needed once a game's rosters are actually being fetched, not on every
@@ -311,6 +312,31 @@ async function staticNgs(name, position) {
   return playerNgs.players?.[key] ?? null
 }
 
+/**
+ * Make nflverse's projected starting quarterback this game's QB.
+ *
+ * ESPN's depth chart can lag a quarterback change by weeks — confirmed
+ * live: it still listed Spencer Rattler first for New Orleans after Tyler
+ * Shough had taken over, so every QB line on the Matchup tab, the Card and
+ * the Props tab was built for a backup. nflverse's schedule data names each
+ * upcoming game's projected starter, and it is kept current, so when it
+ * names a quarterback on this roster he becomes 'QB' and everyone else in
+ * the room 'QB2'. When it names nobody, or nobody on the roster, the depth
+ * chart's answer stands.
+ */
+export function applyProjectedStarter(players, team, starterName) {
+  if (!starterName) return players
+  const key = normPropName(starterName)
+  const isQb = (p) => p.team === team && p.position === 'QB'
+  if (!players.some((p) => isQb(p) && normPropName(p.name) === key)) return players
+  return players.map((p) => {
+    if (!isQb(p)) return p
+    return normPropName(p.name) === key
+      ? { ...p, role: 'QB', depth: 1, depthKnown: true, depthSource: 'nflverse', flatShare: undefined }
+      : { ...p, role: 'QB2', depth: Math.max(2, p.depth ?? 2), depthKnown: true, flatShare: undefined }
+  })
+}
+
 /** Both rosters for a game, with roles assigned. */
 export async function fetchGameRosters(game, { signal, season } = {}) {
   // Depth charts are best-effort: a failure there degrades the ranking, it
@@ -380,10 +406,12 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
       'so yardage markets use a positional average instead of real per-game rates.'
   }
 
-  const players = [
-    ...assignRoles(home.players, homeDepth),
-    ...assignRoles(away.players, awayDepth)
-  ]
+  const posted = findPosted(game)
+  const players = applyProjectedStarter(
+    applyProjectedStarter([...assignRoles(home.players, homeDepth), ...assignRoles(away.players, awayDepth)], game.home, posted?.homeQb),
+    game.away,
+    posted?.awayQb
+  )
   return {
     players,
     hasTouchdownData: home.hasTouchdownData && away.hasTouchdownData,

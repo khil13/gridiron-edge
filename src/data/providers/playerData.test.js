@@ -34,7 +34,7 @@ vi.mock('../generated/player-ngs.json', () => ({
   }
 }))
 
-const { fetchGameRosters, assignRoles } = await import('./playerData.js')
+const { fetchGameRosters, assignRoles, applyProjectedStarter } = await import('./playerData.js')
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -324,5 +324,37 @@ describe('assignRoles', () => {
     expect(byName['Change of Pace'].role).toBe('RB2')
     expect(byName['Lead Back'].depthKnown).toBe(true)
     expect(byName['Lead Back'].depthSource).toBe('scoring')
+  })
+})
+
+describe('applyProjectedStarter', () => {
+  const room = [
+    { name: 'Spencer Rattler', team: 'NO', position: 'QB', role: 'QB', depth: 1, depthKnown: true, depthSource: 'chart' },
+    { name: 'Tyler Shough', team: 'NO', position: 'QB', role: 'QB2', depth: 2, depthKnown: true, depthSource: 'chart' },
+    { name: 'Alvin Kamara', team: 'NO', position: 'RB', role: 'RB1', depth: 1, depthKnown: true },
+    { name: 'Joe Burrow', team: 'CIN', position: 'QB', role: 'QB', depth: 1, depthKnown: true }
+  ]
+  it('makes nflverse\'s projected starter the QB when the depth chart is behind', () => {
+    const out = applyProjectedStarter(room, 'NO', 'Tyler Shough')
+    expect(out.find((p) => p.name === 'Tyler Shough')).toMatchObject({ role: 'QB', depth: 1, depthSource: 'nflverse' })
+    expect(out.find((p) => p.name === 'Spencer Rattler').role).toBe('QB2')
+  })
+  it('leaves other positions and the other team alone', () => {
+    const out = applyProjectedStarter(room, 'NO', 'Tyler Shough')
+    expect(out.find((p) => p.name === 'Alvin Kamara').role).toBe('RB1')
+    expect(out.find((p) => p.name === 'Joe Burrow').role).toBe('QB')
+  })
+  it('keeps the depth chart when nflverse names nobody, or someone not on the roster', () => {
+    expect(applyProjectedStarter(room, 'NO', null)).toBe(room)
+    expect(applyProjectedStarter(room, 'NO', 'Derek Carr')).toBe(room)
+  })
+  it('settles a room with no depth chart, where every QB shared one flat role', () => {
+    const flat = [
+      { name: 'A', team: 'NO', position: 'QB', role: 'QB', depthKnown: false, flatShare: 0.03 },
+      { name: 'B', team: 'NO', position: 'QB', role: 'QB', depthKnown: false, flatShare: 0.03 }
+    ]
+    const out = applyProjectedStarter(flat, 'NO', 'B')
+    expect(out.map((p) => p.role)).toEqual(['QB2', 'QB'])
+    expect(out.every((p) => p.flatShare === undefined)).toBe(true)
   })
 })
