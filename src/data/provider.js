@@ -7,6 +7,7 @@
 import * as mock from './providers/mockProvider.js'
 import * as espn from './providers/espnProvider.js'
 import * as oddsApi from './providers/oddsApiProvider.js'
+import { postedMarkets } from './postedMarkets.js'
 
 const env = import.meta.env || {}
 // Live by default: ESPN's scoreboard needs no key, and every failure path
@@ -62,6 +63,7 @@ export async function loadSlate({ signal, oddsKey: runtimeKey } = {}) {
       if (result && Object.keys(result.markets).length) {
         markets = result.markets
         oddsMeta = {
+          source: 'odds-api',
           quota: result.quota,
           matched: result.matched,
           unmatched: result.unmatched
@@ -72,10 +74,22 @@ export async function loadSlate({ signal, oddsKey: runtimeKey } = {}) {
           )
         }
       } else {
-        warnings.push('The Odds API returned no games for this slate. Using simulated prices.')
+        warnings.push('The Odds API returned no games for this slate. Using the lines nflverse has posted instead.')
       }
     } catch (err) {
-      warnings.push(`${err.message} Using simulated prices.`)
+      warnings.push(`${err.message} Using the lines nflverse has posted instead.`)
+    }
+  }
+
+  // No live odds: use the real lines nflverse posts for upcoming games
+  // (refreshed daily). Only if none of this slate's games have one — the
+  // bundled demo slate, say — does the app fall back to simulated prices,
+  // and it says so everywhere they appear.
+  if (!markets) {
+    const posted = postedMarkets(slate.games)
+    if (posted.matched > 0) {
+      markets = posted.markets
+      oddsMeta = { source: 'nflverse', matched: posted.matched, unmatched: posted.unmatched, asOf: posted.asOf }
     }
   }
 

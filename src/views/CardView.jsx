@@ -7,6 +7,7 @@ import { toSlipLeg } from '../lib/edges.js'
 import { buildCard, daysFrom, confidenceOf, lockCard, tierForProp, tierForVolume, pickPropsForGame, sortPropPicks, isMainPlayer, bestPropLean, leanReasonForProp, gameProjectionRows } from '../lib/card.js'
 import { runBacktest } from '../lib/backtest.js'
 import { teamRecord } from '../lib/ratings.js'
+import { leanRecord, trackRecord } from '../lib/leanRecord.js'
 import ratingsFile from '../data/generated/ratings.json'
 import propAccuracy from '../data/generated/prop-accuracy.json'
 import { analyseAnytimeTouchdowns, volumePlaysForGame } from '../lib/props.js'
@@ -19,7 +20,7 @@ import { normPropName } from '../lib/props.js'
 import { getTeam } from '../data/teams.js'
 import ResultsView from './ResultsView.jsx'
 import {
-  fmtOdds, fmtPct, fmtMoney, fmtSigned, fmtDay, fmtTime, relativeDay, readable
+  fmtOdds, fmtPct, fmtMoney, fmtSigned, fmtSpread, fmtDay, fmtTime, relativeDay, readable
 } from '../lib/format.js'
 import { href } from '../lib/router.js'
 
@@ -120,9 +121,12 @@ export default function CardView({ data }) {
     [day, settings]
   )
 
-  // No real sportsbook prices connected: the game section shows the model's
-  // own projections instead of plays priced against a simulated market.
-  const projectionOnly = !!data.simulatedPrices
+  // Without a live multi-book feed the game section shows the model's own
+  // projections — beside the real posted line when nflverse has one —
+  // rather than staked plays: replayed against closing lines since 2010,
+  // the model's game leans have not beaten the vig (game-model.json), so
+  // dressing them up as bets would overstate them.
+  const projectionOnly = data.pricesSource !== 'odds-api'
   const projectionRows = useMemo(() => gameProjectionRows(day?.games ?? []), [day])
 
   // How the game model has actually done on this season's finished games —
@@ -373,7 +377,7 @@ export default function CardView({ data }) {
         kickoff: day.kickoff,
         plays,
         settings,
-        source: data.simulatedPrices ? 'simulated' : 'live'
+        source: data.pricesSource === 'odds-api' ? 'live' : data.pricesSource
       })
     })
     setTab('results')
@@ -419,7 +423,9 @@ export default function CardView({ data }) {
       <header className="page-head" style={{ marginTop: 'var(--s5)' }}>
         <div>
           <div className="eyebrow">
-            {projectionOnly ? 'The model\'s read on every game · no odds key needed' : 'One play per game · best price across books'}
+            {projectionOnly
+              ? (data.pricesSource === 'nflverse' ? 'The model\'s read on every game, beside the posted line' : 'The model\'s read on every game · no odds key needed')
+              : 'One play per game · best price across books'}
           </div>
           <h1 className="page-title">Card of the day</h1>
           {/* The odds board gave up its tab to the Touchdown Lab; with real prices connected it is still one tap away. */}
@@ -472,6 +478,7 @@ export default function CardView({ data }) {
           day={day}
           seasonRecord={seasonRecord}
           recordOf={(abbr) => teamRecord(data.ratings?.[abbr], data.ratingsState?.applied)}
+          track={trackRecord(data.gameModel)}
         />
       )}
 
@@ -839,7 +846,34 @@ function TrackRecord({ record }) {
 
 const CONFIDENCE_LABEL = { high: 'High', medium: 'Medium', low: 'Low' }
 
-function GameProjections({ rows, day, seasonRecord, recordOf }) {
+/** The posted line next to the model's number, and how leans that size have done against closing lines. */
+function VsLine({ game }) {
+  const m = game.market
+  const p = game.projection
+  if (!m || m.simulated || m.consensus?.spreadHome == null || !p) return <span className="dim">No line posted yet</span>
+  const lineMargin = -m.consensus.spreadHome
+  const spreadEdge = p.margin - lineMargin
+  const spreadSide = spreadEdge >= 0 ? game.home : game.away
+  const spreadRec = leanRecord('spread', spreadEdge)
+  const total = m.consensus.total
+  const totalEdge = total != null ? p.total - total : null
+  const totalRec = totalEdge != null ? leanRecord('total', totalEdge) : null
+  const pct = (r) => (r?.winPct != null ? `${Math.round(r.winPct * 1000) / 10}%` : '—')
+  return (
+    <span style={{ display: 'grid', gap: 2, fontSize: 12, minWidth: 0, flex: '1 1 auto' }}>
+      <span className="mono">{game.home} {fmtSpread(m.consensus.spreadHome)}{total != null ? ` · ${total}` : ''}</span>
+      <span>
+        Lean <strong>{spreadSide}</strong> <span className="dim">({Math.abs(spreadEdge).toFixed(1)})</span>
+        {totalEdge != null && <> · <strong>{totalEdge >= 0 ? 'Over' : 'Under'}</strong> <span className="dim">({Math.abs(totalEdge).toFixed(1)})</span></>}
+      </span>
+      <span className="dim" title="How the model's leans of about this size did against closing lines, every game since 2010. Break-even at -110 is 52.4%.">
+        Leans this size won {pct(spreadRec)}{totalRec ? ` · ${pct(totalRec)}` : ''}
+      </span>
+    </span>
+  )
+}
+
+function GameProjections({ rows, day, seasonRecord, recordOf, track }) {
   return (
     <section className="panel" style={{ marginBottom: 'var(--s6)' }}>
       <div className="panel-head">
@@ -863,6 +897,7 @@ function GameProjections({ rows, day, seasonRecord, recordOf }) {
                 <th>Projected score</th>
                 <th>Margin</th>
                 <th>Total</th>
+                <th>Vs the line</th>
                 <th>Confidence</th>
               </tr>
             </thead>
@@ -898,6 +933,7 @@ function GameProjections({ rows, day, seasonRecord, recordOf }) {
                     {r.margin < 0.5 ? 'Pick’em' : `${r.favourite} by ${r.margin.toFixed(1)}`}
                   </td>
                   <td className="num" data-label="Total">{r.total}</td>
+                  <td data-label="Vs the line"><VsLine game={r.game} /></td>
                   <td className="num" data-label="Confidence">
                     <span title={r.confidenceFactors.join(' ')}>
                       {CONFIDENCE_LABEL[r.confidence] ?? '—'}
@@ -919,10 +955,18 @@ function GameProjections({ rows, day, seasonRecord, recordOf }) {
             by {seasonRecord.totalMae.toFixed(1)}).{' '}
           </>
         )}
-        These are the model&apos;s own numbers, not bets. No sportsbook prices are connected, so
-        nothing here is compared with a line — an &quot;edge&quot; against made-up prices would mean
-        nothing. Connect an odds API key in Settings to see priced plays; tap a game for the full
-        breakdown.
+        {track && (
+          <>
+            <strong>Against the closing line:</strong> replaying every game since {track.from} through this
+            model, its spread leans won {fmtPct(track.spread.winPct, 1)} of {track.spread.n.toLocaleString()} decided
+            games and its total leans {fmtPct(track.total.winPct, 1)} — break-even at −110 is 52.4%, and the
+            closing line was the more accurate number (it missed final margins by {track.spread.lineMae} points on
+            average; the model by {track.spread.modelMae}). So these are the model&apos;s opinion next to the market&apos;s,
+            not bets the model has proven it can win.{' '}
+          </>
+        )}
+        Lines are the ones nflverse posts for upcoming games, refreshed daily; games without one yet show none.
+        Tap a game for the full breakdown.
       </p>
     </section>
   )

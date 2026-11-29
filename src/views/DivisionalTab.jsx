@@ -8,6 +8,7 @@ import {
 } from '../lib/divisional.js'
 import { fmtSpread, fmtPct, fmtSigned } from '../lib/format.js'
 import divisionModel from '../data/generated/division-model.json'
+import { leanRecord } from '../lib/leanRecord.js'
 
 // Every division game since 2002 is ~200 KB that only this section needs.
 let historyPromise = null
@@ -69,7 +70,7 @@ export default function DivisionalTab({ game, final = false }) {
       recent: { [a]: recentDivisional(state.games, a, season), [b]: recentDivisional(state.games, b, season) },
       patterns: matchupPatterns(list, a, b, state.games, season, divisionModel.fit?.baseRates),
       bets: game.projection
-        ? assessBets({ game, projection: game.projection, line: lineFor(game, divisionModel), list, model: divisionModel, baseLevel: game.confidence?.level })
+        ? assessBets({ game, projection: game.projection, line: lineFor(game, divisionModel), list, model: divisionModel, baseLevel: game.confidence?.level, leanRecordFor: leanRecord })
         : null
     }
   }, [state.games, scope, a, b, season, game])
@@ -491,7 +492,8 @@ function Insights({ game, bets, line }) {
           </div>
         )}
         <p className="dim" style={{ fontSize: 11, margin: 0 }}>
-          Confidence comes from the projection&apos;s edge over the line, capped by this game&apos;s overall confidence
+          Confidence comes from the projection&apos;s edge over the line, capped at low whenever leans that size have
+          not beaten the vig against closing lines since 2010, and by this game&apos;s overall confidence
           (model agreement, sample size, injuries, quarterback status: {game.confidence?.level ?? 'unknown'}). Divisional history
           moves the projection only by what it was measured to be worth — at most {MAX_MARGIN_SHIFT} points on the spread and
           {' '}{MAX_TOTAL_SHIFT} on the total — so this season&apos;s form, injuries and quarterbacks always carry more weight.
@@ -528,6 +530,14 @@ function BetCard({ title, a, pick, model, market, edge, history }) {
         <div><span className="dim">Line </span><span className="mono">{market}</span></div>
         {edge && <div><span className="dim">Edge </span><span className="mono">{edge}</span></div>}
         {history && <div><span className="dim">History&apos;s share </span><span className="mono">{history}</span></div>}
+        {a.record && (
+          <div>
+            <span className="dim">Leans this size </span>
+            <span className="mono">{fmtPct(a.record.winPct ?? (a.record.w / Math.max(1, a.record.w + a.record.l)), 1)}</span>
+            <span className="dim"> of {a.record.n.toLocaleString()} since 2010{a.record.roi != null ? `, ${fmtSigned(a.record.roi * 100, 1)}% return` : ''}</span>
+          </div>
+        )}
+        {a.cappedFrom && <div className="dim" style={{ fontSize: 11 }}>Capped from {a.cappedFrom}: leans this size have not beaten the vig against closing lines.</div>}
       </div>
       <div style={{ fontSize: 12 }}>
         <Badge tone={lean.tone}>{lean.label}</Badge>

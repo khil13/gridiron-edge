@@ -31,7 +31,7 @@ describe('applyInjuryAdjustment', () => {
     const result = applyInjuryAdjustment(game, projection, report, settings)
     expect(result.margin).toBe(1 - QB_OUT_POINTS)
     expect(result.homeWinProb).toBeLessThan(projection.homeWinProb)
-    expect(result.qbOut.home).toEqual({ name: 'Caleb Williams', injury: 'Hamstring' })
+    expect(result.qbOut.home).toMatchObject({ name: 'Caleb Williams', injury: 'Hamstring', basis: 'flat', points: QB_OUT_POINTS })
     expect(result.qbOut.away).toBeNull()
   })
 

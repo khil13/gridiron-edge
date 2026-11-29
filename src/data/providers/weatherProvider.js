@@ -88,3 +88,54 @@ export async function fetchGameWeather({ lat, lon, kickoff, signal } = {}) {
 }
 
 const numOrNull = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Number(v))
+
+/**
+ * Kickoff forecasts for many games in ONE request: Open-Meteo accepts a
+ * list of coordinates, and one call per game trips its rate limit on a
+ * full slate. Same matching rules as fetchGameWeather (a kickoff outside
+ * the forecast window comes back null, never the nearest hour).
+ *
+ * @param {Array<{ key: string, lat: number, lon: number, kickoff: string }>} spots
+ * @returns {Promise<Record<string, object|null>>} weather by key
+ */
+export async function fetchForecastsBatch(spots, { signal } = {}) {
+  const list = (spots ?? []).filter((s) => s.lat != null && s.lon != null && s.kickoff)
+  if (!list.length) return {}
+  const params = new URLSearchParams({
+    latitude: list.map((s) => s.lat).join(','),
+    longitude: list.map((s) => s.lon).join(','),
+    hourly: 'temperature_2m,precipitation_probability,wind_speed_10m,weather_code',
+    temperature_unit: 'fahrenheit',
+    wind_speed_unit: 'mph',
+    timezone: 'UTC',
+    forecast_days: '16',
+    past_days: '1'
+  })
+  const res = await fetch(`${FORECAST_BASE}?${params}`, { signal })
+  if (!res.ok) throw new Error(`Open-Meteo returned ${res.status}`)
+  const json = await res.json()
+  const results = Array.isArray(json) ? json : [json]
+  const out = {}
+  list.forEach((spot, i) => {
+    const h = results[i]?.hourly
+    const times = h?.time
+    if (!Array.isArray(times) || !times.length) { out[spot.key] = null; return }
+    const target = new Date(spot.kickoff).getTime()
+    let best = -1
+    let bestDiff = Infinity
+    times.forEach((t, j) => {
+      const d = Math.abs(new Date(t).getTime() - target)
+      if (d < bestDiff) { bestDiff = d; best = j }
+    })
+    out[spot.key] = best < 0 || bestDiff > 90 * 60 * 1000 ? null : {
+      tempF: numOrNull(h.temperature_2m?.[best]),
+      windMph: numOrNull(h.wind_speed_10m?.[best]),
+      precipProbability: numOrNull(h.precipitation_probability?.[best]),
+      weatherCode: h.weather_code?.[best] ?? null,
+      condition: describeWeatherCode(h.weather_code?.[best]),
+      forecastFor: times[best],
+      source: 'open-meteo'
+    }
+  })
+  return out
+}

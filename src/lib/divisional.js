@@ -655,12 +655,14 @@ export function lineFor(game, model) {
   const posted = (model?.upcoming ?? []).find((u) => u.home === game.home && u.away === game.away &&
     (!game.kickoff || !u.date || Math.abs(new Date(game.kickoff) - new Date(`${u.date}T12:00:00Z`)) < 4 * 86400e3))
   if (m && !m.simulated && m.consensus?.spreadHome != null) {
+    const book = m.books?.[0]
+    const nflverse = m.source === 'nflverse'
     return {
       spread: -m.consensus.spreadHome,
       total: m.consensus.total ?? posted?.total ?? null,
-      homeML: posted?.homeML ?? null,
-      awayML: posted?.awayML ?? null,
-      source: 'Sportsbook consensus (live)'
+      homeML: (nflverse ? book?.moneyline?.home : null) ?? posted?.homeML ?? null,
+      awayML: (nflverse ? book?.moneyline?.away : null) ?? posted?.awayML ?? null,
+      source: nflverse ? 'Sportsbook line from nflverse schedule data (updated daily)' : 'Sportsbook consensus (live)'
     }
   }
   if (posted && (posted.spread != null || posted.total != null)) {
@@ -690,8 +692,11 @@ const edgeLevel = (edge, [low, med, high]) => (edge < low ? null : edge >= high 
  * @param {Array} opts.list         meetings of the two teams, newest first
  * @param {object} opts.model       division-model.json
  * @param {string} opts.baseLevel   the game's overall confidence level
+ * @param {Function} [opts.leanRecordFor] (market, edge) => the record of past
+ *   leans that size against closing lines (leanRecord.js); a confidence
+ *   level is capped at low when that record has not beaten the vig.
  */
-export function assessBets({ game, projection, line, list, model, baseLevel = 'medium' }) {
+export function assessBets({ game, projection, line, list, model, baseLevel = 'medium', leanRecordFor = null }) {
   const { home, away } = game
   const cap = LEVELS.includes(baseLevel) ? baseLevel : 'medium'
   const adj = projection?.divisional ?? null
@@ -810,6 +815,16 @@ export function assessBets({ game, projection, line, list, model, baseLevel = 'm
     out.total = a
   }
 
+  if (leanRecordFor) {
+    for (const a of [out.moneyline, out.spread, out.total]) {
+      if (a.edge == null) continue
+      a.record = leanRecordFor(a.market, a.edge)
+      if (a.record && !a.record.beatsVig && LEVELS.includes(a.level) && a.level !== 'low') {
+        a.cappedFrom = a.level
+        a.level = 'low'
+      }
+    }
+  }
   out.measuredNote = model?.fit ? measuredNote(model.fit) : null
   return out
 }

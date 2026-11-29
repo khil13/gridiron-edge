@@ -33,6 +33,11 @@ describe('scripts/*.mjs run under plain node, not just Vite', () => {
     expect(importsCleanly('./src/lib/propGrading.js')).toBe('ok')
   })
 
+  it('imports the game-model graph scripts/grade-games.mjs depends on (gameReplay, qbValue)', () => {
+    expect(importsCleanly('./src/lib/gameReplay.js')).toBe('ok')
+    expect(importsCleanly('./src/lib/qbValue.js')).toBe('ok')
+  })
+
   it('imports the divisional-history graph scripts/fetch-division-history.mjs depends on (divisional -> teams, odds)', () => {
     expect(importsCleanly('./src/lib/divisional.js')).toBe('ok')
   })

@@ -277,7 +277,7 @@ export default function TouchdownLabView({ data }) {
         Not here on purpose: first-touchdown-scorer odds and red-zone usage. Both need play-by-play
         data this app does not have, and a guess dressed up as a number would be worse than leaving
         them out.{' '}
-        {!data.simulatedPrices && <a href={href('odds')} style={{ color: 'var(--gold)' }}>Live odds board</a>}
+        {data.pricesSource === 'odds-api' && <a href={href('odds')} style={{ color: 'var(--gold)' }}>Live odds board</a>}
       </p>
     </div>
   )
