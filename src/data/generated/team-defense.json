@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T08:53:35.814Z",
+  "generatedAt": "2026-12-02T09:46:30.630Z",
   "source": "https://github.com/nflverse/nflverse-data (stats_player release, regular season, aggregated by opponent)",
   "latestSeason": 2026,
   "seasons": {
@@ -1511,50 +1511,50 @@
     },
     "2026": {
       "ATL": {
-        "rushingYardsAllowed": 1191,
-        "rushingTdsAllowed": 10,
-        "receivingYardsAllowed": 2519,
-        "receivingTdsAllowed": 19,
-        "sacks": 21,
-        "bigPassesAllowed": 33,
-        "bigRunsAllowed": 33,
+        "rushingYardsAllowed": 1298,
+        "rushingTdsAllowed": 12,
+        "receivingYardsAllowed": 2705,
+        "receivingTdsAllowed": 20,
+        "sacks": 22,
+        "bigPassesAllowed": 34,
+        "bigRunsAllowed": 39,
         "byPosition": {
           "QB": {
-            "passingYards": 2519,
-            "rushingYards": 68
+            "passingYards": 2705,
+            "rushingYards": 66
           },
           "RB": {
-            "rushingYards": 1089,
-            "receivingYards": 360,
-            "receptions": 52
+            "rushingYards": 1187,
+            "receivingYards": 377,
+            "receptions": 56
           },
           "WR": {
-            "receivingYards": 1649,
-            "receptions": 126
+            "receivingYards": 1733,
+            "receptions": 135
           },
           "TE": {
-            "receivingYards": 510,
-            "receptions": 54
+            "receivingYards": 595,
+            "receptions": 60
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 14,
+          "rushingYardsAllowed": 16,
           "rushingTdsAllowed": 13,
-          "receivingYardsAllowed": 6,
-          "receivingTdsAllowed": 5,
-          "sacks": 17,
-          "bigPassesAllowed": 8,
-          "bigRunsAllowed": 5,
-          "QB.passingYards": 6,
-          "QB.rushingYards": 30,
+          "receivingYardsAllowed": 8,
+          "receivingTdsAllowed": 6,
+          "sacks": 22,
+          "bigPassesAllowed": 13,
+          "bigRunsAllowed": 3,
+          "QB.passingYards": 8,
+          "QB.rushingYards": 31,
           "RB.rushingYards": 7,
-          "RB.receivingYards": 13,
-          "RB.receptions": 5,
-          "WR.receivingYards": 6,
-          "WR.receptions": 6,
-          "TE.receivingYards": 17,
-          "TE.receptions": 15
+          "RB.receivingYards": 15,
+          "RB.receptions": 6,
+          "WR.receivingYards": 9,
+          "WR.receptions": 10,
+          "TE.receivingYards": 15,
+          "TE.receptions": 12
         }
       },
       "PIT": {
@@ -1586,163 +1586,163 @@
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 30,
-          "rushingTdsAllowed": 28,
+          "rushingYardsAllowed": 32,
+          "rushingTdsAllowed": 29,
           "receivingYardsAllowed": 13,
           "receivingTdsAllowed": 29,
           "sacks": 4,
-          "bigPassesAllowed": 13,
-          "bigRunsAllowed": 27,
+          "bigPassesAllowed": 11,
+          "bigRunsAllowed": 29,
           "QB.passingYards": 13,
           "QB.rushingYards": 23,
-          "RB.rushingYards": 28,
+          "RB.rushingYards": 29,
           "RB.receivingYards": 2,
           "RB.receptions": 1,
-          "WR.receivingYards": 16,
-          "WR.receptions": 12,
+          "WR.receivingYards": 17,
+          "WR.receptions": 11,
           "TE.receivingYards": 18,
-          "TE.receptions": 26
+          "TE.receptions": 24
         }
       },
       "IND": {
-        "rushingYardsAllowed": 1478,
-        "rushingTdsAllowed": 10,
-        "receivingYardsAllowed": 2582,
-        "receivingTdsAllowed": 20,
-        "sacks": 23,
-        "bigPassesAllowed": 36,
-        "bigRunsAllowed": 36,
+        "rushingYardsAllowed": 1614,
+        "rushingTdsAllowed": 12,
+        "receivingYardsAllowed": 2850,
+        "receivingTdsAllowed": 21,
+        "sacks": 27,
+        "bigPassesAllowed": 42,
+        "bigRunsAllowed": 38,
         "byPosition": {
           "QB": {
-            "passingYards": 2548,
-            "rushingYards": 210
+            "passingYards": 2816,
+            "rushingYards": 211
           },
           "RB": {
-            "rushingYards": 1219,
-            "receivingYards": 441,
-            "receptions": 44
+            "rushingYards": 1301,
+            "receivingYards": 456,
+            "receptions": 46
           },
           "WR": {
-            "receivingYards": 1628,
-            "receptions": 107
+            "receivingYards": 1843,
+            "receptions": 116
           },
           "TE": {
-            "receivingYards": 500,
-            "receptions": 49
+            "receivingYards": 538,
+            "receptions": 51
+          }
+        },
+        "games": 12,
+        "ranks": {
+          "rushingYardsAllowed": 3,
+          "rushingTdsAllowed": 14,
+          "receivingYardsAllowed": 16,
+          "receivingTdsAllowed": 7,
+          "sacks": 17,
+          "bigPassesAllowed": 6,
+          "bigRunsAllowed": 11,
+          "QB.passingYards": 18,
+          "QB.rushingYards": 14,
+          "RB.rushingYards": 6,
+          "RB.receivingYards": 7,
+          "RB.receptions": 24,
+          "WR.receivingYards": 11,
+          "WR.receptions": 26,
+          "TE.receivingYards": 25,
+          "TE.receptions": 30
+        }
+      },
+      "SF": {
+        "rushingYardsAllowed": 923,
+        "rushingTdsAllowed": 5,
+        "receivingYardsAllowed": 2601,
+        "receivingTdsAllowed": 18,
+        "sacks": 26,
+        "bigPassesAllowed": 30,
+        "bigRunsAllowed": 9,
+        "byPosition": {
+          "QB": {
+            "passingYards": 2601,
+            "rushingYards": 75
+          },
+          "RB": {
+            "rushingYards": 805,
+            "receivingYards": 402,
+            "receptions": 64
+          },
+          "WR": {
+            "receivingYards": 1637,
+            "receptions": 137
+          },
+          "TE": {
+            "receivingYards": 567,
+            "receptions": 65
           }
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 4,
-          "rushingTdsAllowed": 16,
-          "receivingYardsAllowed": 19,
-          "receivingTdsAllowed": 7,
-          "sacks": 20,
-          "bigPassesAllowed": 10,
-          "bigRunsAllowed": 6,
-          "QB.passingYards": 21,
-          "QB.rushingYards": 7,
-          "RB.rushingYards": 4,
-          "RB.receivingYards": 6,
-          "RB.receptions": 22,
-          "WR.receivingYards": 17,
-          "WR.receptions": 28,
-          "TE.receivingYards": 22,
-          "TE.receptions": 27
-        }
-      },
-      "SF": {
-        "rushingYardsAllowed": 812,
-        "rushingTdsAllowed": 5,
-        "receivingYardsAllowed": 2390,
-        "receivingTdsAllowed": 16,
-        "sacks": 17,
-        "bigPassesAllowed": 27,
-        "bigRunsAllowed": 7,
-        "byPosition": {
-          "QB": {
-            "passingYards": 2390,
-            "rushingYards": 49
-          },
-          "RB": {
-            "rushingYards": 720,
-            "receivingYards": 383,
-            "receptions": 60
-          },
-          "WR": {
-            "receivingYards": 1461,
-            "receptions": 126
-          },
-          "TE": {
-            "receivingYards": 551,
-            "receptions": 61
-          }
-        },
-        "games": 10,
-        "ranks": {
-          "rushingYardsAllowed": 32,
-          "rushingTdsAllowed": 30,
-          "receivingYardsAllowed": 16,
-          "receivingTdsAllowed": 14,
-          "sacks": 29,
-          "bigPassesAllowed": 22,
+          "rushingYardsAllowed": 31,
+          "rushingTdsAllowed": 31,
+          "receivingYardsAllowed": 17,
+          "receivingTdsAllowed": 10,
+          "sacks": 16,
+          "bigPassesAllowed": 21,
           "bigRunsAllowed": 32,
           "QB.passingYards": 16,
-          "QB.rushingYards": 32,
-          "RB.rushingYards": 27,
-          "RB.receivingYards": 9,
+          "QB.rushingYards": 30,
+          "RB.rushingYards": 28,
+          "RB.receivingYards": 10,
           "RB.receptions": 2,
-          "WR.receivingYards": 19,
-          "WR.receptions": 7,
-          "TE.receivingYards": 12,
+          "WR.receivingYards": 15,
+          "WR.receptions": 8,
+          "TE.receivingYards": 17,
           "TE.receptions": 6
         }
       },
       "MIA": {
-        "rushingYardsAllowed": 1161,
-        "rushingTdsAllowed": 8,
-        "receivingYardsAllowed": 2239,
-        "receivingTdsAllowed": 18,
-        "sacks": 16,
-        "bigPassesAllowed": 29,
-        "bigRunsAllowed": 32,
+        "rushingYardsAllowed": 1236,
+        "rushingTdsAllowed": 9,
+        "receivingYardsAllowed": 2482,
+        "receivingTdsAllowed": 19,
+        "sacks": 18,
+        "bigPassesAllowed": 34,
+        "bigRunsAllowed": 33,
         "byPosition": {
           "QB": {
-            "passingYards": 2198,
-            "rushingYards": 67
+            "passingYards": 2441,
+            "rushingYards": 65
           },
           "RB": {
-            "rushingYards": 1083,
-            "receivingYards": 375,
-            "receptions": 51
+            "rushingYards": 1163,
+            "receivingYards": 395,
+            "receptions": 52
           },
           "WR": {
-            "receivingYards": 1282,
-            "receptions": 98
+            "receivingYards": 1446,
+            "receptions": 106
           },
           "TE": {
-            "receivingYards": 582,
-            "receptions": 58
+            "receivingYards": 641,
+            "receptions": 63
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 16,
-          "rushingTdsAllowed": 20,
-          "receivingYardsAllowed": 23,
+          "rushingYardsAllowed": 18,
+          "rushingTdsAllowed": 19,
+          "receivingYardsAllowed": 24,
           "receivingTdsAllowed": 8,
           "sacks": 31,
-          "bigPassesAllowed": 18,
-          "bigRunsAllowed": 7,
-          "QB.passingYards": 25,
-          "QB.rushingYards": 31,
-          "RB.rushingYards": 9,
-          "RB.receivingYards": 10,
-          "RB.receptions": 7,
-          "WR.receivingYards": 28,
-          "WR.receptions": 27,
+          "bigPassesAllowed": 14,
+          "bigRunsAllowed": 14,
+          "QB.passingYards": 24,
+          "QB.rushingYards": 32,
+          "RB.rushingYards": 11,
+          "RB.receivingYards": 11,
+          "RB.receptions": 12,
+          "WR.receivingYards": 27,
+          "WR.receptions": 28,
           "TE.receivingYards": 11,
-          "TE.receptions": 8
+          "TE.receptions": 7
         }
       },
       "GB": {
@@ -1775,115 +1775,115 @@
         "games": 11,
         "ranks": {
           "rushingYardsAllowed": 13,
-          "rushingTdsAllowed": 8,
+          "rushingTdsAllowed": 7,
           "receivingYardsAllowed": 25,
-          "receivingTdsAllowed": 21,
-          "sacks": 9,
-          "bigPassesAllowed": 24,
+          "receivingTdsAllowed": 20,
+          "sacks": 10,
+          "bigPassesAllowed": 23,
           "bigRunsAllowed": 20,
-          "QB.passingYards": 24,
-          "QB.rushingYards": 26,
-          "RB.rushingYards": 11,
-          "RB.receivingYards": 19,
-          "RB.receptions": 18,
-          "WR.receivingYards": 15,
+          "QB.passingYards": 25,
+          "QB.rushingYards": 24,
+          "RB.rushingYards": 8,
+          "RB.receivingYards": 17,
+          "RB.receptions": 16,
+          "WR.receivingYards": 16,
           "WR.receptions": 2,
           "TE.receivingYards": 31,
-          "TE.receptions": 29
+          "TE.receptions": 27
         }
       },
       "TEN": {
-        "rushingYardsAllowed": 1271,
-        "rushingTdsAllowed": 14,
-        "receivingYardsAllowed": 2859,
+        "rushingYardsAllowed": 1363,
+        "rushingTdsAllowed": 18,
+        "receivingYardsAllowed": 3117,
         "receivingTdsAllowed": 18,
-        "sacks": 21,
-        "bigPassesAllowed": 41,
-        "bigRunsAllowed": 30,
-        "byPosition": {
-          "QB": {
-            "passingYards": 2859,
-            "rushingYards": 173
-          },
-          "RB": {
-            "rushingYards": 991,
-            "receivingYards": 334,
-            "receptions": 40
-          },
-          "WR": {
-            "receivingYards": 2086,
-            "receptions": 157
-          },
-          "TE": {
-            "receivingYards": 423,
-            "receptions": 47
-          }
-        },
-        "games": 10,
-        "ranks": {
-          "rushingYardsAllowed": 8,
-          "rushingTdsAllowed": 4,
-          "receivingYardsAllowed": 1,
-          "receivingTdsAllowed": 9,
-          "sacks": 18,
-          "bigPassesAllowed": 1,
-          "bigRunsAllowed": 14,
-          "QB.passingYards": 1,
-          "QB.rushingYards": 14,
-          "RB.rushingYards": 15,
-          "RB.receivingYards": 18,
-          "RB.receptions": 23,
-          "WR.receivingYards": 1,
-          "WR.receptions": 1,
-          "TE.receivingYards": 29,
-          "TE.receptions": 22
-        }
-      },
-      "NYG": {
-        "rushingYardsAllowed": 1171,
-        "rushingTdsAllowed": 7,
-        "receivingYardsAllowed": 2064,
-        "receivingTdsAllowed": 18,
-        "sacks": 20,
-        "bigPassesAllowed": 25,
+        "sacks": 22,
+        "bigPassesAllowed": 45,
         "bigRunsAllowed": 31,
         "byPosition": {
           "QB": {
-            "passingYards": 2064,
-            "rushingYards": 271
+            "passingYards": 3117,
+            "rushingYards": 174
           },
           "RB": {
-            "rushingYards": 877,
-            "receivingYards": 227,
-            "receptions": 35
+            "rushingYards": 1073,
+            "receivingYards": 366,
+            "receptions": 44
           },
           "WR": {
-            "receivingYards": 1389,
-            "receptions": 111
+            "receivingYards": 2222,
+            "receptions": 170
           },
           "TE": {
-            "receivingYards": 445,
-            "receptions": 57
+            "receivingYards": 484,
+            "receptions": 53
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 15,
-          "rushingTdsAllowed": 24,
+          "rushingYardsAllowed": 9,
+          "rushingTdsAllowed": 1,
+          "receivingYardsAllowed": 1,
+          "receivingTdsAllowed": 11,
+          "sacks": 23,
+          "bigPassesAllowed": 1,
+          "bigRunsAllowed": 16,
+          "QB.passingYards": 1,
+          "QB.rushingYards": 17,
+          "RB.rushingYards": 16,
+          "RB.receivingYards": 16,
+          "RB.receptions": 22,
+          "WR.receivingYards": 1,
+          "WR.receptions": 1,
+          "TE.receivingYards": 27,
+          "TE.receptions": 21
+        }
+      },
+      "NYG": {
+        "rushingYardsAllowed": 1359,
+        "rushingTdsAllowed": 10,
+        "receivingYardsAllowed": 2262,
+        "receivingTdsAllowed": 18,
+        "sacks": 20,
+        "bigPassesAllowed": 27,
+        "bigRunsAllowed": 35,
+        "byPosition": {
+          "QB": {
+            "passingYards": 2262,
+            "rushingYards": 324
+          },
+          "RB": {
+            "rushingYards": 1012,
+            "receivingYards": 280,
+            "receptions": 39
+          },
+          "WR": {
+            "receivingYards": 1479,
+            "receptions": 114
+          },
+          "TE": {
+            "receivingYards": 508,
+            "receptions": 63
+          }
+        },
+        "games": 11,
+        "ranks": {
+          "rushingYardsAllowed": 10,
+          "rushingTdsAllowed": 17,
           "receivingYardsAllowed": 28,
-          "receivingTdsAllowed": 10,
-          "sacks": 22,
-          "bigPassesAllowed": 23,
-          "bigRunsAllowed": 11,
+          "receivingTdsAllowed": 12,
+          "sacks": 29,
+          "bigPassesAllowed": 24,
+          "bigRunsAllowed": 8,
           "QB.passingYards": 28,
           "QB.rushingYards": 2,
-          "RB.rushingYards": 21,
-          "RB.receivingYards": 28,
-          "RB.receptions": 27,
-          "WR.receivingYards": 22,
-          "WR.receptions": 17,
-          "TE.receivingYards": 25,
-          "TE.receptions": 9
+          "RB.rushingYards": 18,
+          "RB.receivingYards": 27,
+          "RB.receptions": 28,
+          "WR.receivingYards": 24,
+          "WR.receptions": 20,
+          "TE.receivingYards": 22,
+          "TE.receptions": 8
         }
       },
       "CHI": {
@@ -1916,21 +1916,21 @@
         "games": 11,
         "ranks": {
           "rushingYardsAllowed": 20,
-          "rushingTdsAllowed": 14,
+          "rushingTdsAllowed": 15,
           "receivingYardsAllowed": 14,
-          "receivingTdsAllowed": 22,
+          "receivingTdsAllowed": 21,
           "sacks": 5,
-          "bigPassesAllowed": 16,
+          "bigPassesAllowed": 18,
           "bigRunsAllowed": 21,
           "QB.passingYards": 14,
           "QB.rushingYards": 20,
-          "RB.rushingYards": 18,
-          "RB.receivingYards": 12,
-          "RB.receptions": 16,
+          "RB.rushingYards": 19,
+          "RB.receivingYards": 9,
+          "RB.receptions": 15,
           "WR.receivingYards": 10,
-          "WR.receptions": 22,
-          "TE.receivingYards": 20,
-          "TE.receptions": 28
+          "WR.receptions": 21,
+          "TE.receivingYards": 21,
+          "TE.receptions": 26
         }
       },
       "PHI": {
@@ -1962,116 +1962,116 @@
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 12,
-          "rushingTdsAllowed": 11,
-          "receivingYardsAllowed": 10,
-          "receivingTdsAllowed": 18,
-          "sacks": 15,
-          "bigPassesAllowed": 6,
+          "rushingYardsAllowed": 11,
+          "rushingTdsAllowed": 9,
+          "receivingYardsAllowed": 9,
+          "receivingTdsAllowed": 16,
+          "sacks": 18,
+          "bigPassesAllowed": 7,
           "bigRunsAllowed": 12,
-          "QB.passingYards": 10,
-          "QB.rushingYards": 11,
-          "RB.rushingYards": 12,
-          "RB.receivingYards": 31,
-          "RB.receptions": 29,
+          "QB.passingYards": 9,
+          "QB.rushingYards": 13,
+          "RB.rushingYards": 13,
+          "RB.receivingYards": 32,
+          "RB.receptions": 31,
           "WR.receivingYards": 2,
           "WR.receptions": 3,
-          "TE.receivingYards": 30,
-          "TE.receptions": 30
+          "TE.receivingYards": 29,
+          "TE.receptions": 28
         }
       },
       "BAL": {
-        "rushingYardsAllowed": 1206,
+        "rushingYardsAllowed": 1281,
         "rushingTdsAllowed": 16,
-        "receivingYardsAllowed": 2560,
-        "receivingTdsAllowed": 14,
-        "sacks": 22,
-        "bigPassesAllowed": 32,
-        "bigRunsAllowed": 26,
+        "receivingYardsAllowed": 2906,
+        "receivingTdsAllowed": 16,
+        "sacks": 30,
+        "bigPassesAllowed": 37,
+        "bigRunsAllowed": 27,
         "byPosition": {
           "QB": {
-            "passingYards": 2560,
-            "rushingYards": 198
+            "passingYards": 2906,
+            "rushingYards": 225
           },
           "RB": {
-            "rushingYards": 992,
-            "receivingYards": 176,
-            "receptions": 40
+            "rushingYards": 1040,
+            "receivingYards": 225,
+            "receptions": 46
           },
           "WR": {
-            "receivingYards": 1788,
-            "receptions": 127
+            "receivingYards": 2030,
+            "receptions": 143
           },
           "TE": {
-            "receivingYards": 597,
-            "receptions": 53
+            "receivingYards": 652,
+            "receptions": 57
           }
         },
-        "games": 11,
+        "games": 12,
         "ranks": {
-          "rushingYardsAllowed": 19,
-          "rushingTdsAllowed": 2,
-          "receivingYardsAllowed": 20,
+          "rushingYardsAllowed": 21,
+          "rushingTdsAllowed": 4,
+          "receivingYardsAllowed": 10,
           "receivingTdsAllowed": 24,
-          "sacks": 23,
+          "sacks": 15,
           "bigPassesAllowed": 17,
-          "bigRunsAllowed": 23,
-          "QB.passingYards": 19,
-          "QB.rushingYards": 10,
-          "RB.rushingYards": 19,
-          "RB.receivingYards": 32,
+          "bigRunsAllowed": 24,
+          "QB.passingYards": 10,
+          "QB.rushingYards": 8,
+          "RB.rushingYards": 22,
+          "RB.receivingYards": 31,
           "RB.receptions": 25,
-          "WR.receivingYards": 8,
-          "WR.receptions": 14,
-          "TE.receivingYards": 15,
-          "TE.receptions": 20
+          "WR.receivingYards": 6,
+          "WR.receptions": 13,
+          "TE.receivingYards": 14,
+          "TE.receptions": 23
         }
       },
       "ARI": {
-        "rushingYardsAllowed": 1417,
-        "rushingTdsAllowed": 12,
-        "receivingYardsAllowed": 2649,
+        "rushingYardsAllowed": 1497,
+        "rushingTdsAllowed": 14,
+        "receivingYardsAllowed": 2809,
         "receivingTdsAllowed": 25,
-        "sacks": 22,
+        "sacks": 23,
         "bigPassesAllowed": 34,
-        "bigRunsAllowed": 31,
+        "bigRunsAllowed": 33,
         "byPosition": {
           "QB": {
-            "passingYards": 2649,
-            "rushingYards": 169
+            "passingYards": 2809,
+            "rushingYards": 193
           },
           "RB": {
-            "rushingYards": 1220,
-            "receivingYards": 369,
-            "receptions": 39
+            "rushingYards": 1276,
+            "receivingYards": 385,
+            "receptions": 44
           },
           "WR": {
-            "receivingYards": 1682,
-            "receptions": 111
+            "receivingYards": 1798,
+            "receptions": 123
           },
           "TE": {
-            "receivingYards": 598,
-            "receptions": 61
+            "receivingYards": 626,
+            "receptions": 65
           }
         },
-        "games": 11,
+        "games": 12,
         "ranks": {
-          "rushingYardsAllowed": 6,
-          "rushingTdsAllowed": 12,
-          "receivingYardsAllowed": 15,
-          "receivingTdsAllowed": 1,
-          "sacks": 24,
-          "bigPassesAllowed": 15,
-          "bigRunsAllowed": 16,
-          "QB.passingYards": 15,
-          "QB.rushingYards": 18,
-          "RB.rushingYards": 3,
-          "RB.receivingYards": 17,
-          "RB.receptions": 26,
-          "WR.receivingYards": 12,
-          "WR.receptions": 24,
-          "TE.receivingYards": 14,
-          "TE.receptions": 11
+          "rushingYardsAllowed": 8,
+          "rushingTdsAllowed": 11,
+          "receivingYardsAllowed": 19,
+          "receivingTdsAllowed": 2,
+          "sacks": 27,
+          "bigPassesAllowed": 19,
+          "bigRunsAllowed": 18,
+          "QB.passingYards": 19,
+          "QB.rushingYards": 15,
+          "RB.rushingYards": 9,
+          "RB.receivingYards": 21,
+          "RB.receptions": 27,
+          "WR.receivingYards": 14,
+          "WR.receptions": 23,
+          "TE.receivingYards": 16,
+          "TE.receptions": 14
         }
       },
       "DEN": {
@@ -2103,116 +2103,116 @@
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 11,
-          "rushingTdsAllowed": 29,
+          "rushingYardsAllowed": 7,
+          "rushingTdsAllowed": 30,
           "receivingYardsAllowed": 12,
           "receivingTdsAllowed": 13,
-          "sacks": 6,
+          "sacks": 7,
           "bigPassesAllowed": 20,
-          "bigRunsAllowed": 10,
+          "bigRunsAllowed": 9,
           "QB.passingYards": 12,
-          "QB.rushingYards": 8,
-          "RB.rushingYards": 13,
+          "QB.rushingYards": 9,
+          "RB.rushingYards": 14,
           "RB.receivingYards": 1,
-          "RB.receptions": 12,
+          "RB.receptions": 9,
           "WR.receivingYards": 26,
-          "WR.receptions": 23,
-          "TE.receivingYards": 6,
+          "WR.receptions": 22,
+          "TE.receivingYards": 4,
           "TE.receptions": 5
         }
       },
       "CAR": {
-        "rushingYardsAllowed": 1273,
-        "rushingTdsAllowed": 16,
-        "receivingYardsAllowed": 2237,
-        "receivingTdsAllowed": 14,
-        "sacks": 17,
-        "bigPassesAllowed": 20,
-        "bigRunsAllowed": 32,
+        "rushingYardsAllowed": 1437,
+        "rushingTdsAllowed": 18,
+        "receivingYardsAllowed": 2560,
+        "receivingTdsAllowed": 15,
+        "sacks": 23,
+        "bigPassesAllowed": 23,
+        "bigRunsAllowed": 35,
         "byPosition": {
           "QB": {
-            "passingYards": 2237,
-            "rushingYards": 178
+            "passingYards": 2560,
+            "rushingYards": 198
           },
           "RB": {
-            "rushingYards": 1071,
-            "receivingYards": 309,
-            "receptions": 52
+            "rushingYards": 1215,
+            "receivingYards": 354,
+            "receptions": 59
           },
           "WR": {
-            "receivingYards": 1487,
-            "receptions": 126
+            "receivingYards": 1669,
+            "receptions": 142
           },
           "TE": {
-            "receivingYards": 441,
-            "receptions": 47
-          }
-        },
-        "games": 10,
-        "ranks": {
-          "rushingYardsAllowed": 7,
-          "rushingTdsAllowed": 1,
-          "receivingYardsAllowed": 24,
-          "receivingTdsAllowed": 19,
-          "sacks": 30,
-          "bigPassesAllowed": 31,
-          "bigRunsAllowed": 8,
-          "QB.passingYards": 23,
-          "QB.rushingYards": 12,
-          "RB.rushingYards": 10,
-          "RB.receivingYards": 21,
-          "RB.receptions": 6,
-          "WR.receivingYards": 14,
-          "WR.receptions": 8,
-          "TE.receivingYards": 26,
-          "TE.receptions": 23
-        }
-      },
-      "SEA": {
-        "rushingYardsAllowed": 867,
-        "rushingTdsAllowed": 8,
-        "receivingYardsAllowed": 1662,
-        "receivingTdsAllowed": 9,
-        "sacks": 27,
-        "bigPassesAllowed": 16,
-        "bigRunsAllowed": 16,
-        "byPosition": {
-          "QB": {
-            "passingYards": 1662,
-            "rushingYards": 154
-          },
-          "RB": {
-            "rushingYards": 670,
-            "receivingYards": 300,
-            "receptions": 50
-          },
-          "WR": {
-            "receivingYards": 936,
-            "receptions": 90
-          },
-          "TE": {
-            "receivingYards": 426,
+            "receivingYards": 537,
             "receptions": 55
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 29,
-          "rushingTdsAllowed": 21,
+          "rushingYardsAllowed": 6,
+          "rushingTdsAllowed": 2,
+          "receivingYardsAllowed": 22,
+          "receivingTdsAllowed": 22,
+          "sacks": 21,
+          "bigPassesAllowed": 31,
+          "bigRunsAllowed": 10,
+          "QB.passingYards": 21,
+          "QB.rushingYards": 12,
+          "RB.rushingYards": 3,
+          "RB.receivingYards": 20,
+          "RB.receptions": 3,
+          "WR.receivingYards": 12,
+          "WR.receptions": 4,
+          "TE.receivingYards": 20,
+          "TE.receptions": 19
+        }
+      },
+      "SEA": {
+        "rushingYardsAllowed": 968,
+        "rushingTdsAllowed": 8,
+        "receivingYardsAllowed": 1887,
+        "receivingTdsAllowed": 11,
+        "sacks": 28,
+        "bigPassesAllowed": 20,
+        "bigRunsAllowed": 20,
+        "byPosition": {
+          "QB": {
+            "passingYards": 1887,
+            "rushingYards": 172
+          },
+          "RB": {
+            "rushingYards": 731,
+            "receivingYards": 326,
+            "receptions": 55
+          },
+          "WR": {
+            "receivingYards": 1075,
+            "receptions": 100
+          },
+          "TE": {
+            "receivingYards": 486,
+            "receptions": 58
+          }
+        },
+        "games": 11,
+        "ranks": {
+          "rushingYardsAllowed": 30,
+          "rushingTdsAllowed": 22,
           "receivingYardsAllowed": 32,
           "receivingTdsAllowed": 30,
-          "sacks": 10,
+          "sacks": 14,
           "bigPassesAllowed": 32,
           "bigRunsAllowed": 31,
           "QB.passingYards": 32,
-          "QB.rushingYards": 17,
+          "QB.rushingYards": 18,
           "RB.rushingYards": 31,
-          "RB.receivingYards": 22,
-          "RB.receptions": 9,
+          "RB.receivingYards": 23,
+          "RB.receptions": 7,
           "WR.receivingYards": 32,
           "WR.receptions": 31,
-          "TE.receivingYards": 28,
-          "TE.receptions": 13
+          "TE.receivingYards": 26,
+          "TE.receptions": 16
         }
       },
       "BUF": {
@@ -2244,22 +2244,22 @@
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 27,
+          "rushingYardsAllowed": 29,
           "rushingTdsAllowed": 23,
           "receivingYardsAllowed": 18,
           "receivingTdsAllowed": 23,
-          "sacks": 16,
-          "bigPassesAllowed": 11,
-          "bigRunsAllowed": 24,
-          "QB.passingYards": 18,
+          "sacks": 19,
+          "bigPassesAllowed": 9,
+          "bigRunsAllowed": 23,
+          "QB.passingYards": 17,
           "QB.rushingYards": 22,
-          "RB.rushingYards": 23,
-          "RB.receivingYards": 8,
+          "RB.rushingYards": 25,
+          "RB.receivingYards": 5,
           "RB.receptions": 4,
-          "WR.receivingYards": 24,
-          "WR.receptions": 20,
-          "TE.receivingYards": 9,
-          "TE.receptions": 12
+          "WR.receivingYards": 22,
+          "WR.receptions": 18,
+          "TE.receivingYards": 10,
+          "TE.receptions": 10
         }
       },
       "LA": {
@@ -2294,66 +2294,66 @@
           "rushingYardsAllowed": 26,
           "rushingTdsAllowed": 32,
           "receivingYardsAllowed": 30,
-          "receivingTdsAllowed": 28,
-          "sacks": 25,
+          "receivingTdsAllowed": 26,
+          "sacks": 24,
           "bigPassesAllowed": 29,
           "bigRunsAllowed": 25,
-          "QB.passingYards": 31,
+          "QB.passingYards": 30,
           "QB.rushingYards": 5,
           "RB.rushingYards": 30,
-          "RB.receivingYards": 5,
-          "RB.receptions": 11,
+          "RB.receivingYards": 4,
+          "RB.receptions": 8,
           "WR.receivingYards": 31,
           "WR.receptions": 32,
-          "TE.receivingYards": 23,
-          "TE.receptions": 17
+          "TE.receivingYards": 24,
+          "TE.receptions": 18
         }
       },
       "NE": {
-        "rushingYardsAllowed": 1061,
-        "rushingTdsAllowed": 10,
-        "receivingYardsAllowed": 2566,
+        "rushingYardsAllowed": 1202,
+        "rushingTdsAllowed": 11,
+        "receivingYardsAllowed": 2746,
         "receivingTdsAllowed": 17,
-        "sacks": 27,
-        "bigPassesAllowed": 36,
-        "bigRunsAllowed": 27,
+        "sacks": 29,
+        "bigPassesAllowed": 39,
+        "bigRunsAllowed": 32,
         "byPosition": {
           "QB": {
-            "passingYards": 2566,
-            "rushingYards": 86
+            "passingYards": 2746,
+            "rushingYards": 111
           },
           "RB": {
-            "rushingYards": 943,
-            "receivingYards": 375,
-            "receptions": 41
+            "rushingYards": 1062,
+            "receivingYards": 414,
+            "receptions": 46
           },
           "WR": {
-            "receivingYards": 1744,
-            "receptions": 126
+            "receivingYards": 1885,
+            "receptions": 136
           },
           "TE": {
             "receivingYards": 447,
             "receptions": 47
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 21,
-          "rushingTdsAllowed": 15,
-          "receivingYardsAllowed": 5,
-          "receivingTdsAllowed": 12,
-          "sacks": 11,
+          "rushingYardsAllowed": 19,
+          "rushingTdsAllowed": 16,
+          "receivingYardsAllowed": 6,
+          "receivingTdsAllowed": 15,
+          "sacks": 13,
           "bigPassesAllowed": 5,
-          "bigRunsAllowed": 18,
-          "QB.passingYards": 5,
-          "QB.rushingYards": 29,
+          "bigRunsAllowed": 15,
+          "QB.passingYards": 6,
+          "QB.rushingYards": 27,
           "RB.rushingYards": 17,
-          "RB.receivingYards": 11,
+          "RB.receivingYards": 8,
           "RB.receptions": 20,
           "WR.receivingYards": 4,
           "WR.receptions": 9,
-          "TE.receivingYards": 24,
-          "TE.receptions": 24
+          "TE.receivingYards": 30,
+          "TE.receptions": 29
         }
       },
       "KC": {
@@ -2386,162 +2386,162 @@
         "games": 11,
         "ranks": {
           "rushingYardsAllowed": 22,
-          "rushingTdsAllowed": 25,
+          "rushingTdsAllowed": 27,
           "receivingYardsAllowed": 27,
           "receivingTdsAllowed": 32,
-          "sacks": 26,
+          "sacks": 25,
           "bigPassesAllowed": 25,
           "bigRunsAllowed": 22,
           "QB.passingYards": 27,
-          "QB.rushingYards": 9,
-          "RB.rushingYards": 24,
-          "RB.receivingYards": 15,
-          "RB.receptions": 19,
+          "QB.rushingYards": 10,
+          "RB.rushingYards": 26,
+          "RB.receivingYards": 14,
+          "RB.receptions": 17,
           "WR.receivingYards": 30,
           "WR.receptions": 30,
-          "TE.receivingYards": 8,
+          "TE.receivingYards": 9,
           "TE.receptions": 3
         }
       },
       "CIN": {
-        "rushingYardsAllowed": 1265,
+        "rushingYardsAllowed": 1352,
         "rushingTdsAllowed": 9,
-        "receivingYardsAllowed": 2423,
-        "receivingTdsAllowed": 11,
-        "sacks": 29,
-        "bigPassesAllowed": 34,
-        "bigRunsAllowed": 35,
+        "receivingYardsAllowed": 2661,
+        "receivingTdsAllowed": 12,
+        "sacks": 31,
+        "bigPassesAllowed": 38,
+        "bigRunsAllowed": 38,
         "byPosition": {
           "QB": {
-            "passingYards": 2423,
-            "rushingYards": 309
+            "passingYards": 2661,
+            "rushingYards": 326
           },
           "RB": {
-            "rushingYards": 886,
-            "receivingYards": 320,
-            "receptions": 47
+            "rushingYards": 954,
+            "receivingYards": 355,
+            "receptions": 53
           },
           "WR": {
-            "receivingYards": 1352,
-            "receptions": 106
+            "receivingYards": 1546,
+            "receptions": 119
           },
           "TE": {
-            "receivingYards": 751,
-            "receptions": 60
-          }
-        },
-        "games": 10,
-        "ranks": {
-          "rushingYardsAllowed": 9,
-          "rushingTdsAllowed": 18,
-          "receivingYardsAllowed": 11,
-          "receivingTdsAllowed": 26,
-          "sacks": 7,
-          "bigPassesAllowed": 7,
-          "bigRunsAllowed": 3,
-          "QB.passingYards": 11,
-          "QB.rushingYards": 1,
-          "RB.rushingYards": 20,
-          "RB.receivingYards": 20,
-          "RB.receptions": 14,
-          "WR.receivingYards": 25,
-          "WR.receptions": 19,
-          "TE.receivingYards": 2,
-          "TE.receptions": 7
-        }
-      },
-      "LV": {
-        "rushingYardsAllowed": 1644,
-        "rushingTdsAllowed": 16,
-        "receivingYardsAllowed": 2703,
-        "receivingTdsAllowed": 23,
-        "sacks": 23,
-        "bigPassesAllowed": 35,
-        "bigRunsAllowed": 44,
-        "byPosition": {
-          "QB": {
-            "passingYards": 2703,
-            "rushingYards": 166
-          },
-          "RB": {
-            "rushingYards": 1436,
-            "receivingYards": 313,
-            "receptions": 37
-          },
-          "WR": {
-            "receivingYards": 1789,
-            "receptions": 109
-          },
-          "TE": {
-            "receivingYards": 601,
-            "receptions": 70
+            "receivingYards": 760,
+            "receptions": 61
           }
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 1,
-          "rushingTdsAllowed": 3,
-          "receivingYardsAllowed": 8,
-          "receivingTdsAllowed": 2,
-          "sacks": 21,
-          "bigPassesAllowed": 14,
+          "rushingYardsAllowed": 12,
+          "rushingTdsAllowed": 20,
+          "receivingYardsAllowed": 11,
+          "receivingTdsAllowed": 27,
+          "sacks": 9,
+          "bigPassesAllowed": 8,
+          "bigRunsAllowed": 4,
+          "QB.passingYards": 11,
+          "QB.rushingYards": 1,
+          "RB.rushingYards": 21,
+          "RB.receivingYards": 19,
+          "RB.receptions": 10,
+          "WR.receivingYards": 20,
+          "WR.receptions": 16,
+          "TE.receivingYards": 3,
+          "TE.receptions": 11
+        }
+      },
+      "LV": {
+        "rushingYardsAllowed": 1721,
+        "rushingTdsAllowed": 16,
+        "receivingYardsAllowed": 2973,
+        "receivingTdsAllowed": 24,
+        "sacks": 26,
+        "bigPassesAllowed": 39,
+        "bigRunsAllowed": 47,
+        "byPosition": {
+          "QB": {
+            "passingYards": 2973,
+            "rushingYards": 192
+          },
+          "RB": {
+            "rushingYards": 1489,
+            "receivingYards": 357,
+            "receptions": 42
+          },
+          "WR": {
+            "receivingYards": 1963,
+            "receptions": 122
+          },
+          "TE": {
+            "receivingYards": 653,
+            "receptions": 76
+          }
+        },
+        "games": 12,
+        "ranks": {
+          "rushingYardsAllowed": 2,
+          "rushingTdsAllowed": 5,
+          "receivingYardsAllowed": 7,
+          "receivingTdsAllowed": 3,
+          "sacks": 20,
+          "bigPassesAllowed": 10,
           "bigRunsAllowed": 2,
-          "QB.passingYards": 8,
-          "QB.rushingYards": 19,
+          "QB.passingYards": 7,
+          "QB.rushingYards": 16,
           "RB.rushingYards": 1,
-          "RB.receivingYards": 24,
+          "RB.receivingYards": 22,
           "RB.receptions": 30,
-          "WR.receivingYards": 7,
-          "WR.receptions": 26,
+          "WR.receivingYards": 8,
+          "WR.receptions": 25,
           "TE.receivingYards": 13,
           "TE.receptions": 4
         }
       },
       "CLE": {
-        "rushingYardsAllowed": 1263,
+        "rushingYardsAllowed": 1336,
         "rushingTdsAllowed": 8,
-        "receivingYardsAllowed": 2193,
-        "receivingTdsAllowed": 15,
-        "sacks": 27,
-        "bigPassesAllowed": 29,
-        "bigRunsAllowed": 41,
+        "receivingYardsAllowed": 2367,
+        "receivingTdsAllowed": 16,
+        "sacks": 33,
+        "bigPassesAllowed": 34,
+        "bigRunsAllowed": 44,
         "byPosition": {
           "QB": {
-            "passingYards": 2193,
-            "rushingYards": 140
+            "passingYards": 2367,
+            "rushingYards": 150
           },
           "RB": {
-            "rushingYards": 1104,
-            "receivingYards": 189,
-            "receptions": 35
+            "rushingYards": 1167,
+            "receivingYards": 263,
+            "receptions": 39
           },
           "WR": {
-            "receivingYards": 1465,
-            "receptions": 113
+            "receivingYards": 1492,
+            "receptions": 115
           },
           "TE": {
-            "receivingYards": 531,
-            "receptions": 48
+            "receivingYards": 604,
+            "receptions": 53
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 10,
-          "rushingTdsAllowed": 22,
+          "rushingYardsAllowed": 14,
+          "rushingTdsAllowed": 24,
           "receivingYardsAllowed": 26,
-          "receivingTdsAllowed": 16,
-          "sacks": 12,
-          "bigPassesAllowed": 19,
+          "receivingTdsAllowed": 17,
+          "sacks": 6,
+          "bigPassesAllowed": 15,
           "bigRunsAllowed": 1,
           "QB.passingYards": 26,
           "QB.rushingYards": 21,
-          "RB.rushingYards": 5,
-          "RB.receivingYards": 30,
-          "RB.receptions": 28,
-          "WR.receivingYards": 18,
-          "WR.receptions": 15,
-          "TE.receivingYards": 16,
-          "TE.receptions": 21
+          "RB.rushingYards": 10,
+          "RB.receivingYards": 29,
+          "RB.receptions": 29,
+          "WR.receivingYards": 23,
+          "WR.receptions": 19,
+          "TE.receivingYards": 12,
+          "TE.receptions": 22
         }
       },
       "DAL": {
@@ -2573,302 +2573,302 @@
         },
         "games": 12,
         "ranks": {
-          "rushingYardsAllowed": 2,
-          "rushingTdsAllowed": 5,
-          "receivingYardsAllowed": 4,
+          "rushingYardsAllowed": 1,
+          "rushingTdsAllowed": 6,
+          "receivingYardsAllowed": 3,
           "receivingTdsAllowed": 4,
-          "sacks": 13,
-          "bigPassesAllowed": 3,
+          "sacks": 12,
+          "bigPassesAllowed": 2,
           "bigRunsAllowed": 13,
-          "QB.passingYards": 4,
+          "QB.passingYards": 3,
           "QB.rushingYards": 3,
-          "RB.rushingYards": 8,
-          "RB.receivingYards": 14,
-          "RB.receptions": 24,
+          "RB.rushingYards": 4,
+          "RB.receivingYards": 13,
+          "RB.receptions": 23,
           "WR.receivingYards": 3,
-          "WR.receptions": 4,
-          "TE.receivingYards": 21,
-          "TE.receptions": 18
+          "WR.receptions": 6,
+          "TE.receivingYards": 23,
+          "TE.receptions": 20
         }
       },
       "NO": {
-        "rushingYardsAllowed": 1314,
-        "rushingTdsAllowed": 13,
-        "receivingYardsAllowed": 2426,
-        "receivingTdsAllowed": 15,
-        "sacks": 28,
-        "bigPassesAllowed": 33,
-        "bigRunsAllowed": 32,
+        "rushingYardsAllowed": 1440,
+        "rushingTdsAllowed": 14,
+        "receivingYardsAllowed": 2567,
+        "receivingTdsAllowed": 16,
+        "sacks": 30,
+        "bigPassesAllowed": 35,
+        "bigRunsAllowed": 36,
         "byPosition": {
           "QB": {
-            "passingYards": 2426,
-            "rushingYards": 164
+            "passingYards": 2567,
+            "rushingYards": 199
           },
           "RB": {
-            "rushingYards": 1102,
-            "receivingYards": 390,
-            "receptions": 46
+            "rushingYards": 1193,
+            "receivingYards": 393,
+            "receptions": 47
           },
           "WR": {
-            "receivingYards": 1395,
-            "receptions": 100
-          },
-          "TE": {
-            "receivingYards": 641,
-            "receptions": 57
-          }
-        },
-        "games": 10,
-        "ranks": {
-          "rushingYardsAllowed": 5,
-          "rushingTdsAllowed": 6,
-          "receivingYardsAllowed": 9,
-          "receivingTdsAllowed": 17,
-          "sacks": 8,
-          "bigPassesAllowed": 9,
-          "bigRunsAllowed": 9,
-          "QB.passingYards": 9,
-          "QB.rushingYards": 15,
-          "RB.rushingYards": 6,
-          "RB.receivingYards": 7,
-          "RB.receptions": 15,
-          "WR.receivingYards": 21,
-          "WR.receptions": 25,
-          "TE.receivingYards": 5,
-          "TE.receptions": 10
-        }
-      },
-      "MIN": {
-        "rushingYardsAllowed": 1097,
-        "rushingTdsAllowed": 6,
-        "receivingYardsAllowed": 1978,
-        "receivingTdsAllowed": 9,
-        "sacks": 38,
-        "bigPassesAllowed": 21,
-        "bigRunsAllowed": 29,
-        "byPosition": {
-          "QB": {
-            "passingYards": 1978,
-            "rushingYards": 93
-          },
-          "RB": {
-            "rushingYards": 951,
-            "receivingYards": 226,
-            "receptions": 33
-          },
-          "WR": {
-            "receivingYards": 1316,
+            "receivingYards": 1475,
             "receptions": 105
           },
           "TE": {
-            "receivingYards": 436,
-            "receptions": 37
+            "receivingYards": 699,
+            "receptions": 62
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 18,
-          "rushingTdsAllowed": 26,
+          "rushingYardsAllowed": 5,
+          "rushingTdsAllowed": 8,
+          "receivingYardsAllowed": 20,
+          "receivingTdsAllowed": 18,
+          "sacks": 11,
+          "bigPassesAllowed": 12,
+          "bigRunsAllowed": 6,
+          "QB.passingYards": 20,
+          "QB.rushingYards": 11,
+          "RB.rushingYards": 5,
+          "RB.receivingYards": 12,
+          "RB.receptions": 19,
+          "WR.receivingYards": 25,
+          "WR.receptions": 29,
+          "TE.receivingYards": 5,
+          "TE.receptions": 9
+        }
+      },
+      "MIN": {
+        "rushingYardsAllowed": 1294,
+        "rushingTdsAllowed": 8,
+        "receivingYardsAllowed": 2153,
+        "receivingTdsAllowed": 9,
+        "sacks": 41,
+        "bigPassesAllowed": 24,
+        "bigRunsAllowed": 36,
+        "byPosition": {
+          "QB": {
+            "passingYards": 2153,
+            "rushingYards": 110
+          },
+          "RB": {
+            "rushingYards": 1120,
+            "receivingYards": 258,
+            "receptions": 35
+          },
+          "WR": {
+            "receivingYards": 1430,
+            "receptions": 112
+          },
+          "TE": {
+            "receivingYards": 465,
+            "receptions": 42
+          }
+        },
+        "games": 11,
+        "ranks": {
+          "rushingYardsAllowed": 17,
+          "rushingTdsAllowed": 25,
           "receivingYardsAllowed": 31,
           "receivingTdsAllowed": 31,
           "sacks": 1,
           "bigPassesAllowed": 30,
-          "bigRunsAllowed": 15,
-          "QB.passingYards": 30,
-          "QB.rushingYards": 27,
-          "RB.rushingYards": 16,
-          "RB.receivingYards": 29,
-          "RB.receptions": 31,
-          "WR.receivingYards": 27,
-          "WR.receptions": 21,
-          "TE.receivingYards": 27,
+          "bigRunsAllowed": 7,
+          "QB.passingYards": 31,
+          "QB.rushingYards": 28,
+          "RB.rushingYards": 15,
+          "RB.receivingYards": 30,
+          "RB.receptions": 32,
+          "WR.receivingYards": 28,
+          "WR.receptions": 24,
+          "TE.receivingYards": 28,
           "TE.receptions": 32
         }
       },
       "LAC": {
-        "rushingYardsAllowed": 1157,
-        "rushingTdsAllowed": 13,
-        "receivingYardsAllowed": 2361,
-        "receivingTdsAllowed": 16,
-        "sacks": 16,
-        "bigPassesAllowed": 28,
-        "bigRunsAllowed": 27,
+        "rushingYardsAllowed": 1309,
+        "rushingTdsAllowed": 16,
+        "receivingYardsAllowed": 2549,
+        "receivingTdsAllowed": 18,
+        "sacks": 18,
+        "bigPassesAllowed": 30,
+        "bigRunsAllowed": 31,
         "byPosition": {
           "QB": {
-            "passingYards": 2361,
-            "rushingYards": 93
+            "passingYards": 2549,
+            "rushingYards": 102
           },
           "RB": {
-            "rushingYards": 1019,
-            "receivingYards": 239,
-            "receptions": 41
+            "rushingYards": 1160,
+            "receivingYards": 270,
+            "receptions": 45
           },
           "WR": {
-            "receivingYards": 1538,
-            "receptions": 112
+            "receivingYards": 1588,
+            "receptions": 117
           },
           "TE": {
-            "receivingYards": 583,
-            "receptions": 49
+            "receivingYards": 690,
+            "receptions": 57
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 17,
-          "rushingTdsAllowed": 7,
-          "receivingYardsAllowed": 17,
-          "receivingTdsAllowed": 15,
+          "rushingYardsAllowed": 15,
+          "rushingTdsAllowed": 3,
+          "receivingYardsAllowed": 23,
+          "receivingTdsAllowed": 14,
           "sacks": 32,
-          "bigPassesAllowed": 21,
-          "bigRunsAllowed": 19,
-          "QB.passingYards": 17,
-          "QB.rushingYards": 28,
-          "RB.rushingYards": 14,
-          "RB.receivingYards": 27,
+          "bigPassesAllowed": 22,
+          "bigRunsAllowed": 17,
+          "QB.passingYards": 23,
+          "QB.rushingYards": 29,
+          "RB.rushingYards": 12,
+          "RB.receivingYards": 28,
           "RB.receptions": 21,
-          "WR.receivingYards": 11,
-          "WR.receptions": 16,
-          "TE.receivingYards": 10,
-          "TE.receptions": 19
+          "WR.receivingYards": 19,
+          "WR.receptions": 17,
+          "TE.receivingYards": 6,
+          "TE.receptions": 17
         }
       },
       "JAC": {
-        "rushingYardsAllowed": 896,
-        "rushingTdsAllowed": 6,
-        "receivingYardsAllowed": 2311,
-        "receivingTdsAllowed": 11,
-        "sacks": 18,
-        "bigPassesAllowed": 24,
-        "bigRunsAllowed": 19,
+        "rushingYardsAllowed": 1019,
+        "rushingTdsAllowed": 7,
+        "receivingYardsAllowed": 2564,
+        "receivingTdsAllowed": 12,
+        "sacks": 21,
+        "bigPassesAllowed": 27,
+        "bigRunsAllowed": 21,
         "byPosition": {
           "QB": {
-            "passingYards": 2298,
-            "rushingYards": 178
+            "passingYards": 2551,
+            "rushingYards": 221
           },
           "RB": {
-            "rushingYards": 646,
-            "receivingYards": 346,
-            "receptions": 53
+            "rushingYards": 724,
+            "receivingYards": 363,
+            "receptions": 58
           },
           "WR": {
-            "receivingYards": 1622,
-            "receptions": 124
+            "receivingYards": 1834,
+            "receptions": 142
           },
           "TE": {
-            "receivingYards": 343,
-            "receptions": 41
+            "receivingYards": 367,
+            "receptions": 45
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 28,
-          "rushingTdsAllowed": 27,
-          "receivingYardsAllowed": 22,
-          "receivingTdsAllowed": 27,
-          "sacks": 27,
-          "bigPassesAllowed": 27,
-          "bigRunsAllowed": 28,
+          "rushingYardsAllowed": 27,
+          "rushingTdsAllowed": 28,
+          "receivingYardsAllowed": 21,
+          "receivingTdsAllowed": 28,
+          "sacks": 28,
+          "bigPassesAllowed": 26,
+          "bigRunsAllowed": 30,
           "QB.passingYards": 22,
-          "QB.rushingYards": 13,
+          "QB.rushingYards": 6,
           "RB.rushingYards": 32,
-          "RB.receivingYards": 16,
-          "RB.receptions": 3,
-          "WR.receivingYards": 9,
-          "WR.receptions": 11,
+          "RB.receivingYards": 18,
+          "RB.receptions": 5,
+          "WR.receivingYards": 7,
+          "WR.receptions": 5,
           "TE.receivingYards": 32,
           "TE.receptions": 31
         }
       },
       "TB": {
-        "rushingYardsAllowed": 821,
-        "rushingTdsAllowed": 5,
-        "receivingYardsAllowed": 2319,
-        "receivingTdsAllowed": 14,
-        "sacks": 18,
-        "bigPassesAllowed": 24,
-        "bigRunsAllowed": 19,
+        "rushingYardsAllowed": 1016,
+        "rushingTdsAllowed": 8,
+        "receivingYardsAllowed": 2623,
+        "receivingTdsAllowed": 16,
+        "sacks": 20,
+        "bigPassesAllowed": 27,
+        "bigRunsAllowed": 24,
         "byPosition": {
           "QB": {
-            "passingYards": 2319,
+            "passingYards": 2623,
             "rushingYards": 113
           },
           "RB": {
-            "rushingYards": 695,
-            "receivingYards": 289,
-            "receptions": 44
+            "rushingYards": 890,
+            "receivingYards": 311,
+            "receptions": 48
           },
           "WR": {
-            "receivingYards": 1382,
-            "receptions": 111
+            "receivingYards": 1626,
+            "receptions": 124
           },
           "TE": {
-            "receivingYards": 648,
-            "receptions": 55
+            "receivingYards": 686,
+            "receptions": 60
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 31,
-          "rushingTdsAllowed": 31,
-          "receivingYardsAllowed": 21,
-          "receivingTdsAllowed": 20,
-          "sacks": 28,
-          "bigPassesAllowed": 28,
-          "bigRunsAllowed": 29,
-          "QB.passingYards": 20,
-          "QB.rushingYards": 24,
-          "RB.rushingYards": 29,
-          "RB.receivingYards": 23,
-          "RB.receptions": 17,
-          "WR.receivingYards": 23,
-          "WR.receptions": 18,
-          "TE.receivingYards": 4,
-          "TE.receptions": 14
+          "rushingYardsAllowed": 28,
+          "rushingTdsAllowed": 26,
+          "receivingYardsAllowed": 15,
+          "receivingTdsAllowed": 19,
+          "sacks": 30,
+          "bigPassesAllowed": 27,
+          "bigRunsAllowed": 26,
+          "QB.passingYards": 15,
+          "QB.rushingYards": 26,
+          "RB.rushingYards": 23,
+          "RB.receivingYards": 25,
+          "RB.receptions": 18,
+          "WR.receivingYards": 18,
+          "WR.receptions": 14,
+          "TE.receivingYards": 7,
+          "TE.receptions": 13
         }
       },
       "WAS": {
-        "rushingYardsAllowed": 965,
+        "rushingYardsAllowed": 1116,
         "rushingTdsAllowed": 9,
-        "receivingYardsAllowed": 2641,
-        "receivingTdsAllowed": 19,
-        "sacks": 21,
-        "bigPassesAllowed": 32,
-        "bigRunsAllowed": 21,
+        "receivingYardsAllowed": 2805,
+        "receivingTdsAllowed": 21,
+        "sacks": 22,
+        "bigPassesAllowed": 34,
+        "bigRunsAllowed": 24,
         "byPosition": {
           "QB": {
-            "passingYards": 2627,
-            "rushingYards": 196
+            "passingYards": 2791,
+            "rushingYards": 207
           },
           "RB": {
-            "rushingYards": 746,
-            "receivingYards": 414,
-            "receptions": 51
+            "rushingYards": 886,
+            "receivingYards": 427,
+            "receptions": 52
           },
           "WR": {
-            "receivingYards": 1423,
-            "receptions": 125
+            "receivingYards": 1507,
+            "receptions": 133
           },
           "TE": {
-            "receivingYards": 804,
-            "receptions": 69
+            "receivingYards": 871,
+            "receptions": 75
           }
         },
-        "games": 10,
+        "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 24,
-          "rushingTdsAllowed": 19,
-          "receivingYardsAllowed": 3,
-          "receivingTdsAllowed": 6,
-          "sacks": 19,
-          "bigPassesAllowed": 12,
-          "bigRunsAllowed": 26,
-          "QB.passingYards": 2,
-          "QB.rushingYards": 6,
-          "RB.rushingYards": 26,
-          "RB.receivingYards": 4,
-          "RB.receptions": 8,
-          "WR.receivingYards": 20,
-          "WR.receptions": 10,
+          "rushingYardsAllowed": 23,
+          "rushingTdsAllowed": 21,
+          "receivingYardsAllowed": 4,
+          "receivingTdsAllowed": 5,
+          "sacks": 26,
+          "bigPassesAllowed": 16,
+          "bigRunsAllowed": 27,
+          "QB.passingYards": 4,
+          "QB.rushingYards": 7,
+          "RB.rushingYards": 24,
+          "RB.receivingYards": 6,
+          "RB.receptions": 13,
+          "WR.receivingYards": 21,
+          "WR.receptions": 12,
           "TE.receivingYards": 1,
           "TE.receptions": 2
         }
@@ -2902,114 +2902,114 @@
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 23,
-          "rushingTdsAllowed": 17,
+          "rushingYardsAllowed": 25,
+          "rushingTdsAllowed": 18,
           "receivingYardsAllowed": 2,
-          "receivingTdsAllowed": 3,
+          "receivingTdsAllowed": 1,
           "sacks": 2,
           "bigPassesAllowed": 4,
-          "bigRunsAllowed": 17,
-          "QB.passingYards": 3,
+          "bigRunsAllowed": 19,
+          "QB.passingYards": 2,
           "QB.rushingYards": 4,
-          "RB.rushingYards": 25,
+          "RB.rushingYards": 27,
           "RB.receivingYards": 3,
-          "RB.receptions": 13,
+          "RB.receptions": 14,
           "WR.receivingYards": 13,
-          "WR.receptions": 5,
-          "TE.receivingYards": 3,
+          "WR.receptions": 7,
+          "TE.receivingYards": 2,
           "TE.receptions": 1
         }
       },
       "NYJ": {
-        "rushingYardsAllowed": 1511,
+        "rushingYardsAllowed": 1588,
         "rushingTdsAllowed": 14,
-        "receivingYardsAllowed": 2236,
-        "receivingTdsAllowed": 19,
-        "sacks": 29,
-        "bigPassesAllowed": 27,
-        "bigRunsAllowed": 38,
+        "receivingYardsAllowed": 2454,
+        "receivingTdsAllowed": 20,
+        "sacks": 34,
+        "bigPassesAllowed": 29,
+        "bigRunsAllowed": 40,
         "byPosition": {
           "QB": {
-            "passingYards": 2236,
-            "rushingYards": 174
+            "passingYards": 2454,
+            "rushingYards": 185
           },
           "RB": {
-            "rushingYards": 1283,
-            "receivingYards": 288,
-            "receptions": 36
+            "rushingYards": 1348,
+            "receivingYards": 355,
+            "receptions": 46
           },
           "WR": {
-            "receivingYards": 1287,
-            "receptions": 107
+            "receivingYards": 1373,
+            "receptions": 116
           },
           "TE": {
-            "receivingYards": 661,
-            "receptions": 57
+            "receivingYards": 726,
+            "receptions": 65
+          }
+        },
+        "games": 12,
+        "ranks": {
+          "rushingYardsAllowed": 4,
+          "rushingTdsAllowed": 12,
+          "receivingYardsAllowed": 29,
+          "receivingTdsAllowed": 9,
+          "sacks": 8,
+          "bigPassesAllowed": 28,
+          "bigRunsAllowed": 5,
+          "QB.passingYards": 29,
+          "QB.rushingYards": 19,
+          "RB.rushingYards": 2,
+          "RB.receivingYards": 24,
+          "RB.receptions": 26,
+          "WR.receivingYards": 29,
+          "WR.receptions": 27,
+          "TE.receivingYards": 8,
+          "TE.receptions": 15
+        }
+      },
+      "HOU": {
+        "rushingYardsAllowed": 1089,
+        "rushingTdsAllowed": 13,
+        "receivingYardsAllowed": 2763,
+        "receivingTdsAllowed": 13,
+        "sacks": 35,
+        "bigPassesAllowed": 41,
+        "bigRunsAllowed": 22,
+        "byPosition": {
+          "QB": {
+            "passingYards": 2763,
+            "rushingYards": 117
+          },
+          "RB": {
+            "rushingYards": 959,
+            "receivingYards": 295,
+            "receptions": 53
+          },
+          "WR": {
+            "receivingYards": 1869,
+            "receptions": 122
+          },
+          "TE": {
+            "receivingYards": 540,
+            "receptions": 49
           }
         },
         "games": 11,
         "ranks": {
-          "rushingYardsAllowed": 3,
-          "rushingTdsAllowed": 9,
-          "receivingYardsAllowed": 29,
-          "receivingTdsAllowed": 11,
-          "sacks": 14,
-          "bigPassesAllowed": 26,
-          "bigRunsAllowed": 4,
-          "QB.passingYards": 29,
-          "QB.rushingYards": 16,
-          "RB.rushingYards": 2,
-          "RB.receivingYards": 26,
-          "RB.receptions": 32,
-          "WR.receivingYards": 29,
-          "WR.receptions": 29,
-          "TE.receivingYards": 7,
-          "TE.receptions": 16
-        }
-      },
-      "HOU": {
-        "rushingYardsAllowed": 961,
-        "rushingTdsAllowed": 12,
-        "receivingYardsAllowed": 2512,
-        "receivingTdsAllowed": 12,
-        "sacks": 35,
-        "bigPassesAllowed": 38,
-        "bigRunsAllowed": 19,
-        "byPosition": {
-          "QB": {
-            "passingYards": 2512,
-            "rushingYards": 113
-          },
-          "RB": {
-            "rushingYards": 835,
-            "receivingYards": 268,
-            "receptions": 50
-          },
-          "WR": {
-            "receivingYards": 1702,
-            "receptions": 116
-          },
-          "TE": {
-            "receivingYards": 483,
-            "receptions": 45
-          }
-        },
-        "games": 10,
-        "ranks": {
-          "rushingYardsAllowed": 25,
+          "rushingYardsAllowed": 24,
           "rushingTdsAllowed": 10,
-          "receivingYardsAllowed": 7,
+          "receivingYardsAllowed": 5,
           "receivingTdsAllowed": 25,
           "sacks": 3,
-          "bigPassesAllowed": 2,
-          "bigRunsAllowed": 30,
-          "QB.passingYards": 7,
+          "bigPassesAllowed": 3,
+          "bigRunsAllowed": 28,
+          "QB.passingYards": 5,
           "QB.rushingYards": 25,
-          "RB.rushingYards": 22,
-          "RB.receivingYards": 25,
-          "RB.receptions": 10,
+          "RB.rushingYards": 20,
+          "RB.receivingYards": 26,
+          "RB.receptions": 11,
           "WR.receivingYards": 5,
-          "WR.receptions": 13,
+          "WR.receptions": 15,
           "TE.receivingYards": 19,
           "TE.receptions": 25
         }
