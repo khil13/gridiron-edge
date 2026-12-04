@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T10:55:27.461Z",
+  "generatedAt": "2026-12-04T20:52:24.209Z",
   "source": "https://github.com/nflverse/nflverse-data (pbp release, regular season)",
   "definitions": {
     "explosivePlayRateOff": "share of offensive plays gaining >=10 yards on a run or >=20 on a pass",
@@ -657,18 +657,18 @@
         "playsPerGame": 66.1
       },
       "KC": {
-        "games": 11,
-        "epaPerPlayOff": 0.127,
-        "epaPerPlayDef": -0.085,
-        "successRateOff": 0.492,
-        "successRateDef": 0.408,
-        "explosivePlayRateOff": 0.111,
-        "thirdDownRateOff": 0.402,
-        "thirdDownRateDef": 0.39,
-        "redZoneTdRateOff": 0.634,
+        "games": 12,
+        "epaPerPlayOff": 0.125,
+        "epaPerPlayDef": -0.086,
+        "successRateOff": 0.49,
+        "successRateDef": 0.405,
+        "explosivePlayRateOff": 0.106,
+        "thirdDownRateOff": 0.419,
+        "thirdDownRateDef": 0.392,
+        "redZoneTdRateOff": 0.6,
         "redZoneTripsAllowedPerGame": 2.7,
-        "turnoverRate": 0.009,
-        "playsPerGame": 60.6
+        "turnoverRate": 0.011,
+        "playsPerGame": 61.2
       },
       "DEN": {
         "games": 11,
@@ -825,18 +825,18 @@
         "playsPerGame": 58.6
       },
       "LA": {
-        "games": 11,
-        "epaPerPlayOff": 0.075,
-        "epaPerPlayDef": -0.101,
-        "successRateOff": 0.499,
-        "successRateDef": 0.399,
-        "explosivePlayRateOff": 0.088,
-        "thirdDownRateOff": 0.452,
-        "thirdDownRateDef": 0.305,
-        "redZoneTdRateOff": 0.617,
-        "redZoneTripsAllowedPerGame": 2.8,
-        "turnoverRate": 0.022,
-        "playsPerGame": 67
+        "games": 12,
+        "epaPerPlayOff": 0.064,
+        "epaPerPlayDef": -0.082,
+        "successRateOff": 0.491,
+        "successRateDef": 0.407,
+        "explosivePlayRateOff": 0.084,
+        "thirdDownRateOff": 0.449,
+        "thirdDownRateDef": 0.333,
+        "redZoneTdRateOff": 0.612,
+        "redZoneTripsAllowedPerGame": 2.9,
+        "turnoverRate": 0.02,
+        "playsPerGame": 65.7
       },
       "SF": {
         "games": 11,
