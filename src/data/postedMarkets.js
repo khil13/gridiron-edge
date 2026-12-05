@@ -15,6 +15,7 @@
  */
 
 import POSTED from './generated/posted-lines.json'
+import HISTORY from './generated/line-history.json'
 
 const DAY = 86400e3
 
@@ -25,14 +26,24 @@ export function findPosted(game, file = POSTED) {
     (!game.kickoff || !g.date || Math.abs(new Date(game.kickoff) - new Date(`${g.date}T12:00:00Z`)) < 4 * DAY)) ?? null
 }
 
+/** The daily snapshots of one game's posted line (line-history.json), oldest first. */
+export function findHistory(game, history = HISTORY) {
+  if (!game?.home || !game?.away) return []
+  const entry = Object.values(history?.games ?? {}).find((e) => e.home === game.home && e.away === game.away &&
+    (!game.kickoff || Math.abs(new Date(game.kickoff) - new Date(`${e.date}T12:00:00Z`)) < 4 * DAY))
+  return entry?.snapshots ?? []
+}
+
 /**
  * One game's market from its posted row. Spread is in nflverse's
  * convention (points the home team is favoured by); the market stores the
  * home team's spread as books post it (negative when favoured).
  */
-export function postedMarket(game, row, postedAt = null) {
+export function postedMarket(game, row, postedAt = null, snapshots = []) {
   if (row?.spread == null) return null
   const spreadHome = row.spread === 0 ? 0 : -row.spread
+  const toHome = (s) => (s === 0 ? 0 : -s)
+  const moves = snapshots.filter((s) => s.spread != null)
   const book = {
     key: 'nflverse',
     name: 'Posted line (nflverse)',
@@ -47,8 +58,10 @@ export function postedMarket(game, row, postedAt = null) {
   return {
     gameId: game.id,
     consensus: { spreadHome, total: row.total ?? null },
-    open: { spreadHome },
-    movement: [],
+    // Real movement, one point per day the posted line changed.
+    open: { spreadHome: moves.length ? toHome(moves[0].spread) : spreadHome, total: moves[0]?.total ?? row.total ?? null },
+    movement: moves.map((s, i) => ({ step: i, at: s.at, spreadHome: toHome(s.spread), total: s.total })),
+    firstSeen: moves[0]?.at ?? postedAt,
     books: [book],
     simulated: false,
     source: 'nflverse',
@@ -58,11 +71,11 @@ export function postedMarket(game, row, postedAt = null) {
 }
 
 /** Markets for every game on the slate that has a posted line. */
-export function postedMarkets(games, file = POSTED) {
+export function postedMarkets(games, file = POSTED, history = HISTORY) {
   const markets = {}
   let matched = 0
   for (const game of games ?? []) {
-    const m = postedMarket(game, findPosted(game, file), file?.generatedAt ?? null)
+    const m = postedMarket(game, findPosted(game, file), file?.generatedAt ?? null, findHistory(game, history))
     if (m) { markets[game.id] = m; matched++ }
   }
   return { markets, matched, unmatched: (games?.length ?? 0) - matched, asOf: file?.generatedAt ?? null }

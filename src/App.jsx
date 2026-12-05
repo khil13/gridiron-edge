@@ -1,10 +1,11 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useRoute } from './lib/router.js'
 import { useDataset } from './lib/useDataset.js'
 import AppShell from './components/AppShell.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import ScoresView from './views/ScoresView.jsx'
 import { Empty } from './components/Controls.jsx'
+import { fmtAge } from './lib/format.js'
 
 // Scores is the landing page — nearly every visit hits it, so it stays in
 // the main bundle. Everything else is a tap away at the earliest, so it is
@@ -23,11 +24,26 @@ export default function App() {
   const route = useRoute()
   const data = useDataset()
 
-  const footNote = data.pricesSource === 'simulated'
+  // A scheduled job that quietly stops is the failure nobody notices, so
+  // say so everywhere, not only on the Model page.
+  // Loaded after first paint: the freshness table reads every data file's
+  // timestamp, which the first screen has no other reason to download.
+  const [stale, setStale] = useState([])
+  const slateKey = data.games.map((g) => g.id).join(',')
+  useEffect(() => {
+    let alive = true
+    import('./lib/freshness.js').then(({ staleSources }) => { if (alive) setStale(staleSources(data.games)) }).catch(() => {})
+    return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- slateKey captures the games
+  }, [slateKey])
+  const staleNote = stale.length
+    ? ` Out of date: ${stale.map((r) => `${r.label.toLowerCase()} (updated ${fmtAge(r.generatedAt)})`).join(', ')} — see Model → Data freshness.`
+    : ''
+  const footNote = (data.pricesSource === 'simulated'
     ? 'Records, schedule and results are real; sportsbook prices in this build are simulated.'
     : data.pricesSource === 'nflverse'
       ? 'Records, schedule, results and lines are real; lines are the ones nflverse posts for upcoming games, refreshed daily.'
-      : 'Prices are live from your configured sportsbook feed.'
+      : 'Prices are live from your configured sportsbook feed.') + staleNote
 
   return (
     <ErrorBoundary>

@@ -98,3 +98,16 @@ export function toGame(r) {
 export const GAME_COLUMNS = ['season', 'game_type', 'week', 'gameday', 'gametime', 'away_team', 'home_team', 'away_score', 'home_score',
   'location', 'away_rest', 'home_rest', 'spread_line', 'total_line', 'away_moneyline', 'home_moneyline', 'away_spread_odds',
   'home_spread_odds', 'over_odds', 'under_odds', 'away_qb_name', 'home_qb_name', 'away_coach', 'home_coach', 'roof', 'wind', 'temp']
+
+/** nflverse kickoff times are Eastern; convert to UTC across daylight saving. */
+export function easternToUtc(date, time) {
+  const [y, m, d] = date.split('-').map(Number)
+  const [hh, mm] = (time || '13:00').split(':').map(Number)
+  const guess = Date.UTC(y, m - 1, d, hh, mm)
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+  })
+  const p = Object.fromEntries(fmt.formatToParts(new Date(guess)).map((x) => [x.type, x.value]))
+  const asEastern = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute)
+  return new Date(guess - (asEastern - guess)).toISOString()
+}

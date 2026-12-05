@@ -34,7 +34,7 @@ vi.mock('../generated/player-ngs.json', () => ({
   }
 }))
 
-const { fetchGameRosters, assignRoles, applyProjectedStarter } = await import('./playerData.js')
+const { fetchGameRosters, assignRoles, applyProjectedStarter, applyRecentUsage } = await import('./playerData.js')
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -356,5 +356,45 @@ describe('applyProjectedStarter', () => {
     const out = applyProjectedStarter(flat, 'NO', 'B')
     expect(out.map((p) => p.role)).toEqual(['QB2', 'QB'])
     expect(out.every((p) => p.flatShare === undefined)).toBe(true)
+  })
+})
+
+describe('applyRecentUsage', () => {
+  const recent = {
+    players: {
+      'travis etienne|RB': [{ week: 12, team: 'NO', carries: 15, targets: 3 }, { week: 11, team: 'NO', carries: 14, targets: 2 }, { week: 10, team: 'NO', carries: 12, targets: 2 }],
+      'alvin kamara|RB': [{ week: 12, team: 'NO', carries: 2, targets: 1 }, { week: 11, team: 'NO', carries: 4, targets: 2 }, { week: 8, team: 'NO', carries: 20, targets: 5 }],
+      'old starter|WR': [{ week: 6, team: 'NO', carries: 0, targets: 10 }],
+      'new guy|WR': [{ week: 12, team: 'NO', carries: 0, targets: 7 }, { week: 9, team: 'KC', carries: 0, targets: 9 }],
+      'hurt guy|WR': [{ week: 12, team: 'NO', carries: 0, targets: 12 }]
+    }
+  }
+  const roster = [
+    { name: 'Alvin Kamara', team: 'NO', position: 'RB', role: 'RB1', depth: 1 },
+    { name: 'Travis Etienne', team: 'NO', position: 'RB', role: 'RB2', depth: 2 },
+    { name: 'Old Starter', team: 'NO', position: 'WR', role: 'WR1', depth: 1 },
+    { name: 'New Guy', team: 'NO', position: 'WR', role: 'WR2', depth: 2 },
+    { name: 'Hurt Guy', team: 'NO', position: 'WR', role: 'WR3', depth: 3, injury: 'Injured Reserve' },
+    { name: 'Tyler Shough', team: 'NO', position: 'QB', role: 'QB', depth: 1 }
+  ]
+  const out = applyRecentUsage(roster, 'NO', recent)
+  const role = (n) => out.find((p) => p.name === n).role
+  it('makes the back with the most recent carries and targets RB1', () => {
+    expect(role('Travis Etienne')).toBe('RB1')
+    expect(role('Alvin Kamara')).toBe('RB2')
+    expect(out.find((p) => p.name === 'Travis Etienne')).toMatchObject({ depthSource: 'usage', recentUsage: 48 })
+  })
+  it('only counts the last three weeks, and only games for this team', () => {
+    expect(out.find((p) => p.name === 'Alvin Kamara').recentUsage).toBe(9) // week 8 is too old
+    expect(out.find((p) => p.name === 'New Guy').recentUsage).toBe(7) // week 9 was for KC
+    expect(role('New Guy')).toBe('WR1')
+  })
+  it('never ranks a player who cannot play', () => {
+    expect(role('Hurt Guy')).toBe('WR')
+  })
+  it('leaves quarterbacks, other teams and teams with no usage data alone', () => {
+    expect(role('Tyler Shough')).toBe('QB')
+    expect(applyRecentUsage(roster, 'KC', recent).find((p) => p.name === 'Alvin Kamara').role).toBe('RB1')
+    expect(applyRecentUsage(roster, 'NO', null)).toBe(roster)
   })
 })

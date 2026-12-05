@@ -85,7 +85,7 @@ export default function TouchdownLabView({ data }) {
       return
     }
     setState((prev) => ({ ...prev, status: 'loading', dayKey: day.key }))
-    Promise.allSettled(targets.map(async (g) => touchdownBoard({ game: g, proj: g.projection, rosters: await rostersFor(g) })))
+    Promise.allSettled(targets.map(async (g) => touchdownBoard({ game: g, proj: g.propContext ?? g.projection, rosters: await rostersFor(g) })))
       .then((settled) => {
         if (!alive) return
         const failures = settled.filter((r) => r.status === 'rejected')

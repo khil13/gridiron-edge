@@ -16,6 +16,7 @@
     "division-history": "node scripts/fetch-division-history.mjs",
     "posted-lines": "node scripts/fetch-posted-lines.mjs",
     "game-model": "node scripts/grade-games.mjs",
+    "forecasts": "node scripts/fetch-forecasts.mjs",
     "test": "vitest run",
     "lint": "eslint ."
   },
