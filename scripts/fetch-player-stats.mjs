@@ -119,6 +119,7 @@ async function fetchSeason(season) {
     position: need('position'),
     seasonType: need('season_type'),
     opponentTeam: need('opponent_team'),
+    team: need('team'),
     gameId: need('game_id'),
     week: need('week'),
     attempts: need('attempts'),
@@ -214,7 +215,10 @@ async function fetchSeason(season) {
     if (attempts > 0 || carries > 0 || targets > 0) {
       ;(logs[key] ??= []).push({
         week: num(r[idx.week]),
+        team: normTeam(r[idx.team]),
         opp: defTeam,
+        carries,
+        targets,
         passingYards: num(r[idx.passingYards]),
         rushingYards,
         receivingYards,

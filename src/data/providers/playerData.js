@@ -12,7 +12,7 @@
  * Nothing is invented to fill the gap.
  */
 
-import { normPropName } from '../../lib/props.js'
+import { normPropName, isRuledOut } from '../../lib/props.js'
 import PLAYER_STATS_META from '../generated/player-stats-meta.json'
 import { findPosted } from '../postedMarkets.js'
 
@@ -22,6 +22,13 @@ import { findPosted } from '../postedMarkets.js'
 let playerStatsPromise = null
 const loadPlayerStats = () =>
   (playerStatsPromise ??= import('../generated/player-stats.json').then((m) => m.default))
+
+// Each player's last few games (who has actually had the ball lately) —
+// shared with the Matchup tab, loaded on first use. A failure here only
+// means the depth chart's order stands.
+let recentPromise = null
+const loadRecent = () =>
+  (recentPromise ??= import('../generated/player-recent.json').then((m) => m.default).catch(() => null))
 
 // Next Gen Stats — separation, YAC over expectation, rush yards over
 // expected. A genuinely separate nflverse release on its own publishing
@@ -312,6 +319,64 @@ async function staticNgs(name, position) {
   return playerNgs.players?.[key] ?? null
 }
 
+/** How many of a team's most recent weeks decide who is its lead back, receiver and tight end. */
+export const USAGE_WEEKS = 3
+
+const USAGE_ROLES = {
+  RB: ['RB1', 'RB2'],
+  WR: ['WR1', 'WR2', 'WR3'],
+  TE: ['TE1']
+}
+
+/**
+ * Rank running backs, receivers and tight ends by who has actually had the
+ * ball lately, not by ESPN's depth chart.
+ *
+ * The depth chart lags real usage, sometimes by weeks — confirmed live: it
+ * still had Alvin Kamara as New Orleans' lead back while Travis Etienne
+ * had 48 carries and targets over the last three weeks to Kamara's 11. So
+ * when nflverse's weekly stats (player-recent.json) show real usage for a
+ * team's group, its players are ranked by opportunities over the team's
+ * last USAGE_WEEKS weeks — carries plus targets for backs, targets for
+ * receivers and tight ends — and players who cannot play (Out, injured
+ * reserve) are left out of the ranking. Without that data the depth chart
+ * stands.
+ *
+ * @param {object} recent  player-recent.json: { players: { 'name|POS': [{ week, team, carries, targets }] } }
+ */
+export function applyRecentUsage(players, team, recent) {
+  const logs = recent?.players
+  if (!logs) return players
+  let latest = 0
+  for (const games of Object.values(logs)) for (const g of games) if (g.team === team && g.week > latest) latest = g.week
+  if (!latest) return players
+
+  const usageOf = (p, group) => {
+    const games = logs[`${normPropName(p.name)}|${group}`] ?? []
+    let n = 0
+    for (const g of games) {
+      if (g.team !== team || g.week <= latest - USAGE_WEEKS) continue
+      n += group === 'RB' ? (g.carries ?? 0) + (g.targets ?? 0) : (g.targets ?? 0)
+    }
+    return n
+  }
+
+  const updates = new Map()
+  for (const [group, roles] of Object.entries(USAGE_ROLES)) {
+    const list = players.filter((p) => p.team === team && baseOf(p.position) === group)
+    const scored = list.filter((p) => !isRuledOut(p.injury)).map((p) => ({ p, u: usageOf(p, group) }))
+    if (!scored.some((s) => s.u > 0)) continue
+    scored.sort((a, b) => b.u - a.u || (a.p.depth ?? 99) - (b.p.depth ?? 99))
+    scored.forEach(({ p, u }, i) => {
+      updates.set(p, { role: roles[i] ?? group, depth: i + 1, depthKnown: true, depthSource: 'usage', recentUsage: u, flatShare: undefined })
+    })
+    for (const p of list) {
+      if (!updates.has(p)) updates.set(p, { role: group, depth: null, recentUsage: 0, flatShare: undefined })
+    }
+  }
+  return updates.size ? players.map((p) => (updates.has(p) ? { ...p, ...updates.get(p) } : p)) : players
+}
+
 /**
  * Make nflverse's projected starting quarterback this game's QB.
  *
@@ -412,11 +477,10 @@ export async function fetchGameRosters(game, { signal, season } = {}) {
   const priorSeasonPlayers = rated.filter((p) => p.statsPriorSeason).length
 
   const posted = findPosted(game)
-  const players = applyProjectedStarter(
-    applyProjectedStarter([...assignRoles(home.players, homeDepth), ...assignRoles(away.players, awayDepth)], game.home, posted?.homeQb),
-    game.away,
-    posted?.awayQb
-  )
+  const recent = await loadRecent()
+  let players = [...assignRoles(home.players, homeDepth), ...assignRoles(away.players, awayDepth)]
+  players = applyRecentUsage(applyRecentUsage(players, game.home, recent), game.away, recent)
+  players = applyProjectedStarter(applyProjectedStarter(players, game.home, posted?.homeQb), game.away, posted?.awayQb)
   return {
     players,
     hasTouchdownData: home.hasTouchdownData && away.hasTouchdownData,

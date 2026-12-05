@@ -77,8 +77,8 @@ export default function MatchupTab({ game, data }) {
             say, not just the starter), next to the league average for the same spot; <strong>his average</strong> is
             the player&apos;s own. Rank is out of 32 by what it allows per game (1st allows the most; for sacks, 1st
             makes the most); it uses last season&apos;s numbers until a team has played this season. <strong>Projection</strong> is this
-            app&apos;s own for that player in this game, with the range the middle half of results falls
-            in. <strong>Last 5</strong> is what he actually did in his last five games, newest first.
+            app&apos;s own for that player in this game, scaled to the team totals the posted line implies
+            when there is one, with the range the middle half of results falls in. <strong>Last 5</strong> is what he actually did in his last five games, newest first.
             {' '}<strong>How much a soft spot matters, measured:</strong> over the last two seasons, lead
             running backs facing the five defenses softest against the run beat this app&apos;s
             projection by about 6–10 more yards than against the five toughest, and tight end receiving
@@ -112,12 +112,13 @@ function DefensePanel({ defense, offense, game, data, rosters, recent }) {
   const leadFor = (role) => offensePlayers.find((p) => p.role === role) ?? null
 
   const isHome = offense === game.home
-  const ctx = game.projection
+  const pc = game.propContext ?? game.projection
+  const ctx = pc
     ? {
-        teamPoints: isHome ? game.projection.homeTeamTotal : game.projection.awayTeamTotal,
+        teamPoints: isHome ? pc.homeTeamTotal : pc.awayTeamTotal,
         teamAverage: data.ratings?.[offense]?.ppg ?? 22,
         opponent: defense,
-        marginForTeam: isHome ? game.projection.margin : -game.projection.margin
+        marginForTeam: isHome ? pc.margin : -pc.margin
       }
     : null
 

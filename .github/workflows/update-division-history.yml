@@ -29,12 +29,19 @@ jobs:
       - run: npm ci
       - run: npm run posted-lines
       - run: npm run division-history
+      # Kickoff forecasts and the wind-alert record (scripts/fetch-forecasts.mjs).
+      # Allowed to fail without blocking the commit: a forecast outage keeps
+      # yesterday's file, and the app's data freshness panel shows its age.
+      - name: Kickoff forecasts and wind alerts
+        id: forecasts
+        continue-on-error: true
+        run: npm run forecasts
 
       - name: Commit if the history changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/posted-lines.json src/data/generated/division-history.json src/data/generated/division-model.json"
+          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/division-history.json src/data/generated/division-model.json"
           if git diff --quiet -- $FILES; then
             echo "No change in posted lines or divisional history this run."
             exit 0

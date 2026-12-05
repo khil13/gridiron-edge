@@ -15,10 +15,11 @@ import PropsTab from './PropsTab.jsx'
 import MatchupTab from './MatchupTab.jsx'
 import DivisionalTab from './DivisionalTab.jsx'
 import { isDivisional } from '../lib/divisional.js'
+import { windAlertText } from '../lib/windAlert.js'
 import { toSlipLeg } from '../lib/edges.js'
 import { winProbabilityPath, liveWinProbability } from '../lib/model.js'
 import {
-  fmtOdds, fmtSpread, fmtPct, fmtSigned, fmtKickoff, fmtDay, fmtTime, fmtMoney, readable
+  fmtOdds, fmtSpread, fmtPct, fmtSigned, fmtKickoff, fmtDay, fmtShortDay, fmtTime, fmtMoney, readable
 } from '../lib/format.js'
 import { href } from '../lib/router.js'
 
@@ -116,6 +117,12 @@ export default function GameView({ game, data }) {
               homeColor={home.primary}
               awayColor={away.primary}
             />
+            {game.windAlert && (
+              <p style={{ fontSize: 11, marginBottom: 0, marginTop: 6 }}>
+                <Badge tone="chalk">Wind alert</Badge>{' '}
+                <span className="dim">{windAlertText(game.windAlert)}</span>
+              </p>
+            )}
             {(proj.qbOut?.home || proj.qbOut?.away) && (
               <p className="dim" style={{ fontSize: 11, marginBottom: 0, marginTop: 6 }}>
                 {[['home', home.abbr], ['away', away.abbr]].map(([side, abbr]) => proj.qbOut[side] && (
@@ -292,6 +299,7 @@ function Overview({ game, path, data }) {
             <div>
               <div className="eyebrow">Line movement</div>
               <h2 style={{ fontSize: 'var(--t-lg)', marginTop: 4 }}>
+                {game.home}{' '}
                 {game.market.movement?.length > 0
                   ? `${fmtSpread(game.market.open.spreadHome)} → ${fmtSpread(game.market.consensus.spreadHome)}`
                   : fmtSpread(game.market.consensus.spreadHome)}
@@ -300,7 +308,7 @@ function Overview({ game, path, data }) {
             {game.market.simulated ? (
               <Badge tone="quiet">Simulated</Badge>
             ) : game.market.source === 'nflverse' ? (
-              <Badge tone="quiet">Posted line</Badge>
+              <Badge tone="quiet">Posted line · daily</Badge>
             ) : (
               <Badge tone="edge">Observed live</Badge>
             )}
@@ -310,19 +318,31 @@ function Overview({ game, path, data }) {
               <>
                 <Sparkline values={game.market.movement.map((m) => m.spreadHome)} height={54} />
                 <div className="row spread-between mono dim" style={{ fontSize: 10, marginTop: 6 }}>
-                  <span>Open</span><span>Now</span>
+                  <span>Open{game.market.movement[0]?.at ? ` · ${fmtShortDay(game.market.movement[0].at)}` : ''}</span>
+                  <span>Now{game.market.movement.at(-1)?.at ? ` · ${fmtShortDay(game.market.movement.at(-1).at)}` : ''}</span>
                 </div>
               </>
             ) : (
               <p className="dim" style={{ fontSize: 12, margin: 0 }}>
                 {game.market.simulated
                   ? 'The number has not moved since it was posted. Either the market is confident or nobody has bet into it yet.'
-                  : game.market.observedCount > 0
+                  : game.market.source === 'nflverse'
+                    ? `The posted spread has not moved since it was first recorded${game.market.firstSeen ? ` (${fmtShortDay(game.market.firstSeen)})` : ''}.`
+                    : game.market.observedCount > 0
                     ? 'Tracking this game’s real price — no move yet since this session started watching.'
                     : 'Just started tracking this game’s real price. Check back as it updates.'}
               </p>
             )}
-            {game.market.simulated ? (
+            {game.market.source === 'nflverse' ? (
+              <p className="dim" style={{ fontSize: 11, marginTop: 'var(--s3)', marginBottom: 0 }}>
+                The real posted line, recorded once a day
+                {game.market.firstSeen ? ` since ${fmtShortDay(game.market.firstSeen)}` : ''}
+                {game.market.movement?.length > 1 ? ` — ${game.market.movement.length - 1} change${game.market.movement.length === 2 ? '' : 's'}` : ''}
+                {game.market.open?.total != null && game.market.consensus.total != null && game.market.open.total !== game.market.consensus.total
+                  ? `; total ${game.market.open.total} → ${game.market.consensus.total}` : ''}.
+                Moves within a day are not captured.
+              </p>
+            ) : game.market.simulated ? (
               <p className="dim" style={{ fontSize: 11, marginTop: 'var(--s3)', marginBottom: 0 }}>
                 This app has no real historical odds feed, so this curve is generated toward the
                 current simulated price rather than observed — not real market movement.
@@ -704,7 +724,7 @@ function weatherRow({ roof, weather, loading, error }) {
   const note = roof === 'retractable'
     ? "Forecast for kickoff — this venue's roof may close in bad weather, which would remove this as a factor"
     : 'Forecast for kickoff, from Open-Meteo'
-  return ['Weather', headline, note]
+  return ['Weather', headline, weather.source === 'open-meteo-daily' ? `${note} (the daily forecast; a live one could not be fetched)` : note]
 }
 
 /* ---------------- Live box score ---------------- */

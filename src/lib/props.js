@@ -318,8 +318,16 @@ export function teamGameData(players, team) {
   return { teamTds, games }
 }
 
+/**
+ * A player's name reduced to a matching key: lower case, letters only, and
+ * no generational suffix. ESPN and nflverse disagree about suffixes from
+ * player to player — ESPN's "Travis Etienne Jr." is nflverse's "Travis
+ * Etienne", while nflverse keeps "Kenneth Walker III" — and a mismatch
+ * silently cost a player every stat this app has on him.
+ */
 export const normPropName = (n) =>
   String(n || '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim()
+    .replace(/ (jr|sr|ii|iii|iv|v)$/, '')
 
 /**
  * The full anytime-touchdown market for one game: the model's projection for

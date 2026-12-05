@@ -8,6 +8,7 @@ import { buildCard, daysFrom, confidenceOf, lockCard, tierForProp, tierForVolume
 import { runBacktest } from '../lib/backtest.js'
 import { teamRecord } from '../lib/ratings.js'
 import { leanRecord, trackRecord } from '../lib/leanRecord.js'
+import { windAlertText } from '../lib/windAlert.js'
 import ratingsFile from '../data/generated/ratings.json'
 import propAccuracy from '../data/generated/prop-accuracy.json'
 import { analyseAnytimeTouchdowns, volumePlaysForGame } from '../lib/props.js'
@@ -235,9 +236,10 @@ export default function CardView({ data }) {
           }
         }
 
-        const { anytime } = analyseAnytimeTouchdowns({ game: g, proj: g.projection, rosters, props })
-        const volume = volumePlaysForGame({ game: g, proj: g.projection, rosters, offers: props?.volume, ratings: data.ratings })
-        const board = mainPlayerBoard({ game: g, proj: g.projection, rosters, ratings: data.ratings })
+        const proj = g.propContext ?? g.projection
+        const { anytime } = analyseAnytimeTouchdowns({ game: g, proj, rosters, props })
+        const volume = volumePlaysForGame({ game: g, proj, rosters, offers: props?.volume, ratings: data.ratings })
+        const board = mainPlayerBoard({ game: g, proj, rosters, ratings: data.ratings })
         return {
           game: g, anytime, volume, board, live: !!props, keyed: !!oddsKey, liveError,
           // Rushing and receiving are two different odds-feed markets that
@@ -869,6 +871,11 @@ function VsLine({ game }) {
       <span className="dim" title="How the model's leans of about this size did against closing lines, every game since 2010. Break-even at -110 is 52.4%.">
         Leans this size won {pct(spreadRec)}{totalRec ? ` · ${pct(totalRec)}` : ''}
       </span>
+      {game.windAlert && (
+        <span title={windAlertText(game.windAlert)}>
+          <Badge tone="chalk">Wind {game.windAlert.windMph} mph · under angle</Badge>
+        </span>
+      )}
     </span>
   )
 }

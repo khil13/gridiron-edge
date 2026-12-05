@@ -25,12 +25,16 @@ import { IMPLAUSIBLE_EV } from '../lib/card.js'
  * books hold the most, so the caveats are shown alongside the numbers rather
  * than in a footnote.
  */
+const fmtPts = (n) => (Math.round(n * 2) / 2).toFixed(1).replace(/\.0$/, '')
+
 export default function PropsTab({ game, data }) {
   const { settings, oddsKey, manualPrices, dispatch } = useStore()
   const [state, setState] = useState({ status: 'idle' })
   const entered = manualPrices[game.id] || {}
 
-  const proj = game.projection
+  // Player projections scale to the posted line's implied team totals when
+  // there is one (scoringContext.js), the model's otherwise.
+  const proj = game.propContext ?? game.projection
 
   const load = async () => {
     setState({ status: 'loading' })
@@ -114,6 +118,15 @@ export default function PropsTab({ game, data }) {
         <p className="dim" style={{ fontSize: 12, margin: 0 }}>
           Live prices unavailable ({state.propsError}). Showing the model&apos;s own numbers —
           type in your book&apos;s price below to get EV against it.
+        </p>
+      )}
+      {proj && (
+        <p className="dim" style={{ fontSize: 12, margin: 0 }}>
+          Scaled to {game.away} {fmtPts(proj.awayTeamTotal)} · {game.home} {fmtPts(proj.homeTeamTotal)} points
+          {proj.contextSource === 'line'
+            ? ' — the team totals implied by the posted line, which has been the more accurate number. The model alone had '
+              + `${game.away} ${fmtPts(proj.model.awayTeamTotal)} · ${game.home} ${fmtPts(proj.model.homeTeamTotal)}.`
+            : ' — the model\u2019s projection; no line is posted for this game yet.'}
         </p>
       )}
       <Caveats analysis={analysis} game={game} rosters={state.rosters} />

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:05:28.122Z",
+  "generatedAt": "2026-12-05T23:50:02.617Z",
   "source": "https://github.com/nflverse/nflverse-data (stats_player release, regular season)",
   "latestSeason": 2026,
   "seasons": {
@@ -706,7 +706,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dante fowler jr|LB": {
+      "dante fowler|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -1382,7 +1382,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenny moore ii|CB": {
+      "kenny moore|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -2747,7 +2747,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "carlton davis iii|CB": {
+      "carlton davis|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -2942,7 +2942,7 @@
         "passingTouchdowns": 1,
         "passingInterceptions": 0
       },
-      "harold landry iii|LB": {
+      "harold landry|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -4385,7 +4385,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "deebo samuel sr|WR": {
+      "deebo samuel|WR": {
         "games": 16,
         "tds": 6,
         "receivingYards": 727,
@@ -4528,7 +4528,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "sam franklin jr|SAF": {
+      "sam franklin|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -5464,7 +5464,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "antoine winfield jr|SAF": {
+      "antoine winfield|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -5555,7 +5555,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenneth murray jr|LB": {
+      "kenneth murray|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -5620,7 +5620,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "michael carter ii|CB": {
+      "michael carter|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -6088,7 +6088,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris rumph ii|LB": {
+      "chris rumph|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -6101,7 +6101,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dan moore jr|OT": {
+      "dan moore|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -6114,7 +6114,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "pat surtain ii|CB": {
+      "pat surtain|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -6244,7 +6244,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "bobby brown iii|DT": {
+      "bobby brown|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -6738,7 +6738,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "greg newsome ii|CB": {
+      "greg newsome|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -6829,7 +6829,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "patrick jones ii|LB": {
+      "patrick jones|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -7193,7 +7193,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "derek stingley jr|CB": {
+      "derek stingley|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -7895,7 +7895,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "darrell baker jr|CB": {
+      "darrell baker|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -7973,7 +7973,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "john metchie iii|WR": {
+      "john metchie|WR": {
         "games": 12,
         "tds": 2,
         "receivingYards": 274,
@@ -8025,7 +8025,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jermaine johnson ii|DE": {
+      "jermaine johnson|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -8155,7 +8155,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "velus jones jr|RB": {
+      "velus jones|RB": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -8363,7 +8363,7 @@
         "passingTouchdowns": 20,
         "passingInterceptions": 10
       },
-      "calvin austin iii|WR": {
+      "calvin austin|WR": {
         "games": 14,
         "tds": 3,
         "receivingYards": 372,
@@ -8701,7 +8701,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenneth walker iii|RB": {
+      "kenneth walker|RB": {
         "games": 17,
         "tds": 5,
         "receivingYards": 282,
@@ -9039,7 +9039,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dj turner ii|CB": {
+      "dj turner|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -9520,7 +9520,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ronnie hickman jr|SAF": {
+      "ronnie hickman|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -9572,7 +9572,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ivan pace jr|LB": {
+      "ivan pace|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -9741,7 +9741,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "marvin mims jr|WR": {
+      "marvin mims|WR": {
         "games": 15,
         "tds": 2,
         "receivingYards": 322,
@@ -10092,7 +10092,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "gervon dexter sr|DT": {
+      "gervon dexter|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10170,7 +10170,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "will anderson jr|DE": {
+      "will anderson|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10274,7 +10274,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "will mcdonald iv|DE": {
+      "will mcdonald|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10391,7 +10391,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "joey porter jr|CB": {
+      "joey porter|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10495,7 +10495,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "byron murphy ii|DT": {
+      "byron murphy|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10781,7 +10781,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jarvis brownlee jr|DB": {
+      "jarvis brownlee|DB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10859,7 +10859,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "tyrone tracy jr|RB": {
+      "tyrone tracy|RB": {
         "games": 15,
         "tds": 4,
         "receivingYards": 288,
@@ -11678,7 +11678,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jeremiah trotter jr|LB": {
+      "jeremiah trotter|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -11769,7 +11769,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "marvin harrison jr|WR": {
+      "marvin harrison|WR": {
         "games": 12,
         "tds": 4,
         "receivingYards": 608,
@@ -12016,7 +12016,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "brian thomas jr|WR": {
+      "brian thomas|WR": {
         "games": 14,
         "tds": 3,
         "receivingYards": 707,
@@ -12185,7 +12185,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "michael penix jr|QB": {
+      "michael penix|QB": {
         "games": 9,
         "tds": 1,
         "receivingYards": 0,
@@ -12653,7 +12653,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "billy bowman jr|CB": {
+      "billy bowman|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -12744,7 +12744,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ruben hyppolite ii|LB": {
+      "ruben hyppolite|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -12809,7 +12809,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jason marshall jr|CB": {
+      "jason marshall|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -12835,7 +12835,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dante trader jr|SAF": {
+      "dante trader|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -12926,7 +12926,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ollie gordon ii|RB": {
+      "ollie gordon|RB": {
         "games": 16,
         "tds": 4,
         "receivingYards": 32,
@@ -12978,7 +12978,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "rayuan lane iii|SAF": {
+      "rayuan lane|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -13043,7 +13043,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lequint allen jr|RB": {
+      "lequint allen|RB": {
         "games": 14,
         "tds": 0,
         "receivingYards": 54,
@@ -13160,7 +13160,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ulysses bentley iv|RB": {
+      "ulysses bentley|RB": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -13238,7 +13238,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "james pearce jr|DE": {
+      "james pearce|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -13277,7 +13277,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "donte thornton jr|WR": {
+      "donte thornton|WR": {
         "games": 11,
         "tds": 0,
         "receivingYards": 135,
@@ -13433,7 +13433,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "harold fannin jr|TE": {
+      "harold fannin|TE": {
         "games": 16,
         "tds": 7,
         "receivingYards": 731,
@@ -13563,7 +13563,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "josh conerly jr|OT": {
+      "josh conerly|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -13810,7 +13810,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "luther burden iii|WR": {
+      "luther burden|WR": {
         "games": 15,
         "tds": 2,
         "receivingYards": 652,
@@ -13836,7 +13836,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "demetrius knight jr|LB": {
+      "demetrius knight|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -14785,7 +14785,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "willie gay jr|LB": {
+      "willie gay|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -15422,7 +15422,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "paris johnson jr|OT": {
+      "paris johnson|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -15500,7 +15500,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "darrell luter jr|CB": {
+      "darrell luter|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -15513,7 +15513,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris smith ii|S": {
+      "chris smith|S": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -15864,7 +15864,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "leonard taylor iii|DT": {
+      "leonard taylor|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -17281,7 +17281,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kevin austin jr|WR": {
+      "kevin austin|WR": {
         "games": 5,
         "tds": 1,
         "receivingYards": 140,
@@ -17450,7 +17450,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris rodriguez jr|RB": {
+      "chris rodriguez|RB": {
         "games": 12,
         "tds": 6,
         "receivingYards": 30,
@@ -17463,7 +17463,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jerrick reed ii|SAF": {
+      "jerrick reed|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -17658,7 +17658,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "joe milton iii|QB": {
+      "joe milton|QB": {
         "games": 4,
         "tds": 0,
         "receivingYards": 0,
@@ -17918,7 +17918,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kelvin banks jr|OT": {
+      "kelvin banks|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -17970,7 +17970,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "oronde gadsden ii|TE": {
+      "oronde gadsden|TE": {
         "games": 15,
         "tds": 3,
         "receivingYards": 664,
@@ -18061,7 +18061,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "howard cross iii|DT": {
+      "howard cross|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -18139,7 +18139,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "torricelli simpkins iii|G": {
+      "torricelli simpkins|G": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -18438,7 +18438,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris godwin jr|WR": {
+      "chris godwin|WR": {
         "games": 9,
         "tds": 2,
         "receivingYards": 360,
@@ -18672,7 +18672,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lloyd cushenberry iii|C": {
+      "lloyd cushenberry|C": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -18984,7 +18984,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "clark phillips iii|CB": {
+      "clark phillips|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -20336,7 +20336,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jimmy horn jr|WR": {
+      "jimmy horn|WR": {
         "games": 10,
         "tds": 0,
         "receivingYards": 108,
@@ -20986,7 +20986,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "smael mondon jr|LB": {
+      "smael mondon|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -21064,7 +21064,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "bj green ii|DE": {
+      "bj green|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -21116,7 +21116,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "efton chism iii|WR": {
+      "efton chism|WR": {
         "games": 2,
         "tds": 1,
         "receivingYards": 75,
@@ -21753,7 +21753,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kevin winston jr|SAF": {
+      "kevin winston|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -21766,7 +21766,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "thomas fidone ii|TE": {
+      "thomas fidone|TE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -21883,7 +21883,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "cedrick wilson jr|WR": {
+      "cedrick wilson|WR": {
         "games": 6,
         "tds": 0,
         "receivingYards": 44,
@@ -22117,7 +22117,7 @@
         "passingTouchdowns": 1,
         "passingInterceptions": 1
       },
-      "rob beal jr|DE": {
+      "rob beal|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -22507,7 +22507,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lew nichols iii|RB": {
+      "lew nichols|RB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -23534,7 +23534,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "mike hall jr|DT": {
+      "mike hall|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -23560,7 +23560,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "shavon revel jr|CB": {
+      "shavon revel|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -23911,7 +23911,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jeremiah pharms jr|DT": {
+      "jeremiah pharms|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -24223,7 +24223,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "asante samuel jr|CB": {
+      "asante samuel|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -24431,7 +24431,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "emery jones jr|OT": {
+      "emery jones|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -24574,7 +24574,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jon gaines ii|G": {
+      "jon gaines|G": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -25302,7 +25302,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "brenton cox jr|DE": {
+      "brenton cox|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -25328,7 +25328,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "andre jones jr|LB": {
+      "andre jones|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -25445,7 +25445,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "theo wease jr|WR": {
+      "theo wease|WR": {
         "games": 3,
         "tds": 1,
         "receivingYards": 139,
@@ -27605,7 +27605,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris godwin jr|WR": {
+      "chris godwin|WR": {
         "games": 11,
         "tds": 0,
         "receivingYards": 311,
@@ -28307,7 +28307,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "carlton davis iii|CB": {
+      "carlton davis|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -29724,7 +29724,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "deebo samuel sr|WR": {
+      "deebo samuel|WR": {
         "games": 8,
         "tds": 5,
         "receivingYards": 344,
@@ -29854,7 +29854,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "sam franklin jr|SAF": {
+      "sam franklin|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -30673,7 +30673,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "willie gay jr|LB": {
+      "willie gay|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -30829,7 +30829,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "antoine winfield jr|SAF": {
+      "antoine winfield|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -30985,7 +30985,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "michael carter ii|CB": {
+      "michael carter|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -31141,7 +31141,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "asante samuel jr|CB": {
+      "asante samuel|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -31453,7 +31453,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris rumph ii|LB": {
+      "chris rumph|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -31466,7 +31466,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "pat surtain ii|CB": {
+      "pat surtain|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -31583,7 +31583,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "bobby brown iii|DT": {
+      "bobby brown|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -32012,7 +32012,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "greg newsome ii|CB": {
+      "greg newsome|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -32493,7 +32493,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "derek stingley jr|CB": {
+      "derek stingley|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -33169,7 +33169,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jermaine johnson ii|DE": {
+      "jermaine johnson|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -33819,7 +33819,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenneth walker iii|RB": {
+      "kenneth walker|RB": {
         "games": 9,
         "tds": 12,
         "receivingYards": 212,
@@ -33975,7 +33975,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "brenton cox jr|DE": {
+      "brenton cox|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -34066,7 +34066,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "paris johnson jr|OT": {
+      "paris johnson|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -34170,7 +34170,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dj turner ii|CB": {
+      "dj turner|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -34443,7 +34443,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "rob beal jr|DE": {
+      "rob beal|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -34495,7 +34495,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "chris rodriguez jr|RB": {
+      "chris rodriguez|RB": {
         "games": 11,
         "tds": 7,
         "receivingYards": 49,
@@ -34677,7 +34677,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ronnie hickman jr|SAF": {
+      "ronnie hickman|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -34794,7 +34794,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ivan pace jr|LB": {
+      "ivan pace|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -34885,7 +34885,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "marvin mims jr|WR": {
+      "marvin mims|WR": {
         "games": 8,
         "tds": 0,
         "receivingYards": 128,
@@ -35249,7 +35249,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "gervon dexter sr|DT": {
+      "gervon dexter|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -35301,7 +35301,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "warren mcclendon jr|OT": {
+      "warren mcclendon|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -35327,7 +35327,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "will anderson jr|DE": {
+      "will anderson|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -35418,7 +35418,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "will mcdonald iv|DE": {
+      "will mcdonald|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -35639,7 +35639,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "byron murphy ii|DT": {
+      "byron murphy|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -35886,7 +35886,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jarvis brownlee jr|DB": {
+      "jarvis brownlee|DB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -35912,7 +35912,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "tyrone tracy jr|RB": {
+      "tyrone tracy|RB": {
         "games": 6,
         "tds": 3,
         "receivingYards": 54,
@@ -36107,7 +36107,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "frank gore jr|RB": {
+      "frank gore|RB": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -36666,7 +36666,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jeremiah trotter jr|LB": {
+      "jeremiah trotter|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -36796,7 +36796,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "marvin harrison jr|WR": {
+      "marvin harrison|WR": {
         "games": 8,
         "tds": 3,
         "receivingYards": 208,
@@ -37056,7 +37056,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "brian thomas jr|WR": {
+      "brian thomas|WR": {
         "games": 10,
         "tds": 3,
         "receivingYards": 171,
@@ -37264,7 +37264,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "shavon revel jr|CB": {
+      "shavon revel|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -37290,7 +37290,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "smael mondon jr|LB": {
+      "smael mondon|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -37654,7 +37654,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kevin winston jr|SAF": {
+      "kevin winston|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -37966,7 +37966,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jason marshall jr|CB": {
+      "jason marshall|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -37979,7 +37979,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dante trader jr|SAF": {
+      "dante trader|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -38044,7 +38044,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "oronde gadsden ii|TE": {
+      "oronde gadsden|TE": {
         "games": 10,
         "tds": 1,
         "receivingYards": 179,
@@ -38148,7 +38148,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jimmy horn jr|WR": {
+      "jimmy horn|WR": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -38564,7 +38564,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "montorie foster jr|WR": {
+      "montorie foster|WR": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -38694,7 +38694,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "harold fannin jr|TE": {
+      "harold fannin|TE": {
         "games": 11,
         "tds": 4,
         "receivingYards": 596,
@@ -38824,7 +38824,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "josh conerly jr|OT": {
+      "josh conerly|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -39084,7 +39084,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "luther burden iii|WR": {
+      "luther burden|WR": {
         "games": 11,
         "tds": 4,
         "receivingYards": 698,
@@ -39123,7 +39123,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "demetrius knight jr|LB": {
+      "demetrius knight|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -39357,7 +39357,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "mike washington jr|RB": {
+      "mike washington|RB": {
         "games": 12,
         "tds": 1,
         "receivingYards": 15,
@@ -39552,7 +39552,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "rueben bain jr|LB": {
+      "rueben bain|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -39695,7 +39695,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ted hurst iii|WR": {
+      "ted hurst|WR": {
         "games": 10,
         "tds": 3,
         "receivingYards": 270,
@@ -39747,7 +39747,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "will lee iii|CB": {
+      "will lee|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -39903,7 +39903,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "harold perkins jr|LB": {
+      "harold perkins|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -39929,7 +39929,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "tommy doman jr|P": {
+      "tommy doman|P": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -40085,7 +40085,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "james thompson jr|DT": {
+      "james thompson|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -40228,7 +40228,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "keith abney ii|CB": {
+      "keith abney|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -40358,7 +40358,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "anthony hill jr|LB": {
+      "anthony hill|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -40488,7 +40488,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "omar cooper jr|WR": {
+      "omar cooper|WR": {
         "games": 4,
         "tds": 2,
         "receivingYards": 306,
@@ -40605,7 +40605,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kevin coleman jr|WR": {
+      "kevin coleman|WR": {
         "games": 10,
         "tds": 2,
         "receivingYards": 88,
@@ -40709,7 +40709,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "darrell jackson jr|DT": {
+      "darrell jackson|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -41502,7 +41502,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kevin austin jr|WR": {
+      "kevin austin|WR": {
         "games": 1,
         "tds": 0,
         "receivingYards": 7,
@@ -41541,7 +41541,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "john metchie iii|WR": {
+      "john metchie|WR": {
         "games": 9,
         "tds": 1,
         "receivingYards": 182,
@@ -42425,7 +42425,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kelvin banks jr|OT": {
+      "kelvin banks|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -42490,7 +42490,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ollie gordon ii|RB": {
+      "ollie gordon|RB": {
         "games": 10,
         "tds": 4,
         "receivingYards": 108,
@@ -42516,7 +42516,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "rayuan lane iii|SAF": {
+      "rayuan lane|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -42555,7 +42555,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lequint allen jr|RB": {
+      "lequint allen|RB": {
         "games": 8,
         "tds": 0,
         "receivingYards": 18,
@@ -42594,7 +42594,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "efton chism iii|WR": {
+      "efton chism|WR": {
         "games": 9,
         "tds": 2,
         "receivingYards": 200,
@@ -42958,7 +42958,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 1
       },
-      "wydett williams jr|SAF": {
+      "wydett williams|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -43257,7 +43257,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "odell beckham jr|WR": {
+      "odell beckham|WR": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -43738,7 +43738,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "patrick jones ii|LB": {
+      "patrick jones|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -43855,7 +43855,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jeremiah pharms jr|DT": {
+      "jeremiah pharms|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -43920,7 +43920,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lew nichols iii|RB": {
+      "lew nichols|RB": {
         "games": 3,
         "tds": 0,
         "receivingYards": 2,
@@ -44232,7 +44232,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "ennis rakestraw jr|CB": {
+      "ennis rakestraw|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -44245,7 +44245,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "mike hall jr|DT": {
+      "mike hall|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -44258,7 +44258,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "michael penix jr|QB": {
+      "michael penix|QB": {
         "games": 9,
         "tds": 1,
         "receivingYards": 0,
@@ -44310,7 +44310,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "billy bowman jr|CB": {
+      "billy bowman|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -44440,7 +44440,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "anthony tyus iii|RB": {
+      "anthony tyus|RB": {
         "games": 1,
         "tds": 1,
         "receivingYards": 0,
@@ -44531,7 +44531,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "keith cooper jr|DE": {
+      "keith cooper|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -44661,7 +44661,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "toriano pride jr|CB": {
+      "toriano pride|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -44700,7 +44700,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "bryan thomas jr|DE": {
+      "bryan thomas|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -44869,7 +44869,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dante fowler jr|LB": {
+      "dante fowler|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -45103,7 +45103,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenneth murray jr|LB": {
+      "kenneth murray|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46013,7 +46013,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenny moore ii|CB": {
+      "kenny moore|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46169,7 +46169,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "dan moore jr|OT": {
+      "dan moore|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46299,7 +46299,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "velus jones jr|RB": {
+      "velus jones|RB": {
         "games": 2,
         "tds": 0,
         "receivingYards": -1,
@@ -46364,7 +46364,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "jon gaines ii|G": {
+      "jon gaines|G": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46481,7 +46481,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "leonard taylor iii|DT": {
+      "leonard taylor|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46663,7 +46663,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "emery jones jr|OT": {
+      "emery jones|OT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46728,7 +46728,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "theo wease jr|WR": {
+      "theo wease|WR": {
         "games": 3,
         "tds": 0,
         "receivingYards": 37,
@@ -46871,7 +46871,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "george gumbs jr|DE": {
+      "george gumbs|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -46897,7 +46897,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lorenzo styles jr|SAF": {
+      "lorenzo styles|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -47339,7 +47339,7 @@
         "passingTouchdowns": 2,
         "passingInterceptions": 2
       },
-      "clark phillips iii|CB": {
+      "clark phillips|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -47352,7 +47352,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "darrell luter jr|CB": {
+      "darrell luter|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -47404,7 +47404,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "joey porter jr|CB": {
+      "joey porter|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -47508,7 +47508,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "thomas fidone ii|TE": {
+      "thomas fidone|TE": {
         "games": 2,
         "tds": 0,
         "receivingYards": 37,
@@ -47950,7 +47950,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "brian asamoah ii|LB": {
+      "brian asamoah|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -48184,7 +48184,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "tim keenan iii|DT": {
+      "tim keenan|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -48730,7 +48730,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "malcolm dewalt iv|CB": {
+      "malcolm dewalt|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -48743,7 +48743,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kevin jobity jr|DT": {
+      "kevin jobity|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -48756,7 +48756,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "darryl peterson iii|OLB": {
+      "darryl peterson|OLB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -48847,7 +48847,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "lloyd cushenberry iii|C": {
+      "lloyd cushenberry|C": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -49029,7 +49029,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "joe milton iii|QB": {
+      "joe milton|QB": {
         "games": 3,
         "tds": 1,
         "receivingYards": 0,
@@ -49081,7 +49081,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "melvin smith jr|DB": {
+      "melvin smith|DB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -49575,7 +49575,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "james pearce jr|DE": {
+      "james pearce|DE": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -49640,7 +49640,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 1
       },
-      "robert henry jr|RB": {
+      "robert henry|RB": {
         "games": 1,
         "tds": 0,
         "receivingYards": 0,
@@ -49653,7 +49653,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "harrison wallace iii|WR": {
+      "harrison wallace|WR": {
         "games": 3,
         "tds": 0,
         "receivingYards": 95,
@@ -49809,7 +49809,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "darrell baker jr|CB": {
+      "darrell baker|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -50043,7 +50043,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "torricelli simpkins iii|G": {
+      "torricelli simpkins|G": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -50277,7 +50277,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "andre carter ii|LB": {
+      "andre carter|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -50329,7 +50329,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "marcellas dial jr|DB": {
+      "marcellas dial|DB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -50368,7 +50368,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "kenny dyson jr|LB": {
+      "kenny dyson|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,

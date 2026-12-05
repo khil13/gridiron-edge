@@ -21,6 +21,9 @@ import { applyInjuryAdjustment } from './injuries.js'
 import { applyDivisionalAdjustment } from './divisional.js'
 import { applyWeatherAdjustment } from './weatherAdjust.js'
 import { findPosted } from '../data/postedMarkets.js'
+import { scoringContext } from './scoringContext.js'
+import { findForecast } from '../data/forecasts.js'
+import { windAlert } from './windAlert.js'
 import { recordSnapshot, getHistory } from './priceHistory.js'
 import { computeEdges, consensusPlays } from './edges.js'
 import { useStore } from './store.jsx'
@@ -96,7 +99,7 @@ export function useDataset() {
     if (!slate.markets) return
     let changed = false
     for (const m of Object.values(slate.markets)) {
-      if (m.simulated) continue
+      if (m.simulated || m.source === 'nflverse') continue
       if (recordSnapshot(m.gameId, m.consensus?.spreadHome)) changed = true
     }
     if (changed) setHistoryTick((t) => t + 1)
@@ -144,7 +147,8 @@ export function useDataset() {
     // for. Simulated markets already carry their own (now clearly labeled)
     // fabricated movement from buildMarkets() and are left untouched.
     const withObserved = (m) => {
-      if (!m || m.simulated) return m
+      // Posted lines carry their own real daily history (line-history.json).
+      if (!m || m.simulated || m.source === 'nflverse') return m
       const hist = getHistory(m.gameId)
       if (hist.length < 2) return { ...m, movement: [], observedOnly: true, observedCount: hist.length }
       return {
@@ -209,6 +213,11 @@ export function useDataset() {
       return {
         ...game,
         projection,
+        // What the player projections scale to: the posted line's implied
+        // team totals when there is one, the model's otherwise.
+        propContext: scoringContext(game, projection, market),
+        forecast: slateWeather[game.id] ?? null,
+        windAlert: windAlert(game, slateWeather[game.id]?.windMph ?? null, gameModelFile),
         epaProjection,
         modelAgreement,
         simulation,
@@ -334,8 +343,14 @@ export function useSlateWeather(games) {
     const toFetch = []
     for (const g of wanted) {
       const hit = slateWeatherCache.get(`${g.id}:${g.kickoff}`)
-      if (hit && now - hit.at < WEATHER_TTL_MS) fresh[g.id] = hit.weather
-      else toFetch.push(g)
+      if (hit?.weather && now - hit.at < WEATHER_TTL_MS) fresh[g.id] = hit.weather
+      else {
+        // The daily server-side forecast stands in until (or unless) the
+        // browser's own fresher request comes back.
+        const daily = findForecast(g)
+        if (daily) fresh[g.id] = daily
+        toFetch.push(g)
+      }
     }
     setMap(fresh)
     if (!toFetch.length) return () => { alive = false }
@@ -389,6 +404,7 @@ export function useGameWeather(game) {
       setState({ loading: false, weather: shared.weather, error: null })
       return
     }
+    const daily = findForecast(game)
 
     const controller = new AbortController()
     let alive = true
@@ -396,9 +412,15 @@ export function useGameWeather(game) {
 
     fetchGameWeather({ lat: stadium.lat, lon: stadium.lon, kickoff: game.kickoff, signal: controller.signal })
       .then((weather) => { if (alive) setState({ loading: false, weather, error: null }) })
-      .catch((err) => { if (alive) setState({ loading: false, weather: null, error: err.message }) })
+      .catch((err) => {
+        if (!alive) return
+        // Fall back to the daily server-side forecast rather than nothing.
+        if (daily) setState({ loading: false, weather: daily, error: null })
+        else setState({ loading: false, weather: null, error: err.message })
+      })
 
     return () => { alive = false; controller.abort() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- game.home/away/kickoff (all findForecast reads) are covered by id and kickoff
   }, [eligible, game?.id, game?.kickoff, stadium?.lat, stadium?.lon])
 
   return { ...state, roof }
