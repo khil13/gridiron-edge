@@ -11,6 +11,7 @@ import { useStore } from '../lib/store.jsx'
 import { projectGame } from '../lib/model.js'
 import { projectGameEpa } from '../lib/epaModel.js'
 import { TeamStatCompare } from '../components/TeamStats.jsx'
+import { PlayerSearch } from '../components/Players.jsx'
 
 /**
  * Teams.
@@ -32,7 +33,7 @@ export default function TeamsView({ data, initialView }) {
   // Addressable so the power table can be linked to directly, e.g. from
   // Model lab's explanation of where the ratings come from.
   const [view, setView] = useState(
-    initialView === 'power' ? 'power' : initialView === 'compare' ? 'compare' : 'standings'
+    initialView === 'power' ? 'power' : initialView === 'compare' ? 'compare' : initialView === 'players' ? 'players' : 'standings'
   )
   const [conf, setConf] = useState('AFC')
   // This season's standings once any game has been replayed into the
@@ -52,6 +53,8 @@ export default function TeamsView({ data, initialView }) {
                 : `2025 final · ${SEASON_2025.champion} won Super Bowl LX`
               : view === 'compare'
                 ? 'Head to head'
+                : view === 'players'
+                  ? 'Player database'
                 : data.ratingsState?.applied
                   ? `Current ratings · ${data.ratingsState.applied} games replayed`
                   : '2026 opening ratings · all 32 ranked'}
@@ -66,7 +69,8 @@ export default function TeamsView({ data, initialView }) {
             options={[
               { value: 'standings', label: 'Standings' },
               { value: 'power', label: 'Power' },
-              { value: 'compare', label: 'Compare' }
+              { value: 'compare', label: 'Compare' },
+              { value: 'players', label: 'Players' }
             ]}
           />
           {view === 'standings' && hasCurrent && (
@@ -90,6 +94,7 @@ export default function TeamsView({ data, initialView }) {
 
       {view === 'standings' ? (showCurrent ? <CurrentStandings conf={conf} data={data} /> : <Standings conf={conf} data={data} />)
         : view === 'power' ? <Power data={data} />
+        : view === 'players' ? <PlayerSearch />
         : <Compare data={data} />}
     </div>
   )

@@ -3,6 +3,7 @@
  */
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { basename, join } from 'node:path'
 
 export const GAMES_URL = 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv'
@@ -57,6 +58,26 @@ export async function fetchCSV(url, { optional = false } = {}) {
   if (cached) { mkdirSync(cacheDir, { recursive: true }); writeFileSync(cached, text) }
   return parseCSV(text)
 }
+
+/** Fetch and parse a gzipped CSV release asset (play-by-play). Same caching as fetchCSV. */
+export async function fetchGzCSV(url, { optional = false } = {}) {
+  const cacheDir = process.env.NFLVERSE_CACHE
+  const cached = cacheDir ? join(cacheDir, basename(new URL(url).pathname)) : null
+  let buf
+  if (cached && existsSync(cached)) buf = readFileSync(cached)
+  else {
+    const res = await fetch(url)
+    if (!res.ok) {
+      if (optional && res.status === 404) return null
+      throw new Error(`${url}: HTTP ${res.status}`)
+    }
+    buf = Buffer.from(await res.arrayBuffer())
+    if (cached) { mkdirSync(cacheDir, { recursive: true }); writeFileSync(cached, buf) }
+  }
+  return parseCSV(gunzipSync(buf).toString('utf8'))
+}
+
+export const releaseUrl = (path) => `https://github.com/nflverse/nflverse-data/releases/download/${path}`
 
 export function requireColumns(rows, cols, what) {
   for (const col of cols) if (!(col in (rows[0] ?? {}))) throw new Error(`${what} is missing expected column "${col}"`)
