@@ -22,7 +22,11 @@ const initial = () => ({
   // Kept so a page reload does not throw away a slate's worth of typing.
   manualPrices: load('manualPrices', {}),
   slipOpen: false,
-  mode: load('mode', 'straight') // 'straight' | 'parlay'
+  mode: load('mode', 'straight'), // 'straight' | 'parlay'
+  // Games, teams and players the visitor follows (alerts.js), kept on this
+  // device only, and which alerts have already been seen.
+  watchlist: { games: {}, teams: [], players: {}, ...load('watchlist', {}) },
+  seenAlerts: load('seenAlerts', [])
 })
 
 function reducer(state, action) {
@@ -70,6 +74,27 @@ function reducer(state, action) {
     }
     case 'unlockCard':
       return { ...state, lockedCards: state.lockedCards.filter((c) => c.id !== action.id) }
+    case 'toggleWatchGame': {
+      const games = { ...state.watchlist.games }
+      if (games[action.game.id]) delete games[action.game.id]
+      else games[action.game.id] = action.game
+      return { ...state, watchlist: { ...state.watchlist, games } }
+    }
+    case 'toggleWatchTeam': {
+      const teams = state.watchlist.teams.includes(action.abbr)
+        ? state.watchlist.teams.filter((t) => t !== action.abbr)
+        : [...state.watchlist.teams, action.abbr]
+      return { ...state, watchlist: { ...state.watchlist, teams } }
+    }
+    case 'toggleWatchPlayer': {
+      const players = { ...state.watchlist.players }
+      if (players[action.player.id]) delete players[action.player.id]
+      else players[action.player.id] = action.player
+      return { ...state, watchlist: { ...state.watchlist, players } }
+    }
+    case 'markAlertsSeen':
+      // Capped so the list cannot grow without bound.
+      return { ...state, seenAlerts: [...new Set([...action.ids, ...state.seenAlerts])].slice(0, 500) }
     case 'placeTickets':
       return { ...state, tickets: [...action.tickets, ...state.tickets], slip: [], slipOpen: false }
     case 'removeTicket':
@@ -88,6 +113,8 @@ export function StoreProvider({ children }) {
   useEffect(() => { save('lockedCards', state.lockedCards) }, [state.lockedCards])
   useEffect(() => { save('oddsKey', state.oddsKey) }, [state.oddsKey])
   useEffect(() => { save('manualPrices', state.manualPrices) }, [state.manualPrices])
+  useEffect(() => { save('watchlist', state.watchlist) }, [state.watchlist])
+  useEffect(() => { save('seenAlerts', state.seenAlerts) }, [state.seenAlerts])
   useEffect(() => { save('mode', state.mode) }, [state.mode])
 
   const value = useMemo(() => ({ ...state, dispatch }), [state])

@@ -1360,6 +1360,7 @@ function PropPlayCard({ pick, dispatch }) {
         label: title,
         matchup: `${game.away} @ ${game.home}`,
         gameId: game.id,
+        market: 'prop',
         book: entry.book,
         price: entry.price,
         modelProb,

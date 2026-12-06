@@ -6,6 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 import ScoresView from './views/ScoresView.jsx'
 import { Empty } from './components/Controls.jsx'
 import { fmtAge } from './lib/format.js'
+import { useAlerts } from './lib/useAlerts.js'
 
 // Scores is the landing page — nearly every visit hits it, so it stays in
 // the main bundle. Everything else is a tap away at the earliest, so it is
@@ -20,10 +21,12 @@ const TeamsView = lazy(() => import('./views/TeamsView.jsx'))
 const TeamView = lazy(() => import('./views/TeamView.jsx'))
 const ModelLabView = lazy(() => import('./views/ModelLabView.jsx'))
 const PlayerView = lazy(() => import('./views/PlayerView.jsx'))
+const WatchlistView = lazy(() => import('./views/WatchlistView.jsx'))
 
 export default function App() {
   const route = useRoute()
   const data = useDataset()
+  const alerts = useAlerts(data.loading ? null : data)
 
   // A scheduled job that quietly stops is the failure nobody notices, so
   // say so everywhere, not only on the Model page.
@@ -48,7 +51,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <AppShell route={route} games={data.games} footNote={footNote}>
+      <AppShell route={route} games={data.games} footNote={footNote} alerts={route.view === 'watchlist' ? null : alerts}>
         {data.loading ? (
           <div className="page"><Empty title="Loading the slate">Pulling games, ratings and prices.</Empty></div>
         ) : (
@@ -78,6 +81,8 @@ function Router({ route, data }) {
     }
     case 'player':
       return <PlayerView id={route.param} data={data} />
+    case 'watchlist':
+      return <WatchlistView data={data} />
     case 'card':
       return <CardView data={data} initialTab={route.query?.tab} />
     case 'touchdowns':

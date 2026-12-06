@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import TeamMark from '../components/TeamMark.jsx'
 import { Empty } from '../components/Controls.jsx'
 import { IconBack } from '../components/Icons.jsx'
+import { WatchButton } from '../components/Watch.jsx'
 import { getTeam, TEAMS } from '../data/teams.js'
 import { href } from '../lib/router.js'
 import PropResearch from '../components/PropResearch.jsx'
@@ -62,9 +63,12 @@ export default function PlayerView({ id, data }) {
 
   return (
     <div className="page" style={{ display: 'grid', gap: 'var(--s5)' }}>
-      <a className="btn ghost" href={href(`team/${player.team}`)} style={{ justifySelf: 'start' }}>
-        <IconBack width={14} height={14} /> {team.name}
-      </a>
+      <div className="row gap-3" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <a className="btn ghost" href={href(`team/${player.team}`)}>
+          <IconBack width={14} height={14} /> {team.name}
+        </a>
+        <WatchButton player={{ id, name: player.name, team: player.team }} />
+      </div>
 
       <header className="panel" style={{ padding: 'var(--s5)' }}>
         <div className="row gap-4" style={{ flexWrap: 'wrap' }}>

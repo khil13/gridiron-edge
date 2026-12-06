@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useStore } from '../lib/store.jsx'
 import { parlayPrice, expectedValue, payout } from '../lib/odds.js'
+import { correlationWarnings, adjustedParlayProb } from '../lib/parlayCorrelation.js'
 import { fmtOdds, fmtMoney, fmtPct } from '../lib/format.js'
 import { Segmented, Empty } from './Controls.jsx'
 
@@ -20,12 +21,20 @@ export default function BetSlip() {
     if (!slip.length) return null
     if (mode === 'parlay') {
       const price = parlayPrice(slip.map((l) => l.price))
-      const modelProb = slip.reduce((p, l) => p * l.modelProb, 1)
+      const independentProb = slip.reduce((p, l) => p * l.modelProb, 1)
       const marketProb = slip.reduce((p, l) => p * l.marketProb, 1)
       const stake = slip[0]?.stake ?? 25
+      // Same-game legs are not independent (parlayCorrelation.js): the
+      // measured links are applied, the plain product shown beside them.
+      const warnings = correlationWarnings(slip)
+      const adjusted = warnings.some((w) => w.factor != null) ? adjustedParlayProb(slip, warnings) : null
+      const modelProb = adjusted ?? independentProb
       return {
         price: price.american,
         modelProb,
+        independentProb,
+        adjusted: adjusted != null,
+        warnings,
         marketProb,
         ev: expectedValue(modelProb, price.american),
         stake,
@@ -160,8 +169,18 @@ export default function BetSlip() {
               {mode === 'parlay' && (
                 <>
                   <Row label="Parlay price" value={fmtOdds(summary.price)} tone="market" />
-                  <Row label="Model probability" value={fmtPct(summary.modelProb)} />
+                  {summary.adjusted && <Row label="Model, if independent" value={fmtPct(summary.independentProb)} />}
+                  <Row label={summary.adjusted ? 'Model, same-game links applied' : 'Model probability'} value={fmtPct(summary.modelProb)} />
                   <Row label="Market probability" value={fmtPct(summary.marketProb)} />
+                  {summary.warnings.length > 0 && (
+                    <ul style={{ margin: 'var(--s2) 0', paddingLeft: '1.1rem', fontSize: 11, lineHeight: 1.5 }}>
+                      {summary.warnings.map((w) => (
+                        <li key={w.legs.join('+')} className={w.kind === 'contradictory' || w.kind === 'redundant' ? 'neg' : 'dim'}>
+                          <strong>{w.legs.join(' + ')}:</strong> {w.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </>
               )}
               <Row label="Total stake" value={fmtMoney(summary.stake)} />

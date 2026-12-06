@@ -4,6 +4,7 @@ import EdgeRail from '../components/EdgeRail.jsx'
 import { WinProbChart, Sparkline, ProbBar, StatBar, Histogram } from '../components/Charts.jsx'
 import { Tabs, Badge, Empty } from '../components/Controls.jsx'
 import { IconBack } from '../components/Icons.jsx'
+import { WatchButton } from '../components/Watch.jsx'
 import { getTeam } from '../data/teams.js'
 import { teamRecord } from '../lib/ratings.js'
 import { useStore } from '../lib/store.jsx'
@@ -64,9 +65,12 @@ export default function GameView({ game, data }) {
 
   return (
     <div className="page">
-      <a className="btn ghost" href={href('scores')} style={{ marginBottom: 'var(--s4)' }}>
-        <IconBack width={14} height={14} /> All games
-      </a>
+      <div className="row gap-3" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 'var(--s4)' }}>
+        <a className="btn ghost" href={href('scores')}>
+          <IconBack width={14} height={14} /> All games
+        </a>
+        <WatchButton game={game} />
+      </div>
 
       <header
         className="panel"

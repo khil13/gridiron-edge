@@ -32,6 +32,7 @@ import predictionLedgerMeta from '../data/generated/prediction-ledger-meta.json'
 import playerIndexFile from '../data/generated/players/index.json'
 import firstHalfFile from '../data/generated/first-half.json'
 import depthChartsFile from '../data/generated/depth-charts.json'
+import parlayCorrelationFile from '../data/generated/parlay-correlation.json'
 
 function entry(label, file, { expectedDays, note, extra, now = Date.now() } = {}) {
   const generatedAt = file?.generatedAt ?? null
@@ -113,6 +114,11 @@ export function dataSources(now = Date.now()) {
       now,
       expectedDays: 2, // daily job; rewritten only when a chart changes
       extra: depthChartsFile.season ? `${depthChartsFile.season} season` : null
+    }),
+    entry('Same-game parlay links', parlayCorrelationFile, {
+      now,
+      expectedDays: 8, // daily job; changes only when a week of games is added
+      extra: parlayCorrelationFile.games ? `${parlayCorrelationFile.games.toLocaleString()} games since ${parlayCorrelationFile.from}` : null
     }),
     entry('First-half fit', firstHalfFile, {
       now,
