@@ -90,6 +90,8 @@ function toGame(r) {
     awayCoach: str(r.away_coach),
     overtime: r.overtime === '1',
     neutral: r.location === 'Neutral',
+    homeRest: num(r.home_rest),
+    awayRest: num(r.away_rest),
     divisional: isDivisional(home, away)
   }
 }
@@ -165,6 +167,36 @@ async function main() {
     names,
     games: histRows
   })
+
+  // ---- every game, for the History tab (any two teams, situational splits) ----
+  // Since 1999, the first season of nflverse's schedule file; relocated
+  // franchises kept as one team. Rest days are nflverse's own (days since
+  // each team's previous game).
+  {
+    const allNames = []
+    const allIndex = new Map()
+    const internAll = (x) => {
+      if (x == null) return -1
+      if (!allIndex.has(x)) { allIndex.set(x, allNames.length); allNames.push(x) }
+      return allIndex.get(x)
+    }
+    const every = rows.map(toGame).filter((g) => g.homeScore != null && g.awayScore != null)
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+    writeIfChanged('game-history.json', {
+      generatedAt: new Date().toISOString(),
+      source,
+      fromSeason: every[0]?.season ?? null,
+      throughSeason,
+      throughDate,
+      columns: [...columns, 'hr', 'ar'],
+      names: allNames,
+      games: every.map((g) => [
+        g.season, g.postseason ? 'P' : 'R', g.week, g.date, g.home, g.away, g.homeScore, g.awayScore, g.spread, g.total,
+        g.homeML, g.awayML, internAll(g.homeQb), internAll(g.awayQb), internAll(g.homeCoach), internAll(g.awayCoach), g.overtime ? 1 : 0, g.neutral ? 1 : 0,
+        g.homeRest, g.awayRest
+      ])
+    })
+  }
 
   // ---- model file ----
   const fit = fitDivisionalModel(finished)

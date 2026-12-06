@@ -85,7 +85,9 @@ export function decodeHistory(file) {
       homeCoach: name(r.hc),
       awayCoach: name(r.ac),
       overtime: r.ot === 1,
-      neutral: r.neutral === 1
+      neutral: r.neutral === 1,
+      homeRest: r.hr ?? null,
+      awayRest: r.ar ?? null
     }
   })
 }
