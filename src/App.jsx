@@ -19,6 +19,7 @@ const TouchdownLabView = lazy(() => import('./views/TouchdownLabView.jsx'))
 const TeamsView = lazy(() => import('./views/TeamsView.jsx'))
 const TeamView = lazy(() => import('./views/TeamView.jsx'))
 const ModelLabView = lazy(() => import('./views/ModelLabView.jsx'))
+const PlayerView = lazy(() => import('./views/PlayerView.jsx'))
 
 export default function App() {
   const route = useRoute()
@@ -75,6 +76,8 @@ function Router({ route, data }) {
     case 'team': {
       return <TeamView abbr={route.param} data={data} />
     }
+    case 'player':
+      return <PlayerView id={route.param} data={data} />
     case 'card':
       return <CardView data={data} />
     case 'touchdowns':

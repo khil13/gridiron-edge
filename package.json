@@ -18,6 +18,7 @@
     "game-model": "node scripts/grade-games.mjs",
     "forecasts": "node scripts/fetch-forecasts.mjs",
     "log-predictions": "node scripts/log-predictions.mjs",
+    "player-database": "node scripts/fetch-player-database.mjs",
     "test": "vitest run",
     "lint": "eslint ."
   },

@@ -36,6 +36,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run player-stats
+      # Every player's game-by-game record for the player pages
+      # (scripts/fetch-player-database.mjs).
+      - run: npm run player-database
 
       # Re-grade the player projections against the results just fetched
       # (see scripts/grade-props.mjs) so the Card's track record stays
@@ -61,14 +64,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/player-stats.json src/data/generated/player-stats-meta.json src/data/generated/team-defense.json src/data/generated/player-ngs.json src/data/generated/player-recent.json src/data/generated/prop-accuracy.json src/data/generated/game-model.json"
-          if git diff --quiet -- $FILES; then
+          FILES="src/data/generated/player-stats.json src/data/generated/player-stats-meta.json src/data/generated/team-defense.json src/data/generated/player-ngs.json src/data/generated/player-recent.json src/data/generated/prop-accuracy.json src/data/generated/game-model.json src/data/generated/players"
+          # status, not diff: a team file appearing for the first time is untracked.
+          if [ -z "$(git status --porcelain -- $FILES)" ]; then
             echo "No change in player stats, team defense, NGS or the projection record this run."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add $FILES
+          git add -A $FILES
           git commit -m 'Update player stats snapshot'
           git push
           # A push made with the workflow's own token does not start other

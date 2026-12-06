@@ -44,6 +44,10 @@ describe('scripts/*.mjs run under plain node, not just Vite', () => {
     }
   })
 
+  it('imports what scripts/fetch-player-database.mjs depends on', () => {
+    expect(importsCleanly('./scripts/lib/nflverse.mjs')).toBe('ok')
+  })
+
   it('imports the divisional-history graph scripts/fetch-division-history.mjs depends on (divisional -> teams, odds)', () => {
     expect(importsCleanly('./src/lib/divisional.js')).toBe('ok')
   })

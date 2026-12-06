@@ -29,6 +29,7 @@ import divisionModelFile from '../data/generated/division-model.json'
 import gameModelFile from '../data/generated/game-model.json'
 import teamStatsFile from '../data/generated/team-stats.json'
 import predictionLedgerMeta from '../data/generated/prediction-ledger-meta.json'
+import playerIndexFile from '../data/generated/players/index.json'
 
 function entry(label, file, { expectedDays, note, extra, now = Date.now() } = {}) {
   const generatedAt = file?.generatedAt ?? null
@@ -96,6 +97,11 @@ export function dataSources(now = Date.now()) {
     // Written by the same run as player season stats, at the same moment —
     // read from the small meta file rather than pulling the whole defense
     // table into the main bundle just for its timestamp.
+    entry('Player database', playerIndexFile, {
+      now,
+      expectedDays: 4, // same Tue/Fri run as player season stats
+      extra: `${(playerIndexFile.players ?? []).length} players · ${playerIndexFile.priorSeason}–${playerIndexFile.season}`
+    }),
     entry('Team statistics (offense and defense)', teamStatsFile, {
       now,
       expectedDays: 4, // same Tue/Fri run as team efficiency
