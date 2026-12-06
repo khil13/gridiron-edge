@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:52:24.209Z",
+  "generatedAt": "2026-12-06T00:28:25.835Z",
   "source": "https://github.com/nflverse/nflverse-data (pbp release, regular season)",
   "definitions": {
     "explosivePlayRateOff": "share of offensive plays gaining >=10 yards on a run or >=20 on a pass",

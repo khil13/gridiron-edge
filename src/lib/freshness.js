@@ -27,6 +27,7 @@ import forecastsFile from '../data/generated/game-forecasts.json'
 import windAlertsFile from '../data/generated/wind-alerts.json'
 import divisionModelFile from '../data/generated/division-model.json'
 import gameModelFile from '../data/generated/game-model.json'
+import teamStatsFile from '../data/generated/team-stats.json'
 
 function entry(label, file, { expectedDays, note, extra, now = Date.now() } = {}) {
   const generatedAt = file?.generatedAt ?? null
@@ -89,6 +90,11 @@ export function dataSources(now = Date.now()) {
     // Written by the same run as player season stats, at the same moment —
     // read from the small meta file rather than pulling the whole defense
     // table into the main bundle just for its timestamp.
+    entry('Team statistics (offense and defense)', teamStatsFile, {
+      now,
+      expectedDays: 4, // same Tue/Fri run as team efficiency
+      extra: teamStatsFile.latestSeason ? `${teamStatsFile.latestSeason} season` : null
+    }),
     entry('Team defense allowed', playerStatsMeta, {
       now,
       expectedDays: 4,
