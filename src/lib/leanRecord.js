@@ -9,7 +9,7 @@
  * prices a lean has to win 52.4% of decided bets just to break even.
  */
 
-import GAME_MODEL from '../data/generated/game-model.json'
+import GAME_MODEL from '../data/generated/game-model.json' with { type: 'json' }
 import { SPREAD_BUCKETS, TOTAL_BUCKETS, ML_BUCKETS } from './gameReplay.js'
 
 export const BREAK_EVEN = 0.5238
@@ -34,7 +34,10 @@ export function leanRecord(market, edge, model = GAME_MODEL) {
   // break-even even one standard error lower.
   let beatsVig
   if (market === 'moneyline') {
-    beatsVig = (b.roi ?? -1) > 0 && b.n >= 300
+    // Return per 1-unit bet has a standard error of at least 1/sqrt(n)
+    // (more for underdogs, whose payouts swing further), so +0.1% on 974
+    // bets is noise, not an edge.
+    beatsVig = (b.roi ?? -1) - 1 / Math.sqrt(Math.max(1, b.n)) > 0
   } else {
     const decided = b.w + b.l
     const se = decided ? Math.sqrt(b.winPct * (1 - b.winPct) / decided) : 1

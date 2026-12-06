@@ -28,6 +28,7 @@ import windAlertsFile from '../data/generated/wind-alerts.json'
 import divisionModelFile from '../data/generated/division-model.json'
 import gameModelFile from '../data/generated/game-model.json'
 import teamStatsFile from '../data/generated/team-stats.json'
+import predictionLedgerMeta from '../data/generated/prediction-ledger-meta.json'
 
 function entry(label, file, { expectedDays, note, extra, now = Date.now() } = {}) {
   const generatedAt = file?.generatedAt ?? null
@@ -63,6 +64,11 @@ export function dataSources(now = Date.now()) {
       expectedDays: 1.5,
       now,
       extra: `${s.graded ?? 0} graded · ${s.pending ?? 0} pending`
+    }),
+    entry('Model record (prediction ledger)', predictionLedgerMeta, {
+      expectedDays: 2, // daily; rewrites whenever a pick is recorded or graded
+      now,
+      extra: `${predictionLedgerMeta.games ?? 0} games on record`
     }),
     entry('Divisional history', divisionModelFile, {
       expectedDays: 8, // rewrites when a division game finishes

@@ -36,12 +36,19 @@ jobs:
         id: forecasts
         continue-on-error: true
         run: npm run forecasts
+      # The model's permanent record: picks for upcoming games recorded
+      # before kickoff, finished games graded (scripts/log-predictions.mjs).
+      # Runs after the lines and forecasts it reads are refreshed.
+      - name: Record and grade the model's picks
+        id: ledger
+        continue-on-error: true
+        run: npm run log-predictions
 
       - name: Commit if the history changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/division-history.json src/data/generated/division-model.json"
+          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/prediction-ledger.json src/data/generated/prediction-ledger-meta.json src/data/generated/division-history.json src/data/generated/division-model.json"
           if git diff --quiet -- $FILES; then
             echo "No change in posted lines or divisional history this run."
             exit 0
@@ -55,3 +62,9 @@ jobs:
           # A push made with the workflow's own token does not start other
           # workflows, so start the Pages deploy explicitly.
           gh workflow run deploy.yml --ref main
+
+      - name: Fail the run if the record could not be updated
+        if: steps.ledger.outcome == 'failure'
+        run: |
+          echo "::error::npm run log-predictions failed — the model's record was not updated this run."
+          exit 1

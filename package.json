@@ -17,6 +17,7 @@
     "posted-lines": "node scripts/fetch-posted-lines.mjs",
     "game-model": "node scripts/grade-games.mjs",
     "forecasts": "node scripts/fetch-forecasts.mjs",
+    "log-predictions": "node scripts/log-predictions.mjs",
     "test": "vitest run",
     "lint": "eslint ."
   },

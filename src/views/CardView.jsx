@@ -20,6 +20,7 @@ import { load, save } from '../lib/storage.js'
 import { normPropName } from '../lib/props.js'
 import { getTeam } from '../data/teams.js'
 import ResultsView from './ResultsView.jsx'
+import ModelRecordView from './ModelRecordView.jsx'
 import {
   fmtOdds, fmtPct, fmtMoney, fmtSigned, fmtSpread, fmtDay, fmtTime, relativeDay, readable
 } from '../lib/format.js'
@@ -394,6 +395,25 @@ export default function CardView({ data }) {
     }
   }
 
+  if (tab === 'record') {
+    return (
+      <>
+        <div className="page" style={{ paddingBottom: 0 }}>
+          <Tabs
+            value={tab}
+            onChange={setTab}
+            tabs={[
+              { value: 'today', label: 'Card' },
+              { value: 'results', label: 'Results', count: lockedCards.length },
+              { value: 'record', label: 'Model record' }
+            ]}
+          />
+        </div>
+        <ModelRecordView />
+      </>
+    )
+  }
+
   if (tab === 'results') {
     return (
       <>
@@ -403,7 +423,8 @@ export default function CardView({ data }) {
             onChange={setTab}
             tabs={[
               { value: 'today', label: 'Card' },
-              { value: 'results', label: 'Results', count: lockedCards.length }
+              { value: 'results', label: 'Results', count: lockedCards.length },
+              { value: 'record', label: 'Model record' }
             ]}
           />
         </div>
@@ -419,7 +440,8 @@ export default function CardView({ data }) {
         onChange={setTab}
         tabs={[
           { value: 'today', label: 'Card' },
-          { value: 'results', label: 'Results', count: lockedCards.length }
+          { value: 'results', label: 'Results', count: lockedCards.length },
+          { value: 'record', label: 'Model record' }
         ]}
       />
       <header className="page-head" style={{ marginTop: 'var(--s5)' }}>
