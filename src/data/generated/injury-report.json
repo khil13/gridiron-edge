@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T04:18:58.400Z",
+  "generatedAt": "2026-12-06T21:27:09.950Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 13,
@@ -214,7 +214,7 @@
       {
         "name": "Demetrius Knight Jr.",
         "position": "LB",
-        "status": "Questionable",
+        "status": "Out",
         "injury": "Knee",
         "practiceStatus": "Limited Participation in Practice"
       }
@@ -235,18 +235,62 @@
         "practiceStatus": "Did Not Participate In Practice"
       },
       {
-        "name": "Harold Fannin Jr.",
-        "position": "TE",
-        "status": "Questionable",
-        "injury": "Concussion",
-        "practiceStatus": "Limited Participation in Practice"
-      },
-      {
         "name": "Denzel Boston",
         "position": "WR",
         "status": "Questionable",
         "injury": "Quadricep",
         "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "DAL": [
+      {
+        "name": "KaVontae Turpin",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Toe",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Jake Ferguson",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "TJ Bass",
+        "position": "G",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Jonathan Mingo",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Tyler Booker",
+        "position": "G",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "LT Overton",
+        "position": "DT",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Malachi Lawrence",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Full Participation in Practice"
       }
     ],
     "DEN": [
@@ -276,7 +320,7 @@
       {
         "name": "Isiah Pacheco",
         "position": "RB",
-        "status": "Questionable",
+        "status": "Out",
         "injury": "Back",
         "practiceStatus": "Full Participation in Practice"
       },
@@ -935,13 +979,36 @@
         "status": "Out",
         "injury": "Knee",
         "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "SEA": [
+      {
+        "name": "Jarran Reed",
+        "position": "DT",
+        "status": "Out",
+        "injury": "Toe",
+        "practiceStatus": "Did Not Participate In Practice"
       },
       {
-        "name": "Gennings Dunker",
+        "name": "Abraham Lucas",
+        "position": "T",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Anthony Bradford",
         "position": "G",
-        "status": "Questionable",
+        "status": "Out",
         "injury": "Knee",
-        "practiceStatus": "Full Participation in Practice"
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Jadarian Price",
+        "position": "RB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
       }
     ],
     "SF": [
