@@ -579,7 +579,7 @@ table.tbl.compact th:first-child, table.tbl.compact td:first-child { padding-lef
 .field { display: grid; gap: 6px; }
 .field label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: var(--s2); }
 .field input[type='range'] { width: 100%; accent-color: var(--gold); }
-.field select, .field input[type='number'], .field input[type='text'] {
+.field select, .field input[type='number'], .field input[type='text'], .field input:not([type]) {
   background: var(--ink-sunk);
   border: 1px solid var(--edge-hi);
   border-radius: var(--r-md);
