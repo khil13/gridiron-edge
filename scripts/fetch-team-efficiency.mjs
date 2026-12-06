@@ -99,7 +99,7 @@ const isExplosive = (playType, yardsGained) =>
  * One season's team efficiency table from the real play-by-play file.
  * Returns null if the file doesn't exist yet for this season.
  */
-async function fetchSeason(season) {
+async function fetchSeason(season, ftn = null) {
   const url = seasonUrl(season)
   const res = await fetch(url)
   if (!res.ok) return null
@@ -147,8 +147,18 @@ async function fetchSeason(season) {
     posteamScorePost: need('posteam_score_post'),
     fourthConverted: need('fourth_down_converted'),
     fourthFailed: need('fourth_down_failed'),
-    driveTop: need('drive_time_of_possession')
+    driveTop: need('drive_time_of_possession'),
+    // Tendencies (optional: a missing column only blanks that number).
+    playId: col.play_id,
+    pass: col.pass,
+    wp: col.wp,
+    halfSeconds: col.half_seconds_remaining,
+    airYards: col.air_yards,
+    passOe: col.pass_oe,
+    shotgun: col.shotgun,
+    noHuddle: col.no_huddle
   }
+  const has = (k) => idx[k] != null
 
   // ---- The full team stat table (team-stats.json), from the same pass ----
   // Everything here is a plain count from the play-by-play, so it can be
@@ -164,7 +174,12 @@ async function fetchSeason(season) {
     fourthAtt: 0, fourthConv: 0, fourthAttAllowed: 0, fourthConvAllowed: 0,
     explosive: 0, explosiveAllowed: 0,
     drives: new Map(), driveTop: new Map(),
-    redZoneTdsAllowed: new Set()
+    redZoneTdsAllowed: new Set(),
+    // Tendencies: offense (plays it ran) and defense (plays it faced).
+    tPlays: 0, tPass: 0, tNeutral: 0, tNeutralPass: 0, tEarly: 0, tEarlyPass: 0,
+    tOeSum: 0, tOeN: 0, tAtt: 0, tDeep: 0, tAirSum: 0, tAirN: 0, tShotgun: 0, tNoHuddle: 0,
+    fPlays: 0, fDropbacks: 0, fPlayAction: 0, fRpo: 0, fScreen: 0, fMotion: 0,
+    fDefDropbacks: 0, fBlitz: 0, fDefRuns: 0, fBoxSum: 0
   })
   const finals = new Map() // gameId -> { home, away, hs, as }
   const topSeconds = (v) => {
@@ -225,6 +240,46 @@ async function fetchSeason(season) {
         if (r[idx.sack] === '1') { o.sacksTaken++; d.sacksMade++ }
         if (r[idx.interception] === '1' || r[idx.fumbleLost] === '1') { o.giveaways++; d.takeaways++ }
         if (isExplosive(r[idx.playType], yards)) { o.explosive++; d.explosiveAllowed++ }
+        // Tendencies, on real plays only (no kneels or spikes).
+        if (r[idx.qbKneel] !== '1' && r[idx.qbSpike] !== '1') {
+          const dropback = has('pass') ? r[idx.pass] === '1' : r[idx.qbDropback] === '1'
+          const down = r[idx.down]
+          o.tPlays++
+          if (dropback) o.tPass++
+          if (down === '1' || down === '2') { o.tEarly++; if (dropback) o.tEarlyPass++ }
+          const wp = has('wp') ? num(r[idx.wp]) : null
+          const half = has('halfSeconds') ? num(r[idx.halfSeconds]) : null
+          // Neutral: early down, game within 20–80% win probability, not
+          // the last two minutes of a half — where play calls are choices,
+          // not forced by the score or clock.
+          if ((down === '1' || down === '2') && wp != null && wp >= 0.2 && wp <= 0.8 && half != null && half > 120) {
+            o.tNeutral++
+            if (dropback) o.tNeutralPass++
+            const oe = has('passOe') ? num(r[idx.passOe]) : null
+            if (oe != null) { o.tOeSum += oe; o.tOeN++ }
+          }
+          if (r[idx.passAttempt] === '1' && r[idx.sack] !== '1') {
+            const air = has('airYards') ? num(r[idx.airYards]) : null
+            if (air != null) { o.tAtt++; o.tAirSum += air; o.tAirN++; if (air >= 20) o.tDeep++ }
+          }
+          if (has('shotgun') && r[idx.shotgun] === '1') o.tShotgun++
+          if (has('noHuddle') && r[idx.noHuddle] === '1') o.tNoHuddle++
+          // FTN charting, joined by play.
+          const f = ftn && has('playId') ? ftn.get(`${gameId}|${Number(r[idx.playId])}`) : null
+          if (f) {
+            o.fPlays++
+            if (f.motion) o.fMotion++
+            if (f.rpo) o.fRpo++
+            if (dropback) {
+              o.fDropbacks++; d.fDefDropbacks++
+              if (f.playAction) o.fPlayAction++
+              if (f.screen) o.fScreen++
+              if (f.blitzers > 0) d.fBlitz++
+            } else if (r[idx.rushAttempt] === '1' && f.box > 0) {
+              d.fDefRuns++; d.fBoxSum += f.box
+            }
+          }
+        }
       }
       if (pos && def && r[idx.down] === '4' && (r[idx.fourthConverted] === '1' || r[idx.fourthFailed] === '1')) {
         forBox(pos).fourthAtt++; forBox(def).fourthAttAllowed++
@@ -382,6 +437,24 @@ async function fetchSeason(season) {
         successRate: round3(mean(eff?.defSuccess ?? [])),
         explosivePlaysAllowedPerGame: round1(b.explosiveAllowed / g),
         dropbacksFacedPerGame: round1(b.dropbacksFaced / g)
+      },
+      tendencies: {
+        dropbackRate: round3(b.tPlays ? b.tPass / b.tPlays : null),
+        neutralDropbackRate: round3(b.tNeutral ? b.tNeutralPass / b.tNeutral : null),
+        earlyDownDropbackRate: round3(b.tEarly ? b.tEarlyPass / b.tEarly : null),
+        passRateOverExpected: b.tOeN ? Math.round((b.tOeSum / b.tOeN) * 10) / 10 : null,
+        deepPassRate: round3(b.tAtt ? b.tDeep / b.tAtt : null),
+        airYardsPerAttempt: round1(b.tAirN ? b.tAirSum / b.tAirN : null),
+        shotgunRate: round3(b.tPlays ? b.tShotgun / b.tPlays : null),
+        noHuddleRate: round3(b.tPlays ? b.tNoHuddle / b.tPlays : null),
+        playsPerGame: round1(b.tPlays / g),
+        playActionRate: round3(b.fDropbacks >= 50 ? b.fPlayAction / b.fDropbacks : null),
+        screenRate: round3(b.fDropbacks >= 50 ? b.fScreen / b.fDropbacks : null),
+        rpoRate: round3(b.fPlays >= 100 ? b.fRpo / b.fPlays : null),
+        motionRate: round3(b.fPlays >= 100 ? b.fMotion / b.fPlays : null),
+        blitzRate: round3(b.fDefDropbacks >= 50 ? b.fBlitz / b.fDefDropbacks : null),
+        boxDefendersVsRun: round2(b.fDefRuns >= 50 ? b.fBoxSum / b.fDefRuns : null),
+        chartedShare: round3(b.tPlays ? b.fPlays / b.tPlays : null)
       }
     }
   }
@@ -396,6 +469,37 @@ const isTryPlay = (r, idx) => r[idx.playType] === 'extra_point' || r[idx.twoPoin
  * so a team's total can count one play twice when two rushers got there;
  * the rate is labelled "pressures per dropback", not "pressured dropbacks".
  */
+/**
+ * FTN's charting of every play (nflverse ftn_charting): play action, RPO,
+ * screen, motion, blitzers and box count, keyed by game and play so it
+ * joins to the play-by-play. null when the season isn't published.
+ */
+async function fetchFtn(season) {
+  const url = `https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_${season}.csv`
+  const res = await fetch(url)
+  if (!res.ok) return null
+  const rows = parseCSV(await res.text())
+  const header = rows[0] ?? []
+  const col = Object.fromEntries(header.map((n, i) => [n, i]))
+  for (const c of ['nflverse_game_id', 'nflverse_play_id', 'is_play_action', 'is_screen_pass', 'is_rpo', 'is_motion', 'n_blitzers', 'n_defense_box']) {
+    if (!(c in col)) throw new Error(`${url} is missing expected column "${c}"`)
+  }
+  const t = (v) => v === 'TRUE' || v === 'true' || v === '1'
+  const out = new Map()
+  for (const r of rows.slice(1)) {
+    if (r.length < header.length) continue
+    out.set(`${r[col.nflverse_game_id]}|${Number(r[col.nflverse_play_id])}`, {
+      playAction: t(r[col.is_play_action]),
+      screen: t(r[col.is_screen_pass]),
+      rpo: t(r[col.is_rpo]),
+      motion: t(r[col.is_motion]),
+      blitzers: num(r[col.n_blitzers]) ?? 0,
+      box: num(r[col.n_defense_box]) ?? 0
+    })
+  }
+  return out.size ? out : null
+}
+
 async function fetchPressures(season) {
   const url = `https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_${season}.csv`
   const res = await fetch(url)
@@ -424,7 +528,7 @@ async function main() {
   let latestData = null
   for (const season of candidates) {
     console.log(`Checking ${seasonUrl(season)} ...`)
-    const data = await fetchSeason(season)
+    const data = await fetchSeason(season, await fetchFtn(season).catch(() => null))
     if (data) { latestSeason = season; latestData = data; break }
   }
   if (latestSeason == null) {
@@ -433,7 +537,7 @@ async function main() {
 
   const priorSeason = latestSeason - 1
   console.log(`Checking ${seasonUrl(priorSeason)} ...`)
-  const priorData = await fetchSeason(priorSeason)
+  const priorData = await fetchSeason(priorSeason, await fetchFtn(priorSeason).catch(() => null))
 
   const seasons = { [latestSeason]: latestData.efficiency }
   if (priorData) seasons[priorSeason] = priorData.efficiency
@@ -453,7 +557,7 @@ async function main() {
   }
   writeFileSync(resolve(__dirname, '../src/data/generated/team-stats.json'), JSON.stringify({
     generatedAt: new Date().toISOString(),
-    source: 'nflverse play-by-play (regular season); pressures from Pro Football Reference charting via nflverse pfr_advstats',
+    source: 'nflverse play-by-play (regular season); pressures from Pro Football Reference charting via nflverse pfr_advstats; play action, screens, RPOs, motion, blitzes and box counts from FTN Data charting via nflverse',
     definitions: {
       yards: 'Scrimmage yards from every pass and run play, kneel-downs and sack losses included, as official team totals count them; penalties are not yardage. Passing yards are net of sacks.',
       explosivePlays: 'Runs of 10+ yards and passes of 20+ yards.',
@@ -461,7 +565,10 @@ async function main() {
       timeOfPossession: 'Seconds per game, summed from each drive\'s time of possession.',
       redZone: 'Drives with a snap inside the opponent 20 (tries after touchdowns excluded) that ended in a touchdown.',
       pressuresPerDropback: 'QB pressures credited to the defense by Pro Football Reference, per opponent dropback; one play can credit two defenders, so this is not the share of dropbacks pressured.',
-      epa: 'Expected points added on scrimmage plays (kneels and spikes excluded), nflverse model.'
+      epa: 'Expected points added on scrimmage plays (kneels and spikes excluded), nflverse model.',
+      neutral: 'Neutral situations: 1st and 2nd down, win probability between 20% and 80%, outside the last two minutes of each half.',
+      passRateOverExpected: 'Neutral-situation dropback rate minus nflverse\'s expected dropback rate for the same down, distance, field position, score and clock, in percentage points.',
+      ftn: 'Play action, screens, RPOs, motion, blitzes and box counts are FTN Data\'s charting (nflverse ftn_charting); shown once a team has enough charted plays.'
     },
     latestSeason,
     seasons: statSeasons

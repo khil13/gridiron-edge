@@ -5,7 +5,8 @@ import { getTeam } from '../data/teams.js'
 import { teamStatTable, TEAM_STATS_META } from '../lib/teamStats.js'
 import { fmtAge } from '../lib/format.js'
 
-const rankTone = (rank, teams = 32) => (rank == null ? 'dim' : rank <= 8 ? 'pos' : rank > teams - 8 ? 'neg' : 'dim')
+const rankTone = (rank, teams = 32, better = 'high') => (rank == null || better == null ? 'dim' : rank <= 8 ? 'pos' : rank > teams - 8 ? 'neg' : 'dim')
+const SIDES = [{ value: 'offense', label: 'Offense' }, { value: 'defense', label: 'Defense' }, { value: 'tendencies', label: 'Tendencies' }]
 const ordinal = (n) => {
   if (n == null) return '—'
   const s = ['th', 'st', 'nd', 'rd']
@@ -13,12 +14,13 @@ const ordinal = (n) => {
   return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`
 }
 
-function Footnote({ table }) {
+function Footnote({ table, side }) {
   return (
     <p className="dim" style={{ fontSize: 11, margin: 0, padding: 'var(--s3) var(--s4) var(--s4)', maxWidth: '90ch' }}>
       Official-style counts from nflverse play-by-play, regular season only: {table.season} through week {table.throughWeek}
       {' '}({table.games} games){table.prior ? `; ${table.prior.season} full season (${table.prior.games} games) shown separately` : ''}.
-      Rank is out of {table.teams}, 1st = best on that stat. {TEAM_STATS_META.definitions.yards}{' '}
+      Rank is out of {table.teams}, 1st = best on that stat (on tendencies, 1st = most). {TEAM_STATS_META.definitions.yards}{' '}
+      {side === 'tendencies' && TEAM_STATS_META.definitions.neutral ? `${TEAM_STATS_META.definitions.neutral} ${TEAM_STATS_META.definitions.passRateOverExpected} ${TEAM_STATS_META.definitions.ftn} ` : ''}
       {TEAM_STATS_META.definitions.pressuresPerDropback} Updated {TEAM_STATS_META.generatedAt ? fmtAge(TEAM_STATS_META.generatedAt) : 'unknown'}.
     </p>
   )
@@ -37,7 +39,7 @@ export function TeamStatsPanel({ abbr }) {
           <h2 style={{ fontSize: 'var(--t-lg)', marginTop: 4 }}>Team statistics</h2>
         </div>
         <Segmented label="Side of the ball" value={side} onChange={setSide}
-          options={[{ value: 'offense', label: 'Offense' }, { value: 'defense', label: 'Defense' }]} />
+          options={SIDES} />
       </div>
       <div className="tbl-scroll">
         <table className="tbl responsive">
@@ -56,7 +58,7 @@ export function TeamStatsPanel({ abbr }) {
                   <span style={{ minWidth: 0, flex: '1 1 auto' }}>{r.label}{r.note && <span className="dim"> · {r.note}</span>}</span>
                 </td>
                 <td className="num" data-label={String(table.season)}>{r.display}</td>
-                <td className={`num ${rankTone(r.rank, table.teams)}`} data-label="Rank">{ordinal(r.rank)}</td>
+                <td className={`num ${rankTone(r.rank, table.teams, r.better)}`} data-label="Rank">{ordinal(r.rank)}{r.better == null && r.rank != null ? <span className="dim"> most</span> : null}</td>
                 {table.prior && (
                   <td className="num dim" data-label={String(table.prior.season)}>
                     <span>{r.priorDisplay} <span style={{ fontSize: 10 }}>({ordinal(r.priorRank)})</span></span>
@@ -67,7 +69,7 @@ export function TeamStatsPanel({ abbr }) {
           </tbody>
         </table>
       </div>
-      <Footnote table={table} />
+      <Footnote table={table} side={side} />
     </section>
   )
 }
@@ -78,7 +80,7 @@ export function TeamStatCompare({ a, b }) {
   const ta = teamStatTable(a)
   const tb = teamStatTable(b)
   if (!ta || !tb) return null
-  const better = (r, o) => (r.value == null || o.value == null || r.value === o.value ? null : (r.better === 'high' ? r.value > o.value : r.value < o.value))
+  const better = (r, o) => (r.better == null || r.value == null || o.value == null || r.value === o.value ? null : (r.better === 'high' ? r.value > o.value : r.value < o.value))
   return (
     <section className="panel" style={{ marginTop: 'var(--s4)' }}>
       <div className="panel-head" style={{ flexWrap: 'wrap', gap: 'var(--s3)' }}>
@@ -87,7 +89,7 @@ export function TeamStatCompare({ a, b }) {
           <h2 style={{ fontSize: 'var(--t-lg)', marginTop: 4 }}>Full statistical comparison</h2>
         </div>
         <Segmented label="Side of the ball" value={side} onChange={setSide}
-          options={[{ value: 'offense', label: 'Offense' }, { value: 'defense', label: 'Defense' }]} />
+          options={SIDES} />
       </div>
       <div className="tbl-scroll">
         <table className="tbl responsive">
@@ -117,7 +119,7 @@ export function TeamStatCompare({ a, b }) {
           </tbody>
         </table>
       </div>
-      <Footnote table={ta} />
+      <Footnote table={ta} side={side} />
     </section>
   )
 }

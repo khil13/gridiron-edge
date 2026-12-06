@@ -36,6 +36,11 @@ jobs:
         id: forecasts
         continue-on-error: true
         run: npm run forecasts
+      # Each team's current depth chart and head coach (scripts/fetch-depth-charts.mjs).
+      # Also allowed to fail: yesterday's depth charts stay until it recovers.
+      - name: Depth charts
+        continue-on-error: true
+        run: npm run depth-charts
       # The model's permanent record: picks for upcoming games recorded
       # before kickoff, finished games graded (scripts/log-predictions.mjs).
       # Runs after the lines and forecasts it reads are refreshed.
@@ -48,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/prediction-ledger.json src/data/generated/prediction-ledger-meta.json src/data/generated/division-history.json src/data/generated/game-history.json src/data/generated/division-model.json"
+          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/prediction-ledger.json src/data/generated/prediction-ledger-meta.json src/data/generated/division-history.json src/data/generated/game-history.json src/data/generated/division-model.json src/data/generated/depth-charts.json"
           if git diff --quiet -- $FILES; then
             echo "No change in posted lines or divisional history this run."
             exit 0

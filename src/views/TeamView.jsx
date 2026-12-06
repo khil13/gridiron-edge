@@ -7,6 +7,8 @@ import { SEASON_2025, recordOf as lastSeasonRecordOf } from '../data/season2025.
 import { teamRecord } from '../lib/ratings.js'
 import { TeamStatsPanel } from '../components/TeamStats.jsx'
 import { TeamPlayers } from '../components/Players.jsx'
+import { DepthChartPanel, TeamNews } from '../components/TeamDepth.jsx'
+import { useDepthChart } from '../lib/teamInfo.js'
 import { fmtSigned, tint, readable } from '../lib/format.js'
 import { href } from '../lib/router.js'
 
@@ -17,6 +19,7 @@ export default function TeamView({ abbr, data }) {
   const current = teamRecord(data.ratings[abbr], data.ratingsState?.applied)
   const recordFor = (a) => teamRecord(data.ratings?.[a], data.ratingsState?.applied)
   const rank = data.rankings.find((r) => r.abbr === abbr)
+  const { team: depth } = useDepthChart(abbr)
 
   if (!rating) {
     return <div className="page"><Empty title="Unknown team">No rating exists for “{abbr}”.</Empty></div>
@@ -52,6 +55,7 @@ export default function TeamView({ abbr, data }) {
               {lastSeasonRecord && (
                 <span className="mono dim">2025: {lastSeasonRecord.w}-{lastSeasonRecord.l}</span>
               )}
+              {depth?.coach && <span className="mono dim">Head coach: {depth.coach}</span>}
               {lastSeasonRecord?.result && (
                 <Badge tone={lastSeasonRecord.result.startsWith('Won') ? 'chalk' : 'quiet'}>2025: {lastSeasonRecord.result}</Badge>
               )}
@@ -66,7 +70,9 @@ export default function TeamView({ abbr, data }) {
       </header>
 
       <TeamStatsPanel abbr={abbr} />
+      <DepthChartPanel abbr={abbr} data={data} />
       <TeamPlayers abbr={abbr} />
+      <TeamNews abbr={abbr} />
 
       <h2 style={{ fontSize: 'var(--t-lg)', marginBottom: 'var(--s3)' }}>Next up</h2>
       {upcoming.length ? (
