@@ -16,6 +16,8 @@ import MatchupTab from './MatchupTab.jsx'
 import DivisionalTab from './DivisionalTab.jsx'
 import HistoryTab from './HistoryTab.jsx'
 import InjuriesTab from './InjuriesTab.jsx'
+import FirstHalfPanel from '../components/FirstHalf.jsx'
+import RecordedPicks from '../components/RecordedPicks.jsx'
 import { qbChangeText, reportCoversSlate } from '../lib/injuries.js'
 import injuryReport from '../data/generated/injury-report.json'
 import { isDivisional } from '../lib/divisional.js'
@@ -299,6 +301,8 @@ function Overview({ game, path, data }) {
           </p>
         </div>
       </section>
+
+      <RecordedPicks game={game} />
 
       {game.status !== 'final' && <Conditions game={game} data={data} />}
 
@@ -605,7 +609,8 @@ function ModelTab({ game, data }) {
             {rows.map(([label, value, note]) => (
               <tr key={label}>
                 <td>{label}</td>
-                <td className="num">{value}</td>
+                {/* Long values (the weather line) wrap rather than widen the page on a phone. */}
+                <td className="num" style={{ whiteSpace: 'normal' }}>{value}</td>
                 <td className="dim hide-sm" style={{ textAlign: 'left', whiteSpace: 'normal' }}>{note}</td>
               </tr>
             ))}
@@ -614,6 +619,7 @@ function ModelTab({ game, data }) {
       </div>
       <ModelAgreementPanel game={game} />
       <SimulationPanel game={game} />
+      <FirstHalfPanel game={game} />
       <ConfidenceNote game={game} />
     </section>
   )

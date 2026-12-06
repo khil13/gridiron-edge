@@ -79,7 +79,7 @@ function Router({ route, data }) {
     case 'player':
       return <PlayerView id={route.param} data={data} />
     case 'card':
-      return <CardView data={data} />
+      return <CardView data={data} initialTab={route.query?.tab} />
     case 'touchdowns':
       return <TouchdownLabView data={data} />
     // No longer a tab — the Touchdown Lab took its place — but still

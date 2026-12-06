@@ -46,6 +46,8 @@ import { simulateGame } from '../src/lib/simulation.js'
 import { confidenceFor } from '../src/lib/confidence.js'
 import { leanRecord } from '../src/lib/leanRecord.js'
 import { gamePredictions, gradePick } from '../src/lib/predictionLedger.js'
+import { pickCase } from '../src/lib/pickCase.js'
+import { reportCoversSlate } from '../src/lib/injuries.js'
 import { stadiumFor } from '../src/data/stadiums.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -64,6 +66,7 @@ async function main() {
   const divisionModel = read('division-model.json')
   const teamEff = read('team-efficiency.json')
   const forecasts = read('game-forecasts.json')
+  const lineHistory = existsSync(resolve(GEN, 'line-history.json')) ? read('line-history.json') : { games: {} }
 
   const rows = await fetchCSV(GAMES_URL)
   requireColumns(rows, GAME_COLUMNS, 'games.csv')
@@ -135,6 +138,26 @@ async function main() {
       leanRecordFor: (market, edge) => leanRecord(market, edge, gameModel),
       settings
     })
+    // The case for each pick and how it could fail (pickCase.js), frozen
+    // with the pick so the record shows what was known before kickoff.
+    const toHome = (sp) => (sp == null ? null : sp === 0 ? 0 : -sp)
+    const opening = lineHistory.games?.[k]?.snapshots?.[0] ?? null
+    const caseCtx = {
+      game,
+      projection,
+      agreement,
+      confidence,
+      injuries: reportCoversSlate(injuryReport, { season: g.season, week: g.week, seasonType: g.postseason ? 3 : 2 }) ? injuryReport.teams ?? {} : null,
+      forecast: fc ?? null,
+      daysToKickoff: (t - now) / 86400e3,
+      lineMove: opening ? { openSpreadHome: toHome(opening.spread), spreadHome: toHome(g.spread), openTotal: opening.total ?? null, total: g.total } : null,
+      recordFor: (market, edge) => leanRecord(market, edge, gameModel)
+    }
+    for (const p of picks) {
+      const c = pickCase(p, caseCtx)
+      p.evidence = c.evidence
+      p.risks = c.risks
+    }
     const qb = ['home', 'away'].filter((s) => projection.qbOut?.[s]).map((s) => {
       const c = projection.qbOut[s]
       return { team: g[s], out: c.name, backup: c.backup ?? null, points: c.points, reason: c.reason }

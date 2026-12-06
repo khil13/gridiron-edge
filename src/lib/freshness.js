@@ -30,6 +30,7 @@ import gameModelFile from '../data/generated/game-model.json'
 import teamStatsFile from '../data/generated/team-stats.json'
 import predictionLedgerMeta from '../data/generated/prediction-ledger-meta.json'
 import playerIndexFile from '../data/generated/players/index.json'
+import firstHalfFile from '../data/generated/first-half.json'
 
 function entry(label, file, { expectedDays, note, extra, now = Date.now() } = {}) {
   const generatedAt = file?.generatedAt ?? null
@@ -106,6 +107,11 @@ export function dataSources(now = Date.now()) {
       now,
       expectedDays: 4, // same Tue/Fri run as team efficiency
       extra: teamStatsFile.latestSeason ? `${teamStatsFile.latestSeason} season` : null
+    }),
+    entry('First-half fit', firstHalfFile, {
+      now,
+      expectedDays: 8, // rewritten only when a new week's halves change it
+      extra: firstHalfFile.games ? `${firstHalfFile.games.toLocaleString()} games since ${firstHalfFile.seasons?.[0]}` : null
     }),
     entry('Team defense allowed', playerStatsMeta, {
       now,

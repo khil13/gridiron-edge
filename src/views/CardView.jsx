@@ -88,9 +88,9 @@ function summarizeProps(perGame) {
  * card that plays everything is not selective, and selectivity is the only
  * thing separating this from a list of games.
  */
-export default function CardView({ data }) {
+export default function CardView({ data, initialTab }) {
   const { settings, lockedCards, oddsKey, dispatch } = useStore()
-  const [tab, setTab] = useState('today')
+  const [tab, setTab] = useState(['today', 'results', 'record'].includes(initialTab) ? initialTab : 'today')
   const [propState, setPropState] = useState({ status: 'idle', dayKey: null })
   // Lines the user typed in from their own sportsbook, per game/player/stat.
   // Kept across visits (the board itself has to be reloaded after leaving

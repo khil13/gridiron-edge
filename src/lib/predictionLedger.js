@@ -121,6 +121,12 @@ export function gamePredictions({ game, projection, line, gameLevel = 'medium', 
   return out
 }
 
+/** "BUF -8.5", "NE ML", "Over 44.5". */
+export const pickLabel = (p) =>
+  p.market === 'moneyline' ? `${p.selection} ML`
+    : p.market === 'spread' ? `${p.selection} ${p.line > 0 ? '+' : ''}${p.line}`
+    : `${p.selection === 'over' ? 'Over' : 'Under'} ${p.line}`
+
 /** Profit in units of a 1-unit stake at American odds. */
 export const unitsWon = (american) => (american > 0 ? american / 100 : 100 / -american)
 

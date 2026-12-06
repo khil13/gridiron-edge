@@ -11,6 +11,7 @@
     "ratings": "node scripts/build-ratings.mjs",
     "player-stats": "node scripts/fetch-player-stats.mjs",
     "team-efficiency": "node scripts/fetch-team-efficiency.mjs",
+    "first-half": "node scripts/fetch-first-half.mjs",
     "injury-report": "node scripts/fetch-injury-report.mjs",
     "prop-accuracy": "node scripts/grade-props.mjs",
     "division-history": "node scripts/fetch-division-history.mjs",

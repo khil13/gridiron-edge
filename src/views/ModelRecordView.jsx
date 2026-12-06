@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import TeamMark from '../components/TeamMark.jsx'
 import { Badge, Segmented } from '../components/Controls.jsx'
-import { summarizeLedger } from '../lib/predictionLedger.js'
+import { summarizeLedger, pickLabel } from '../lib/predictionLedger.js'
 import { fmtOdds, fmtPct, fmtSigned, fmtAge } from '../lib/format.js'
 import { href } from '../lib/router.js'
+import PickCase from '../components/PickCase.jsx'
 
 // The whole season's record can grow to a few hundred KB, so it loads only
 // when this tab opens.
@@ -19,11 +20,6 @@ const LEVEL_TONE = { high: 'edge', medium: 'chalk', low: 'quiet', 'no edge': 'qu
 const whenFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 const fmtWhen = (iso) => whenFmt.format(new Date(iso))
 const decimalToAmerican = (d) => (d == null ? null : d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)))
-
-const pickLabel = (p) =>
-  p.market === 'moneyline' ? `${p.selection} ML`
-    : p.market === 'spread' ? `${p.selection} ${p.line > 0 ? '+' : ''}${p.line}`
-    : `${p.selection === 'over' ? 'Over' : 'Under'} ${p.line}`
 
 const clvText = (p) => (p.clv == null ? '—'
   : p.market === 'moneyline' ? `${fmtSigned(p.clv * 100, 1)}%`
@@ -131,7 +127,12 @@ export default function ModelRecordView() {
                           <span className="dim">{fmtWhen(p.entry.kickoff)} · proj {p.entry.away} {p.entry.projection.awayPoints}–{p.entry.projection.homePoints}</span>
                         </a>
                       </td>
-                      <td data-label="Pick"><strong>{pickLabel(p)}</strong></td>
+                      <td data-label="Pick">
+                        <span style={{ minWidth: 0, flex: '1 1 auto' }}>
+                          <strong>{pickLabel(p)}</strong>
+                          <PickCase pick={p} />
+                        </span>
+                      </td>
                       <td className="num" data-label="Price">{fmtOdds(p.price)}</td>
                       <td className="num" data-label="Model chance">{fmtPct(p.modelProb, 1)}</td>
                       <td className="num dim" data-label="No-vig market">{p.marketProb != null ? fmtPct(p.marketProb, 1) : '—'}</td>
@@ -173,6 +174,7 @@ export default function ModelRecordView() {
                           <span key={p.market} className={p.result === 'win' ? 'pos' : p.result === 'loss' ? 'neg' : 'dim'}>
                             {pickLabel(p)} {fmtOdds(p.price)} — {p.result}{p.units != null ? ` (${fmtSigned(p.units, 2)}u)` : ''}
                             <span className="dim"> · CLV {clvText(p)}</span>
+                            <PickCase pick={p} />
                           </span>
                         ))}
                       </span>
