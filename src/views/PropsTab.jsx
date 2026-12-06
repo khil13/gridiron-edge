@@ -25,6 +25,9 @@ import { IMPLAUSIBLE_EV } from '../lib/card.js'
  * books hold the most, so the caveats are shown alongside the numbers rather
  * than in a footnote.
  */
+import { PlayerName } from '../components/Players.jsx'
+import { usePlayerLink } from '../lib/usePlayerLink.js'
+
 const fmtPts = (n) => (Math.round(n * 2) / 2).toFixed(1).replace(/\.0$/, '')
 
 export default function PropsTab({ game, data }) {
@@ -723,6 +726,7 @@ function Passing({ analysis, game }) {
  * number.
  */
 function Volume({ analysis, entered, onPrice }) {
+  const linkFor = usePlayerLink()
   const [market, setMarket] = useState('receivingYards')
   const rows = (analysis.volume ?? []).filter((v) => v.market === market)
 
@@ -807,7 +811,7 @@ function Volume({ analysis, entered, onPrice }) {
                   <td>
                     <span className="row gap-2">
                       <TeamMark abbr={v.team} size={16} />
-                      <span className="team-name">{v.player.name}</span>
+                      <span className="team-name"><PlayerName name={v.player.name} team={v.team} linkFor={linkFor} /></span>
                       <span className="dim">{v.role}</span>
                       {v.synthetic && <Badge tone="quiet" title="League-average estimate, not this player's own rate">Est.</Badge>}
                       {v.injury && !/active/i.test(v.injury) && <Badge tone="live">{v.injury}</Badge>}

@@ -61,3 +61,52 @@ describe('the bundled database', async () => {
     expect(index.season - index.priorSeason).toBe(1)
   })
 })
+
+describe('prop research', async () => {
+  const { researchRows, hitRate, startingLine, PROP_MARKETS, priceView, usageTrend } = await import('./propResearch.js')
+  const { findPlayerId } = await import('./playerDatabase.js')
+  const rr = PROP_MARKETS.RB.find((m) => m.key === 'rr')
+  const td = PROP_MARKETS.RB.find((m) => m.key === 'td')
+  const rb = { games: [
+    { s: 2025, w: 18, t: 'NO', o: 'GB', h: 0, ry: 40, rey: 10, rtd: 1 },
+    { s: 2026, w: 1, t: 'NO', o: 'GB', h: 1, ry: 80, rey: 20, car: 15, tgt: 3, snp: 0.7 },
+    { s: 2026, w: 2, t: 'NO', o: 'ATL', h: 0, ry: 50, rey: 0, car: 12, tgt: 2, snp: 0.6 },
+    { s: 2026, w: 3, t: 'NO', o: 'TB', h: 1, ry: 60, rey: 15, retd: 1, car: 14, tgt: 4, snp: 0.65 }
+  ] }
+  it('counts overs and unders of a combined market, pushes apart', () => {
+    expect(hitRate(rb.games.filter((g) => g.s === 2026), rr, 75)).toMatchObject({ over: 1, under: 1, push: 1, overPct: 0.5, median: 75 })
+  })
+  it('labels every set of games, and keeps seasons apart except where the label says', () => {
+    const rows = researchRows(rb, 2026, rr, 70.5, 'GB')
+    const by = (l) => rows.find((r) => r.label === l)
+    expect(by('2026 season')).toMatchObject({ games: 3, over: 2 })
+    expect(by('Last 5').coverage).toBe('2025 wk 18 – 2026 wk 3')
+    expect(by('vs GB, 2025–2026').games).toBe(2)
+    expect(by('2025 season').games).toBe(1)
+  })
+  it('treats anytime touchdown as a yes/no market', () => {
+    expect(startingLine(td, rb.games)).toBe(0.5)
+    expect(hitRate(rb.games, td, 0.5).over).toBe(2)
+  })
+  it('starts the line near his season average', () => {
+    expect(startingLine(rr, rb.games.filter((g) => g.s === 2026))).toBe(75.5)
+  })
+  it('turns entered prices into implied and no-vig chances, and ignores junk', () => {
+    const p = priceView(-120, 100)
+    expect(p.overImplied).toBeCloseTo(0.545, 3)
+    expect(p.overNoVig + p.underNoVig).toBeCloseTo(1)
+    expect(priceView('', -110)).toBeNull()
+    expect(priceView(50, -110)).toBeNull()
+  })
+  it('reports usage over the season and recently', () => {
+    const u = usageTrend(rb, 2026)
+    expect(u.find((x) => x.label === 'Snap share').season).toBeCloseTo(0.65)
+    expect(u.find((x) => x.label === 'Carries').last3).toBeCloseTo((15 + 12 + 14) / 3)
+  })
+  it('finds a database id for an ESPN name, suffix or not', () => {
+    const index = { players: [{ id: 'a', n: 'Travis Etienne', t: 'NO' }, { id: 'b', n: 'Mike Williams', t: 'NYJ' }, { id: 'c', n: 'Mike Williams', t: 'PIT' }] }
+    expect(findPlayerId(index, 'Travis Etienne Jr.', 'NO')).toBe('a')
+    expect(findPlayerId(index, 'Mike Williams', 'PIT')).toBe('c')
+    expect(findPlayerId(index, 'Mike Williams', 'KC')).toBeNull() // ambiguous
+  })
+})

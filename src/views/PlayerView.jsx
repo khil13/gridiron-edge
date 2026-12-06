@@ -4,6 +4,7 @@ import { Empty } from '../components/Controls.jsx'
 import { IconBack } from '../components/Icons.jsx'
 import { getTeam, TEAMS } from '../data/teams.js'
 import { href } from '../lib/router.js'
+import PropResearch from '../components/PropResearch.jsx'
 import { fmtAge } from '../lib/format.js'
 import {
   loadPlayerIndex, loadTeamPlayers, playerSplits, versusOpponent, positionGroup, COLUMNS, LOG_COLUMNS
@@ -88,6 +89,8 @@ export default function PlayerView({ id, data }) {
         </div>
         <SplitTable rows={splits} cols={cols} />
       </section>
+
+      <PropResearch player={player} season={season} group={group} nextGame={nextGame} nextOpp={nextOpp} />
 
       <section className="panel">
         <div className="panel-head" style={{ flexWrap: 'wrap', gap: 'var(--s3)' }}>

@@ -107,3 +107,8 @@ export function TeamPlayers({ abbr }) {
     </section>
   )
 }
+
+export function PlayerName({ name, team, linkFor }) {
+  const to = linkFor?.(name, team)
+  return to ? <a href={to} style={{ color: 'inherit', textDecoration: 'underline', textDecorationColor: 'var(--edge)', textUnderlineOffset: 3 }}>{name}</a> : <span>{name}</span>
+}
