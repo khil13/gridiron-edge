@@ -114,3 +114,84 @@ export function applyInjuryAdjustment(game, projection, injuryReport, s, { qbMod
     qbOut
   }
 }
+
+/** Game-status order for the injury table: who is least likely to play first. */
+const STATUS_ORDER = { Out: 0, Doubtful: 1, Questionable: 2 }
+const PRACTICE_SHORT = [
+  [/did not participate/i, 'DNP'],
+  [/limited/i, 'Limited'],
+  [/full/i, 'Full'],
+  [/out \(definitely will not play\)/i, 'Out']
+]
+
+/** "Limited Participation in Practice" → "Limited". */
+export function practiceShort(status) {
+  if (!status) return null
+  for (const [re, short] of PRACTICE_SHORT) if (re.test(status)) return short
+  return status
+}
+
+/** ESPN designations that mean a player is off the game-day roster entirely. */
+const RESERVE = /injured reserve|reserve|pup|physically unable|suspended|non-football|exempt/i
+
+const nameKey = (n) => String(n || '').toLowerCase().replace(/[.'’]/g, '').replace(/\s+(jr|sr|ii|iii|iv|v)$/, '').replace(/\s+/g, ' ').trim()
+
+/**
+ * One team's injury table: the official report (with practice
+ * participation) merged with ESPN's current designations by name.
+ *
+ * @param {Array|null} official  injury-report.json practice[team] — null when
+ *   the report on file is not for this game's week or the team filed none
+ * @param {Array|null} espn      fetchTeamInjuries() result, null if unavailable
+ * @returns {{ rows: Array, reserve: Array, espnOnly: Array }} rows: listed
+ *   this week (the official report, or ESPN's designations when there is
+ *   none); reserve: off the roster (IR, PUP, ...); espnOnly: designated by
+ *   ESPN but left off the official report on file
+ */
+export function injuryTable(official, espn) {
+  const byName = new Map()
+  for (const p of official ?? []) {
+    byName.set(nameKey(p.name), {
+      name: p.name, position: p.position, status: p.status ?? null, injury: p.injury ?? null,
+      practice: practiceShort(p.practiceStatus), espn: null, since: null
+    })
+  }
+  const reserve = []
+  const espnOnly = []
+  for (const p of espn ?? []) {
+    const k = nameKey(p.name)
+    const row = byName.get(k)
+    if (row) { row.espn = p.designation; row.since = p.since; continue }
+    if (RESERVE.test(p.designation || '') || RESERVE.test(p.rosterStatus || '')) {
+      reserve.push({ name: p.name, position: p.position, designation: p.designation, since: p.since })
+      continue
+    }
+    // With a report on file, a player it leaves out is not a game-day
+    // question this week (usually a long-term absence ESPN still carries).
+    if (official) { espnOnly.push({ name: p.name, position: p.position, designation: p.designation, since: p.since }); continue }
+    byName.set(k, { name: p.name, position: p.position, status: null, injury: null, practice: null, espn: p.designation, since: p.since })
+  }
+  const rank = (r) => STATUS_ORDER[r.status] ?? STATUS_ORDER[r.espn] ?? 3
+  const rows = [...byName.values()].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))
+  reserve.sort((a, b) => a.name.localeCompare(b.name))
+  espnOnly.sort((a, b) => a.name.localeCompare(b.name))
+  return { rows, reserve, espnOnly }
+}
+
+/**
+ * The report on file covers this slate only when it is the same season and
+ * regular-season week (nflverse's report file is regular season only).
+ */
+export function reportCoversSlate(report, { season, week, seasonType } = {}) {
+  if (!report?.week || !week) return false
+  if (seasonType != null && seasonType !== 2) return false
+  return report.week === week && (report.season == null || season == null || report.season === season)
+}
+
+/** One sentence on a quarterback change: who, why, and who replaces him. */
+export function qbChangeText(abbr, c) {
+  const why = c.reason === 'projected-starter'
+    ? `is not listed as this game's starter${c.backup ? ` (nflverse projects ${c.backup})` : ''}`
+    : `is Out${c.injury ? ` (${c.injury})` : ''}${c.backup ? `; ${c.backup} is the likely replacement` : ''}`
+  return `${abbr}'s regular starter ${c.name} ${why}.`
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { starterQbOut, applyInjuryAdjustment, QB_OUT_POINTS } from './injuries.js'
+import { starterQbOut, applyInjuryAdjustment, QB_OUT_POINTS, injuryTable, reportCoversSlate, practiceShort } from './injuries.js'
 
 describe('starterQbOut', () => {
   it('reads the build-time-verified starter directly', () => {
@@ -51,5 +51,67 @@ describe('applyInjuryAdjustment', () => {
 
   it('returns a falsy projection unchanged', () => {
     expect(applyInjuryAdjustment(game, null, { starterQbOut: {} }, settings)).toBeNull()
+  })
+})
+
+describe('injuryTable', () => {
+  const official = [
+    { name: 'Morgan Moses', position: 'T', status: null, injury: 'Foot', practiceStatus: 'Full Participation in Practice' },
+    { name: 'Carlton Davis III', position: 'CB', status: 'Out', injury: 'Knee', practiceStatus: 'Did Not Participate In Practice' },
+    { name: 'Christian Elliss', position: 'LB', status: 'Questionable', injury: 'Foot', practiceStatus: 'Limited Participation in Practice' }
+  ]
+  const espn = [
+    { name: 'Carlton Davis', position: 'CB', designation: 'Out', rosterStatus: 'Active', since: '2026-12-04T20:00Z' },
+    { name: 'Bryan Bresee', position: 'DT', designation: 'Injured Reserve', rosterStatus: 'Day-To-Day', since: '2026-08-19T12:07Z' },
+    { name: 'Kyle Smith', position: 'WR', designation: 'Questionable', rosterStatus: 'Active', since: '2026-12-05T01:00Z' }
+  ]
+
+  it('merges ESPN designations onto official rows by name, suffixes ignored', () => {
+    const { rows } = injuryTable(official, espn)
+    const davis = rows.find((r) => r.name === 'Carlton Davis III')
+    expect(davis.espn).toBe('Out')
+    expect(davis.practice).toBe('DNP')
+    expect(rows.find((r) => r.name === 'Morgan Moses').practice).toBe('Full')
+  })
+
+  it('sorts Out, then Doubtful, then Questionable, then the rest', () => {
+    const { rows } = injuryTable(official, espn)
+    expect(rows.map((r) => r.name)).toEqual(['Carlton Davis III', 'Christian Elliss', 'Morgan Moses'])
+  })
+
+  it('keeps ESPN-only designations apart when an official report is on file', () => {
+    expect(injuryTable(official, espn).espnOnly.map((r) => r.name)).toEqual(['Kyle Smith'])
+    expect(injuryTable(null, espn).espnOnly).toEqual([])
+  })
+
+  it('puts reserve-list players apart, since they are not a game-day question', () => {
+    const { rows, reserve } = injuryTable(official, espn)
+    expect(reserve.map((r) => r.name)).toEqual(['Bryan Bresee'])
+    expect(rows.some((r) => r.name === 'Bryan Bresee')).toBe(false)
+  })
+
+  it('works with either source missing', () => {
+    expect(injuryTable(null, espn).rows.map((r) => r.name)).toEqual(['Carlton Davis', 'Kyle Smith'])
+    expect(injuryTable(official, null).rows).toHaveLength(3)
+    expect(injuryTable(null, null)).toEqual({ rows: [], reserve: [], espnOnly: [] })
+  })
+})
+
+describe('reportCoversSlate', () => {
+  const report = { season: 2026, week: 13 }
+  it('needs the same season and regular-season week', () => {
+    expect(reportCoversSlate(report, { season: 2026, week: 13, seasonType: 2 })).toBe(true)
+    expect(reportCoversSlate(report, { season: 2026, week: 14, seasonType: 2 })).toBe(false)
+    expect(reportCoversSlate(report, { season: 2025, week: 13, seasonType: 2 })).toBe(false)
+    expect(reportCoversSlate(report, { season: 2026, week: 1, seasonType: 3 })).toBe(false)
+    expect(reportCoversSlate(null, { season: 2026, week: 13 })).toBe(false)
+  })
+})
+
+describe('practiceShort', () => {
+  it('abbreviates nflverse practice statuses', () => {
+    expect(practiceShort('Did Not Participate In Practice')).toBe('DNP')
+    expect(practiceShort('Limited Participation in Practice')).toBe('Limited')
+    expect(practiceShort(null)).toBeNull()
   })
 })

@@ -23,9 +23,13 @@ export function findForecast(game, file = FORECASTS) {
   return {
     tempF: f.tempF ?? null,
     windMph: f.windMph,
+    gustMph: f.gustMph ?? null,
+    maxGustMph: f.maxGustMph ?? null,
     precipProbability: f.precipProbability ?? null,
+    precipIn: f.precipIn ?? null,
+    snowIn: f.snowIn ?? null,
     weatherCode: null,
-    condition: null,
+    condition: f.condition ?? null,
     forecastFor: f.forecastFor ?? f.kickoff,
     source: 'open-meteo-daily',
     fetchedAt: file.generatedAt

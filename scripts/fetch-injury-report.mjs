@@ -75,7 +75,8 @@ async function fetchSeason(season) {
     fullName: need('full_name'),
     reportStatus: need('report_status'),
     reportPrimaryInjury: need('report_primary_injury'),
-    practiceStatus: need('practice_status')
+    practiceStatus: need('practice_status'),
+    practicePrimaryInjury: need('practice_primary_injury')
   }
 
   let latestWeek = 0
@@ -89,15 +90,28 @@ async function fetchSeason(season) {
   if (!latestWeek) return null
 
   const teams = {}
+  // Every player the team listed this week with his practice participation,
+  // whether or not he carries a game status — "Limited Participation in
+  // Practice" with no designation is still real news. Kept apart from
+  // `teams` (game-status entries only), which the rest of the app reads.
+  const practice = {}
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i]
     if (!r || r.length < header.length) continue
     if (r[idx.seasonType] !== 'REG') continue
     if (Number(r[idx.week]) !== latestWeek) continue
     const status = r[idx.reportStatus]
-    if (!REPORTABLE.has(status)) continue
-
     const team = normTeam(r[idx.team])
+    if (team && (status || r[idx.practiceStatus])) {
+      ;(practice[team] ??= []).push({
+        name: r[idx.fullName],
+        position: r[idx.position],
+        status: status || null,
+        injury: r[idx.reportPrimaryInjury] || r[idx.practicePrimaryInjury] || null,
+        practiceStatus: r[idx.practiceStatus] || null
+      })
+    }
+    if (!REPORTABLE.has(status)) continue
     if (!team) continue
     ;(teams[team] ??= []).push({
       name: r[idx.fullName],
@@ -108,7 +122,7 @@ async function fetchSeason(season) {
     })
   }
 
-  return Object.keys(teams).length ? { week: latestWeek, teams } : null
+  return Object.keys(teams).length || Object.keys(practice).length ? { week: latestWeek, teams, practice } : null
 }
 
 /**
@@ -163,6 +177,9 @@ async function main() {
     season,
     week: data.week,
     teams: data.teams,
+    // Teams that filed this week's report (the full list, practice
+    // participation included, is injury-practice.json).
+    teamsReported: Object.keys(data.practice).sort(),
     // Only an Out QB with real season passing volume behind them — see
     // findStarterQbOut(). null (not {}) if player-stats.json wasn't
     // available to check against, so a consumer can tell "nobody
@@ -174,6 +191,11 @@ async function main() {
   mkdirSync(outDir, { recursive: true })
   const out = resolve(outDir, 'injury-report.json')
   writeFileSync(out, JSON.stringify(payload, null, 2) + '\n')
+  // Every listed player with his practice participation (see fetchSeason):
+  // ~100 KB that only the game page's Injuries tab reads, so it is its own
+  // lazily loaded file rather than part of the report every page imports.
+  const practiceOut = resolve(outDir, 'injury-practice.json')
+  writeFileSync(practiceOut, JSON.stringify({ generatedAt: payload.generatedAt, season, week: data.week, practice: data.practice }) + '\n')
 
   const totalEntries = Object.values(data.teams).reduce((s, rows) => s + rows.length, 0)
   console.log(`Wrote ${out}`)

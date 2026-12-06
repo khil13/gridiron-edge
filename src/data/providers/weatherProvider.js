@@ -29,6 +29,36 @@ const WEATHER_CODES = {
 
 export const describeWeatherCode = (code) => WEATHER_CODES[code] ?? null
 
+const HOURLY = 'temperature_2m,precipitation_probability,precipitation,snowfall,wind_speed_10m,wind_gusts_10m,weather_code'
+
+/** Hours a game covers, kickoff hour included, for gusts and precipitation totals. */
+export const GAME_HOURS = 4
+
+/**
+ * The forecast at kickoff, plus what falls across the game: the strongest
+ * gust and total rain/snow over the GAME_HOURS hours from kickoff.
+ * Precipitation is in inches (precipitation_unit=inch also puts snowfall
+ * in inches of snow).
+ */
+export function kickoffSummary(h, i) {
+  const window = (key) => (h[key] ?? []).slice(i, i + GAME_HOURS).map(numOrNull).filter((v) => v != null)
+  const sum = (arr) => (arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) * 100) / 100 : null)
+  const gusts = window('wind_gusts_10m')
+  return {
+    tempF: numOrNull(h.temperature_2m?.[i]),
+    windMph: numOrNull(h.wind_speed_10m?.[i]),
+    gustMph: numOrNull(h.wind_gusts_10m?.[i]),
+    maxGustMph: gusts.length ? Math.max(...gusts) : null,
+    precipProbability: numOrNull(h.precipitation_probability?.[i]),
+    precipIn: sum(window('precipitation')),
+    snowIn: sum(window('snowfall')),
+    weatherCode: h.weather_code?.[i] ?? null,
+    condition: describeWeatherCode(h.weather_code?.[i]),
+    forecastFor: h.time[i],
+    source: 'open-meteo'
+  }
+}
+
 /**
  * @param {object} opts
  * @param {number} opts.lat
@@ -44,9 +74,10 @@ export async function fetchGameWeather({ lat, lon, kickoff, signal } = {}) {
   const params = new URLSearchParams({
     latitude: lat,
     longitude: lon,
-    hourly: 'temperature_2m,precipitation_probability,wind_speed_10m,weather_code',
+    hourly: HOURLY,
     temperature_unit: 'fahrenheit',
     wind_speed_unit: 'mph',
+    precipitation_unit: 'inch',
     timezone: 'UTC',
     forecast_days: '16',
     past_days: '1'
@@ -75,16 +106,7 @@ export async function fetchGameWeather({ lat, lon, kickoff, signal } = {}) {
   // as a forecast for a game weeks away.
   if (bestDiffMs > 90 * 60 * 1000) return null
 
-  const h = json.hourly
-  return {
-    tempF: numOrNull(h.temperature_2m?.[bestIdx]),
-    windMph: numOrNull(h.wind_speed_10m?.[bestIdx]),
-    precipProbability: numOrNull(h.precipitation_probability?.[bestIdx]),
-    weatherCode: h.weather_code?.[bestIdx] ?? null,
-    condition: describeWeatherCode(h.weather_code?.[bestIdx]),
-    forecastFor: times[bestIdx],
-    source: 'open-meteo'
-  }
+  return kickoffSummary(json.hourly, bestIdx)
 }
 
 const numOrNull = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Number(v))
@@ -104,9 +126,10 @@ export async function fetchForecastsBatch(spots, { signal } = {}) {
   const params = new URLSearchParams({
     latitude: list.map((s) => s.lat).join(','),
     longitude: list.map((s) => s.lon).join(','),
-    hourly: 'temperature_2m,precipitation_probability,wind_speed_10m,weather_code',
+    hourly: HOURLY,
     temperature_unit: 'fahrenheit',
     wind_speed_unit: 'mph',
+    precipitation_unit: 'inch',
     timezone: 'UTC',
     forecast_days: '16',
     past_days: '1'
@@ -127,15 +150,7 @@ export async function fetchForecastsBatch(spots, { signal } = {}) {
       const d = Math.abs(new Date(t).getTime() - target)
       if (d < bestDiff) { bestDiff = d; best = j }
     })
-    out[spot.key] = best < 0 || bestDiff > 90 * 60 * 1000 ? null : {
-      tempF: numOrNull(h.temperature_2m?.[best]),
-      windMph: numOrNull(h.wind_speed_10m?.[best]),
-      precipProbability: numOrNull(h.precipitation_probability?.[best]),
-      weatherCode: h.weather_code?.[best] ?? null,
-      condition: describeWeatherCode(h.weather_code?.[best]),
-      forecastFor: times[best],
-      source: 'open-meteo'
-    }
+    out[spot.key] = best < 0 || bestDiff > 90 * 60 * 1000 ? null : kickoffSummary(h, best)
   })
   return out
 }
