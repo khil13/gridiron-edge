@@ -55,6 +55,25 @@ export const TEAM_STAT_DEFS = {
     { key: 'successRate', label: 'Success rate allowed', fmt: pct, better: 'low' },
     { key: 'pressuresPerDropback', label: 'Pressures per dropback', fmt: pct, better: 'high' },
     { key: 'explosivePlaysAllowedPerGame', label: 'Explosive plays allowed per game', fmt: n1, better: 'low' }
+  ],
+  // How a team plays rather than how well: no better or worse, so rank 1
+  // is simply the most (better: null).
+  tendencies: [
+    { key: 'dropbackRate', label: 'Dropback rate (all plays)', fmt: pct, better: null },
+    { key: 'neutralDropbackRate', label: 'Dropback rate, neutral situations', fmt: pct, better: null },
+    { key: 'earlyDownDropbackRate', label: 'Dropback rate, 1st and 2nd down', fmt: pct, better: null },
+    { key: 'passRateOverExpected', label: 'Pass rate over expected (neutral)', fmt: (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(1)} pts`), better: null },
+    { key: 'deepPassRate', label: 'Deep passes (20+ air yards)', fmt: pct, better: null },
+    { key: 'airYardsPerAttempt', label: 'Air yards per attempt', fmt: n1, better: null },
+    { key: 'playActionRate', label: 'Play action (share of dropbacks)', fmt: pct, better: null },
+    { key: 'screenRate', label: 'Screens (share of dropbacks)', fmt: pct, better: null },
+    { key: 'rpoRate', label: 'RPOs (share of plays)', fmt: pct, better: null },
+    { key: 'motionRate', label: 'Motion (share of plays)', fmt: pct, better: null },
+    { key: 'shotgunRate', label: 'Shotgun', fmt: pct, better: null },
+    { key: 'noHuddleRate', label: 'No huddle', fmt: pct, better: null },
+    { key: 'playsPerGame', label: 'Offensive plays per game', fmt: n1, better: null },
+    { key: 'blitzRate', label: 'Defense: blitz rate', fmt: pct, better: null },
+    { key: 'boxDefendersVsRun', label: 'Defense: men in the box vs runs', fmt: n2, better: null }
   ]
 }
 
@@ -65,7 +84,7 @@ export function rankSeason(table) {
     for (const d of defs) {
       const vals = Object.entries(table).map(([abbr, t]) => [abbr, t[side]?.[d.key]]).filter(([, v]) => v != null)
       for (const [abbr, v] of vals) {
-        const better = vals.filter(([, w]) => (d.better === 'high' ? w > v : w < v)).length
+        const better = vals.filter(([, w]) => (d.better === 'low' ? w < v : w > v)).length
         ;((ranks[abbr] ??= {})[`${side}.${d.key}`] = better + 1)
       }
     }
