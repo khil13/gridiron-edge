@@ -9,6 +9,8 @@
  * back into last season, and its label shows where).
  */
 
+import { normPropName } from './props.js'
+
 // Loaded on demand: the index for search, one file per team for its players.
 let indexPromise = null
 export const loadPlayerIndex = () =>
@@ -184,4 +186,16 @@ export const LOG_COLUMNS = {
   RB: [['Car', (g) => g.car ?? 0], ['Yds', (g) => g.ry ?? 0], ['TD', (g) => (g.rtd ?? 0) + (g.retd ?? 0)], ['Tgt', (g) => g.tgt ?? 0], ['Rec', (g) => g.rec ?? 0], ['Rec yds', (g) => g.rey ?? 0], ['RZ car', (g) => g.rzc ?? 0], ['Snap', (g) => pct(g.snp)]],
   REC: [['Tgt', (g) => g.tgt ?? 0], ['Rec', (g) => g.rec ?? 0], ['Yds', (g) => g.rey ?? 0], ['TD', (g) => g.retd ?? 0], ['Air yds', (g) => g.ray ?? 0], ['YAC', (g) => g.yac ?? 0], ['Tgt share', (g) => pct(g.ts)], ['Snap', (g) => pct(g.snp)]],
   DEF: [['Tkl', (g) => (g.tks ?? 0) + (g.tka ?? 0)], ['TFL', (g) => g.tfl ?? 0], ['Sacks', (g) => g.dsk ?? 0], ['QB hits', (g) => g.qbh ?? 0], ['Press.', (g) => g.pr ?? 0], ['INT', (g) => g.dint ?? 0], ['PD', (g) => g.pd ?? 0], ['Snap', (g) => pct(g.snp)]]
+}
+
+/**
+ * A database id for a player named by ESPN (rosters) — same name key the
+ * rest of the app matches on (suffixes ignored), on the same team, else the
+ * only player with that name.
+ */
+export function findPlayerId(index, name, team) {
+  if (!index?.players || !name) return null
+  const key = normPropName(name)
+  const same = index.players.filter((p) => normPropName(p.n) === key)
+  return (same.find((p) => p.t === team) ?? (same.length === 1 ? same[0] : null))?.id ?? null
 }

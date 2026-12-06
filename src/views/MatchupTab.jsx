@@ -7,6 +7,8 @@ import { projectVolume, VOLUME_MARKETS, normPropName, isRuledOut } from '../lib/
 import { quantileFor } from '../lib/distributions.js'
 import { defenseSpots, defenseExtras, rankTone, recentValues, playerAverage } from '../lib/matchup.js'
 import { teamRecord } from '../lib/ratings.js'
+import { PlayerName } from '../components/Players.jsx'
+import { usePlayerLink } from '../lib/usePlayerLink.js'
 import { fmtSpread, ordinal } from '../lib/format.js'
 
 /** Spots shown per defense — its softest that have a lead player on the other side to face them. */
@@ -103,6 +105,7 @@ function Fact({ label, value, sub }) {
 }
 
 function DefensePanel({ defense, offense, game, data, rosters, recent }) {
+  const linkFor = usePlayerLink()
   const defTeam = getTeam(defense)
   const offTeam = getTeam(offense)
   const found = defenseSpots(defense)
@@ -191,7 +194,7 @@ function DefensePanel({ defense, offense, game, data, rosters, recent }) {
                       ? (
                         <span className="row gap-2">
                           <TeamMark abbr={offense} size={16} />
-                          <span>{player.name}</span>
+                          <PlayerName name={player.name} team={offense} linkFor={linkFor} />
                           {player.injury && !/active/i.test(player.injury) && <Badge tone="live">{player.injury}</Badge>}
                         </span>
                       )
