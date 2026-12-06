@@ -10,6 +10,7 @@ import { href } from '../lib/router.js'
 import { useStore } from '../lib/store.jsx'
 import { projectGame } from '../lib/model.js'
 import { projectGameEpa } from '../lib/epaModel.js'
+import { TeamStatCompare } from '../components/TeamStats.jsx'
 
 /**
  * Teams.
@@ -411,16 +412,16 @@ function Compare({ data }) {
   return (
     <>
       <section className="panel" style={{ marginBottom: 'var(--s4)' }}>
-        <div style={{ padding: 'var(--s4)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--s3)' }}>
+        <div style={{ padding: 'var(--s4)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'var(--s3)' }}>
           <div className="field">
             <label><span>Team A</span></label>
-            <select value={teamA} onChange={(e) => setTeamA(e.target.value)}>
+            <select style={{ width: '100%', minWidth: 0 }} value={teamA} onChange={(e) => setTeamA(e.target.value)}>
               {TEAM_OPTIONS.map((t) => <option key={t.abbr} value={t.abbr}>{t.full}</option>)}
             </select>
           </div>
           <div className="field">
             <label><span>Team B</span></label>
-            <select value={teamB} onChange={(e) => setTeamB(e.target.value)}>
+            <select style={{ width: '100%', minWidth: 0 }} value={teamB} onChange={(e) => setTeamB(e.target.value)}>
               {TEAM_OPTIONS.map((t) => <option key={t.abbr} value={t.abbr}>{t.full}</option>)}
             </select>
           </div>
@@ -520,6 +521,7 @@ function Compare({ data }) {
           </section>
         </>
       )}
+      <TeamStatCompare a={teamA} b={teamB} />
     </>
   )
 }

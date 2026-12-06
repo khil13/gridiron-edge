@@ -100,3 +100,40 @@ describe('data freshness', () => {
     expect(staleSources([{ kickoff: '2027-06-02T18:00:00Z' }], later).length).toBeGreaterThan(3)
   })
 })
+
+describe('team statistics', async () => {
+  const { teamStatTable, rankSeason, TEAM_STAT_DEFS } = await import('./teamStats.js')
+  const file = {
+    latestSeason: 2026,
+    seasons: {
+      2026: {
+        AAA: { games: 10, throughWeek: 11, offense: { pointsPerGame: 30, turnoversPerGame: 0.5, fourthDownAttempts: 4 }, defense: { pointsAllowedPerGame: 15, sacksPerGame: 3 } },
+        BBB: { games: 10, throughWeek: 11, offense: { pointsPerGame: 20, turnoversPerGame: 1.5, fourthDownAttempts: 9 }, defense: { pointsAllowedPerGame: 25, sacksPerGame: 1 } }
+      },
+      2025: { AAA: { games: 17, throughWeek: 18, offense: { pointsPerGame: 18 }, defense: {} }, BBB: { games: 17, throughWeek: 18, offense: { pointsPerGame: 28 }, defense: {} } }
+    }
+  }
+  it('ranks 1st as the best, whichever direction is good', () => {
+    const r = rankSeason(file.seasons[2026])
+    expect(r.AAA['offense.pointsPerGame']).toBe(1)
+    expect(r.AAA['offense.turnoversPerGame']).toBe(1) // fewer is better
+    expect(r.AAA['defense.pointsAllowedPerGame']).toBe(1)
+    expect(r.BBB['defense.sacksPerGame']).toBe(2)
+  })
+  it('keeps this season and last season apart, each with its own rank', () => {
+    const t = teamStatTable('AAA', { file })
+    const ppg = t.sides.offense.find((x) => x.key === 'pointsPerGame')
+    expect(ppg).toMatchObject({ value: 30, rank: 1, priorValue: 18, priorRank: 2 })
+    expect(t).toMatchObject({ season: 2026, throughWeek: 11, prior: { season: 2025, games: 17 } })
+  })
+  it('shows a missing stat as missing, not zero', () => {
+    const t = teamStatTable('AAA', { file })
+    expect(t.sides.offense.find((x) => x.key === 'pointsPerDrive')).toMatchObject({ value: null, display: '—', rank: null })
+    expect(teamStatTable('ZZZ', { file })).toBeNull()
+  })
+  it('covers every stat the bundled file has', async () => {
+    const real = (await import('../data/generated/team-stats.json')).default
+    const t = real.seasons[real.latestSeason].BUF
+    for (const [side, defs] of Object.entries(TEAM_STAT_DEFS)) for (const d of defs) expect(t[side]).toHaveProperty(d.key)
+  })
+})

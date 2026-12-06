@@ -5,6 +5,7 @@ import { IconBack } from '../components/Icons.jsx'
 import { getTeam } from '../data/teams.js'
 import { SEASON_2025, recordOf as lastSeasonRecordOf } from '../data/season2025.js'
 import { teamRecord } from '../lib/ratings.js'
+import { TeamStatsPanel } from '../components/TeamStats.jsx'
 import { fmtSigned, tint, readable } from '../lib/format.js'
 import { href } from '../lib/router.js'
 
@@ -62,6 +63,8 @@ export default function TeamView({ abbr, data }) {
           </div>
         </div>
       </header>
+
+      <TeamStatsPanel abbr={abbr} />
 
       <h2 style={{ fontSize: 'var(--t-lg)', marginBottom: 'var(--s3)' }}>Next up</h2>
       {upcoming.length ? (

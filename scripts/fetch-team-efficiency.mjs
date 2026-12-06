@@ -89,6 +89,7 @@ const num = (v) => {
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null)
 const round3 = (n) => (n == null ? null : Math.round(n * 1000) / 1000)
 const round1 = (n) => (n == null ? null : Math.round(n * 10) / 10)
+const round2 = (n) => (n == null ? null : Math.round(n * 100) / 100)
 
 /** Explosive-play threshold — a standard "chunk play" definition, stated plainly so it's auditable. */
 const isExplosive = (playType, yardsGained) =>
@@ -134,7 +135,41 @@ async function fetchSeason(season) {
     yardline100: need('yardline_100'),
     fixedDrive: need('fixed_drive'),
     twoPointAttempt: need('two_point_attempt'),
-    fixedDriveResult: need('fixed_drive_result')
+    fixedDriveResult: need('fixed_drive_result'),
+    week: need('week'),
+    sack: need('sack'),
+    passingYards: need('passing_yards'),
+    rushingYards: need('rushing_yards'),
+    qbDropback: need('qb_dropback'),
+    totalHomeScore: need('total_home_score'),
+    totalAwayScore: need('total_away_score'),
+    posteamScore: need('posteam_score'),
+    posteamScorePost: need('posteam_score_post'),
+    fourthConverted: need('fourth_down_converted'),
+    fourthFailed: need('fourth_down_failed'),
+    driveTop: need('drive_time_of_possession')
+  }
+
+  // ---- The full team stat table (team-stats.json), from the same pass ----
+  // Everything here is a plain count from the play-by-play, so it can be
+  // checked against any official box score: yardage includes kneel-downs
+  // and sack losses exactly as official team totals do; penalties are not
+  // yardage. Per-game numbers divide by games actually played.
+  const box = {}
+  const forBox = (abbr) => (box[abbr] ??= {
+    games: new Set(), points: 0, pointsAllowed: 0, maxWeek: 0,
+    plays: 0, yards: 0, passYards: 0, rushYards: 0, dropbacks: 0,
+    playsAllowed: 0, yardsAllowed: 0, passYardsAllowed: 0, rushYardsAllowed: 0, dropbacksFaced: 0,
+    sacksMade: 0, sacksTaken: 0, takeaways: 0, giveaways: 0,
+    fourthAtt: 0, fourthConv: 0, fourthAttAllowed: 0, fourthConvAllowed: 0,
+    explosive: 0, explosiveAllowed: 0,
+    drives: new Map(), driveTop: new Map(),
+    redZoneTdsAllowed: new Set()
+  })
+  const finals = new Map() // gameId -> { home, away, hs, as }
+  const topSeconds = (v) => {
+    const m = /^(\d+):(\d{2})$/.exec(v || '')
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null
   }
 
   const teams = {}
@@ -163,6 +198,56 @@ async function fetchSeason(season) {
     const away = normTeam(r[idx.awayTeam])
     if (home) forTeam(home).games.add(gameId)
     if (away) forTeam(away).games.add(gameId)
+
+    // Box-score accumulation (every scrimmage play, kneels and spikes
+    // included, as official totals count them).
+    {
+      const hs = num(r[idx.totalHomeScore])
+      const as = num(r[idx.totalAwayScore])
+      if (gameId && hs != null && as != null) {
+        const f = finals.get(gameId) ?? { home, away, hs: 0, as: 0, week: num(r[idx.week]) }
+        f.hs = Math.max(f.hs, hs)
+        f.as = Math.max(f.as, as)
+        finals.set(gameId, f)
+      }
+      const pos = normTeam(r[idx.posteam])
+      const def = normTeam(r[idx.defteam])
+      const scrimmage = r[idx.rushAttempt] === '1' || r[idx.passAttempt] === '1'
+      if (pos && def && scrimmage) {
+        const o = forBox(pos)
+        const d = forBox(def)
+        const yards = num(r[idx.yardsGained]) ?? 0
+        const isRush = r[idx.rushAttempt] === '1'
+        o.plays++; d.playsAllowed++
+        o.yards += yards; d.yardsAllowed += yards
+        if (isRush) { o.rushYards += yards; d.rushYardsAllowed += yards } else { o.passYards += yards; d.passYardsAllowed += yards }
+        if (r[idx.qbDropback] === '1') { o.dropbacks++; d.dropbacksFaced++ }
+        if (r[idx.sack] === '1') { o.sacksTaken++; d.sacksMade++ }
+        if (r[idx.interception] === '1' || r[idx.fumbleLost] === '1') { o.giveaways++; d.takeaways++ }
+        if (isExplosive(r[idx.playType], yards)) { o.explosive++; d.explosiveAllowed++ }
+      }
+      if (pos && def && r[idx.down] === '4' && (r[idx.fourthConverted] === '1' || r[idx.fourthFailed] === '1')) {
+        forBox(pos).fourthAtt++; forBox(def).fourthAttAllowed++
+        if (r[idx.fourthConverted] === '1') { forBox(pos).fourthConv++; forBox(def).fourthConvAllowed++ }
+      }
+      // Drives: points scored by the offense on each of its drives, and
+      // its time of possession (one value per drive).
+      if (pos && gameId && r[idx.fixedDrive] && r[idx.playType] !== 'kickoff') {
+        const key = `${gameId}:${r[idx.fixedDrive]}`
+        const o = forBox(pos)
+        const before = num(r[idx.posteamScore])
+        const after = num(r[idx.posteamScorePost])
+        const dr = o.drives.get(key) ?? { start: before, end: before }
+        if (dr.start == null) dr.start = before
+        if (after != null) dr.end = Math.max(dr.end ?? after, after)
+        o.drives.set(key, dr)
+        const t = topSeconds(r[idx.driveTop])
+        if (t != null) o.driveTop.set(key, t)
+        if (def && r[idx.fixedDriveResult] === 'Touchdown' && num(r[idx.yardline100]) != null && num(r[idx.yardline100]) <= 20 && !isTryPlay(r, idx)) {
+          forBox(def).redZoneTdsAllowed.add(key)
+        }
+      }
+    }
 
     const posteam = normTeam(r[idx.posteam])
     const defteam = normTeam(r[idx.defteam])
@@ -239,7 +324,93 @@ async function fetchSeason(season) {
       playsPerGame: round1(t.offPlays / games)
     }
   }
-  return Object.keys(out).length ? out : null
+  // ---- finish the stat table ----
+  for (const [gameId, f] of finals) {
+    for (const [team, pf, pa] of [[f.home, f.hs, f.as], [f.away, f.as, f.hs]]) {
+      if (!team) continue
+      const b = forBox(team)
+      b.games.add(gameId)
+      b.points += pf
+      b.pointsAllowed += pa
+      if (f.week > b.maxWeek) b.maxWeek = f.week
+    }
+  }
+  const stats = {}
+  for (const [abbr, b] of Object.entries(box)) {
+    const g = b.games.size
+    if (!g) continue
+    const eff = teams[abbr]
+    const drives = [...b.drives.values()]
+    const drivePoints = drives.reduce((sum, d) => sum + Math.max(0, (d.end ?? 0) - (d.start ?? 0)), 0)
+    const top = [...b.driveTop.values()].reduce((x, y) => x + y, 0)
+    const rzAllowed = eff?.redZoneTripsAllowed.size ?? 0
+    stats[abbr] = {
+      games: g,
+      throughWeek: b.maxWeek,
+      offense: {
+        pointsPerGame: round1(b.points / g),
+        yardsPerGame: round1(b.yards / g),
+        passYardsPerGame: round1(b.passYards / g),
+        rushYardsPerGame: round1(b.rushYards / g),
+        yardsPerPlay: round2(b.plays ? b.yards / b.plays : null),
+        thirdDownPct: round3(eff?.offThirdAtt ? eff.offThirdConv / eff.offThirdAtt : null),
+        fourthDownPct: round3(b.fourthAtt ? b.fourthConv / b.fourthAtt : null),
+        fourthDownAttempts: b.fourthAtt,
+        redZoneTdPct: round3(eff?.redZoneDrives.size ? [...eff.redZoneDrives].filter((d) => eff.redZoneTds.has(d)).length / eff.redZoneDrives.size : null),
+        turnoversPerGame: round2(b.giveaways / g),
+        timeOfPossession: g && top ? Math.round(top / g) : null,
+        explosivePlaysPerGame: round1(b.explosive / g),
+        epaPerPlay: round3(mean(eff?.offEpa ?? [])),
+        epaPerGame: round1(eff ? eff.offEpa.reduce((x, y) => x + y, 0) / g : null),
+        successRate: round3(mean(eff?.offSuccess ?? [])),
+        pointsPerDrive: round2(drives.length ? drivePoints / drives.length : null),
+        sacksTakenPerGame: round2(b.sacksTaken / g)
+      },
+      defense: {
+        pointsAllowedPerGame: round1(b.pointsAllowed / g),
+        yardsAllowedPerGame: round1(b.yardsAllowed / g),
+        passYardsAllowedPerGame: round1(b.passYardsAllowed / g),
+        rushYardsAllowedPerGame: round1(b.rushYardsAllowed / g),
+        yardsPerPlayAllowed: round2(b.playsAllowed ? b.yardsAllowed / b.playsAllowed : null),
+        sacksPerGame: round2(b.sacksMade / g),
+        takeawaysPerGame: round2(b.takeaways / g),
+        thirdDownPctAllowed: round3(eff?.defThirdAtt ? eff.defThirdConv / eff.defThirdAtt : null),
+        fourthDownPctAllowed: round3(b.fourthAttAllowed ? b.fourthConvAllowed / b.fourthAttAllowed : null),
+        redZoneTdPctAllowed: round3(rzAllowed ? b.redZoneTdsAllowed.size / rzAllowed : null),
+        epaPerPlay: round3(mean(eff?.defEpa ?? [])),
+        epaPerGame: round1(eff ? eff.defEpa.reduce((x, y) => x + y, 0) / g : null),
+        successRate: round3(mean(eff?.defSuccess ?? [])),
+        explosivePlaysAllowedPerGame: round1(b.explosiveAllowed / g),
+        dropbacksFacedPerGame: round1(b.dropbacksFaced / g)
+      }
+    }
+  }
+  return Object.keys(out).length ? { efficiency: out, stats } : null
+}
+
+const isTryPlay = (r, idx) => r[idx.playType] === 'extra_point' || r[idx.twoPointAttempt] === '1'
+
+/**
+ * QB pressures by each defense, from Pro Football Reference's charting
+ * (nflverse pfr_advstats). PFR credits pressures to individual defenders,
+ * so a team's total can count one play twice when two rushers got there;
+ * the rate is labelled "pressures per dropback", not "pressured dropbacks".
+ */
+async function fetchPressures(season) {
+  const url = `https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_${season}.csv`
+  const res = await fetch(url)
+  if (!res.ok) return null
+  const rows = parseCSV(await res.text())
+  const header = rows[0] ?? []
+  const col = Object.fromEntries(header.map((n, i) => [n, i]))
+  for (const c of ['team', 'game_type', 'def_pressures']) if (!(c in col)) throw new Error(`${url} is missing expected column "${c}"`)
+  const out = {}
+  for (const r of rows.slice(1)) {
+    if (r.length < header.length || r[col.game_type] !== 'REG') continue
+    const team = normTeam(r[col.team])
+    out[team] = (out[team] ?? 0) + (num(r[col.def_pressures]) ?? 0)
+  }
+  return out
 }
 
 async function main() {
@@ -264,8 +435,38 @@ async function main() {
   console.log(`Checking ${seasonUrl(priorSeason)} ...`)
   const priorData = await fetchSeason(priorSeason)
 
-  const seasons = { [latestSeason]: latestData }
-  if (priorData) seasons[priorSeason] = priorData
+  const seasons = { [latestSeason]: latestData.efficiency }
+  if (priorData) seasons[priorSeason] = priorData.efficiency
+
+  // The full stat table, both seasons, kept apart and labelled.
+  const statSeasons = {}
+  for (const [season, data] of [[latestSeason, latestData], [priorSeason, priorData]]) {
+    if (!data) continue
+    const pressures = await fetchPressures(season).catch(() => null)
+    for (const [abbr, t] of Object.entries(data.stats)) {
+      const p = pressures?.[abbr]
+      t.defense.pressuresPerDropback = p != null && t.defense.dropbacksFacedPerGame
+        ? round3(p / (t.defense.dropbacksFacedPerGame * t.games))
+        : null
+    }
+    statSeasons[season] = data.stats
+  }
+  writeFileSync(resolve(__dirname, '../src/data/generated/team-stats.json'), JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    source: 'nflverse play-by-play (regular season); pressures from Pro Football Reference charting via nflverse pfr_advstats',
+    definitions: {
+      yards: 'Scrimmage yards from every pass and run play, kneel-downs and sack losses included, as official team totals count them; penalties are not yardage. Passing yards are net of sacks.',
+      explosivePlays: 'Runs of 10+ yards and passes of 20+ yards.',
+      pointsPerDrive: 'Points the offense scored on its own drives (touchdowns with the try, field goals), divided by its drives.',
+      timeOfPossession: 'Seconds per game, summed from each drive\'s time of possession.',
+      redZone: 'Drives with a snap inside the opponent 20 (tries after touchdowns excluded) that ended in a touchdown.',
+      pressuresPerDropback: 'QB pressures credited to the defense by Pro Football Reference, per opponent dropback; one play can credit two defenders, so this is not the share of dropbacks pressured.',
+      epa: 'Expected points added on scrimmage plays (kneels and spikes excluded), nflverse model.'
+    },
+    latestSeason,
+    seasons: statSeasons
+  }) + '\n')
+  console.log('Wrote team-stats.json')
 
   const payload = {
     generatedAt: new Date().toISOString(),
@@ -286,7 +487,7 @@ async function main() {
   writeFileSync(out, JSON.stringify(payload, null, 2) + '\n')
 
   console.log(`Wrote ${out}`)
-  console.log(`Latest season: ${latestSeason} (${Object.keys(latestData).length} teams)`)
+  console.log(`Latest season: ${latestSeason} (${Object.keys(latestData.efficiency).length} teams)`)
 }
 
 main().catch((err) => {
