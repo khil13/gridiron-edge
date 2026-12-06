@@ -2,6 +2,7 @@ import TeamMark from '../components/TeamMark.jsx'
 import GameCard from '../components/GameCard.jsx'
 import { Badge, Empty } from '../components/Controls.jsx'
 import { IconBack } from '../components/Icons.jsx'
+import { WatchButton } from '../components/Watch.jsx'
 import { getTeam } from '../data/teams.js'
 import { SEASON_2025, recordOf as lastSeasonRecordOf } from '../data/season2025.js'
 import { teamRecord } from '../lib/ratings.js'
@@ -30,9 +31,12 @@ export default function TeamView({ abbr, data }) {
 
   return (
     <div className="page">
-      <a className="btn ghost" href={href('teams')} style={{ marginBottom: 'var(--s4)' }}>
-        <IconBack width={14} height={14} /> All teams
-      </a>
+      <div className="row gap-3" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 'var(--s4)' }}>
+        <a className="btn ghost" href={href('teams')}>
+          <IconBack width={14} height={14} /> All teams
+        </a>
+        <WatchButton team={abbr} />
+      </div>
 
       <header
         className="panel"

@@ -2,6 +2,7 @@ import { useStore } from '../lib/store.jsx'
 import { href } from '../lib/router.js'
 import TickerRail from './TickerRail.jsx'
 import BetSlip from './BetSlip.jsx'
+import { AlertsBar } from './Watch.jsx'
 import { IconScores, IconCard, IconTouchdown, IconModel, IconTeams, IconSlip } from './Icons.jsx'
 
 const NAV = [
@@ -12,7 +13,7 @@ const NAV = [
   { view: 'teams', label: 'Teams', Icon: IconTeams }
 ]
 
-export default function AppShell({ route, games, children, footNote }) {
+export default function AppShell({ route, games, children, footNote, alerts }) {
   const { slip, dispatch } = useStore()
   const current = route.view === 'game' || route.view === 'team' ? null : route.view
 
@@ -37,6 +38,7 @@ export default function AppShell({ route, games, children, footNote }) {
 
       <div className="main">
         <TickerRail games={games} />
+        <AlertsBar alerts={alerts} />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

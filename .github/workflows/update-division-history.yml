@@ -29,6 +29,8 @@ jobs:
       - run: npm ci
       - run: npm run posted-lines
       - run: npm run division-history
+      # Same-game parlay links, from the game history just refreshed (no network).
+      - run: npm run parlay-correlation
       # Kickoff forecasts and the wind-alert record (scripts/fetch-forecasts.mjs).
       # Allowed to fail without blocking the commit: a forecast outage keeps
       # yesterday's file, and the app's data freshness panel shows its age.
@@ -53,7 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/prediction-ledger.json src/data/generated/prediction-ledger-meta.json src/data/generated/division-history.json src/data/generated/game-history.json src/data/generated/division-model.json src/data/generated/depth-charts.json"
+          FILES="src/data/generated/posted-lines.json src/data/generated/line-history.json src/data/generated/game-forecasts.json src/data/generated/wind-alerts.json src/data/generated/prediction-ledger.json src/data/generated/prediction-ledger-meta.json src/data/generated/division-history.json src/data/generated/game-history.json src/data/generated/division-model.json src/data/generated/depth-charts.json src/data/generated/parlay-correlation.json"
           if git diff --quiet -- $FILES; then
             echo "No change in posted lines or divisional history this run."
             exit 0

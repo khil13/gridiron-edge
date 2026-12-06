@@ -161,6 +161,10 @@ export const toSlipLeg = (play) => ({
   label: play.label,
   matchup: play.matchup,
   gameId: play.gameId,
+  // What the leg is, so the slip can spot same-game legs that are linked.
+  market: play.type ?? null,
+  side: play.side ?? null,
+  line: play.line ?? null,
   book: play.book,
   price: play.price,
   modelProb: play.modelProb,
