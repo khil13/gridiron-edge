@@ -14,6 +14,7 @@ import FieldGraphic from '../components/FieldGraphic.jsx'
 import PropsTab from './PropsTab.jsx'
 import MatchupTab from './MatchupTab.jsx'
 import DivisionalTab from './DivisionalTab.jsx'
+import HistoryTab from './HistoryTab.jsx'
 import { isDivisional } from '../lib/divisional.js'
 import { windAlertText } from '../lib/windAlert.js'
 import { toSlipLeg } from '../lib/edges.js'
@@ -156,6 +157,7 @@ export default function GameView({ game, data }) {
           { value: 'odds', label: 'Odds', count: game.market?.books?.length },
           ...(isFinal ? [] : [{ value: 'matchup', label: 'Matchup' }, { value: 'props', label: 'Props' }]),
           ...(isDivisional(game.home, game.away) ? [{ value: 'divisional', label: 'Divisional History' }] : []),
+          { value: 'history', label: 'History' },
           { value: 'model', label: 'Model' }
         ]}
       />
@@ -166,6 +168,7 @@ export default function GameView({ game, data }) {
         {tab === 'matchup' && <MatchupTab game={game} data={data} />}
         {tab === 'props' && <PropsTab game={game} data={data} />}
         {tab === 'divisional' && <DivisionalTab game={game} final={isFinal} />}
+        {tab === 'history' && <HistoryTab game={game} season={data.season} />}
         {tab === 'odds' && <OddsTab game={game} />}
         {tab === 'model' && <ModelTab game={game} data={data} />}
       </div>

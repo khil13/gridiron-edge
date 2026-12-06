@@ -172,7 +172,7 @@ function scopeLabel(scope, scoped) {
   return scope ? `last ${scoped.length} meetings (${seasons})` : `all ${scoped.length} meetings (${seasons})`
 }
 
-function HeadToHead({ a, b, s, h2h, scope }) {
+export function HeadToHead({ a, b, s, h2h, scope, since = 2002 }) {
   const sum = s.all
   const reg = h2h.regular
   const post = h2h.playoffs
@@ -192,7 +192,7 @@ function HeadToHead({ a, b, s, h2h, scope }) {
   return (
     <div style={{ padding: 'var(--s4)', display: 'grid', gap: 'var(--s4)' }}>
       {sum.games === 0
-        ? <p className="dim" style={{ margin: 0 }}>These two have not met since 2002.</p>
+        ? <p className="dim" style={{ margin: 0 }}>These two have not met since {since}.</p>
         : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 'var(--s4)', alignItems: 'start' }}>
             {side(a, sum.record.w, rec(sum.aHome), rec(sum.aAway), sum.avgA)}
@@ -216,10 +216,10 @@ function HeadToHead({ a, b, s, h2h, scope }) {
                 <div className="dim">{last.postseason ? 'Playoffs' : `Week ${last.week}`}, {last.season} · {last.date}</div>
               </div>
             )
-            : <div className="dim" style={{ marginTop: 4 }}>None since 2002</div>}
+            : <div className="dim" style={{ marginTop: 4 }}>None since {since}</div>}
         </div>
         <div className="panel" style={{ padding: 'var(--s3)' }}>
-          <div className="eyebrow">Regular season vs. playoffs (all since 2002)</div>
+          <div className="eyebrow">Regular season vs. playoffs (all since {since})</div>
           <div style={{ marginTop: 4 }}>
             Regular season: <span className="mono">{a} {reg.record.w} – {b} {reg.record.l}{reg.record.t ? ` – ${reg.record.t} tie` : ''}</span>
             <span className="dim"> ({reg.games} games)</span>
@@ -231,7 +231,7 @@ function HeadToHead({ a, b, s, h2h, scope }) {
           </div>
         </div>
       </div>
-      {scope !== 0 && <p className="dim" style={{ fontSize: 11, margin: 0 }}>Record and averages above cover the {scope === 5 ? 'last 5' : 'last 10'} meetings; switch to &quot;All since 2002&quot; for the full span.</p>}
+      {scope !== 0 && <p className="dim" style={{ fontSize: 11, margin: 0 }}>Record and averages above cover the last {scope} meetings; switch to &quot;All since {since}&quot; for the full span.</p>}
     </div>
   )
 }
@@ -256,7 +256,7 @@ function Tile({ label, value, sub, r }) {
   )
 }
 
-function Trends({ a, b, t }) {
+export function Trends({ a, b, t }) {
   if (!t.withSpread && !t.withTotal) return <p className="dim" style={{ padding: 'var(--s4)', margin: 0 }}>No meetings with a recorded line.</p>
   const pctOf = (r) => rate(r.w, r.l)
   const roles = [['homeFav', 'Home favourite'], ['roadFav', 'Road favourite'], ['homeDog', 'Home underdog'], ['roadDog', 'Road underdog']]
@@ -311,8 +311,8 @@ const fmtCover = (r) => {
   return p == null ? null : `${fmtPct(p, 0)} covers${r.p ? `, ${r.p} push` : ''}`
 }
 
-function ResultsTable({ list, a, b, current }) {
-  if (!list.length) return <p className="dim" style={{ padding: 'var(--s4)', margin: 0 }}>No meetings since 2002.</p>
+export function ResultsTable({ list, a, b, current, since = 2002 }) {
+  if (!list.length) return <p className="dim" style={{ padding: 'var(--s4)', margin: 0 }}>No meetings since {since}.</p>
   const fmtLine = (g) => {
     if (g.spread == null) return <span className="dim">not recorded</span>
     if (g.spread === 0) return "Pick'em"
