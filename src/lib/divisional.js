@@ -25,6 +25,7 @@
 
 import { TEAMS } from '../data/teams.js'
 import { winProbFromMargin, impliedProb } from './odds.js'
+import { LEVELS, minLevel, edgeLevel, EDGE_THRESHOLDS } from './betConfidence.js'
 
 export const FROM_SEASON = 2002
 /** Older meetings count for less: a meeting two seasons back counts half. */
@@ -671,9 +672,6 @@ export function lineFor(game, model) {
   return null
 }
 
-const LEVELS = ['low', 'medium', 'high']
-const minLevel = (a, b) => LEVELS[Math.min(LEVELS.indexOf(a), LEVELS.indexOf(b))]
-const edgeLevel = (edge, [low, med, high]) => (edge < low ? null : edge >= high ? 'high' : edge >= med ? 'medium' : 'low')
 
 /**
  * Separate confidence for the moneyline, spread and total.
@@ -716,7 +714,7 @@ export function assessBets({ game, projection, line, list, model, baseLevel = 'm
         const edge = a.modelHome - a.marketHome
         a.pick = edge >= 0 ? home : away
         a.edge = Math.abs(edge)
-        const lvl = edgeLevel(a.edge, [0.03, 0.05, 0.08])
+        const lvl = edgeLevel(a.edge, EDGE_THRESHOLDS.moneyline)
         a.level = lvl ? minLevel(lvl, cap) : 'no edge'
       } else {
         a.pick = projection.homeWinProb >= 0.5 ? home : away
@@ -745,7 +743,7 @@ export function assessBets({ game, projection, line, list, model, baseLevel = 'm
         const edge = projection.margin - line.spread
         a.pick = edge >= 0 ? home : away
         a.edge = Math.abs(edge)
-        const lvl = edgeLevel(a.edge, [1.5, 2.5, 4])
+        const lvl = edgeLevel(a.edge, EDGE_THRESHOLDS.spread)
         a.level = lvl ? minLevel(lvl, cap) : 'no edge'
       } else {
         a.pick = projection.margin >= 0 ? home : away
@@ -784,7 +782,7 @@ export function assessBets({ game, projection, line, list, model, baseLevel = 'm
         const edge = projection.total - line.total
         a.pick = edge >= 0 ? 'over' : 'under'
         a.edge = Math.abs(edge)
-        const lvl = edgeLevel(a.edge, [2, 3, 5])
+        const lvl = edgeLevel(a.edge, EDGE_THRESHOLDS.total)
         a.level = lvl ? minLevel(lvl, cap) : 'no edge'
       } else {
         a.pick = null

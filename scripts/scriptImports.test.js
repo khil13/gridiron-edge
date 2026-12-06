@@ -38,6 +38,12 @@ describe('scripts/*.mjs run under plain node, not just Vite', () => {
     expect(importsCleanly('./src/lib/qbValue.js')).toBe('ok')
   })
 
+  it('imports the prediction-record graph scripts/log-predictions.mjs depends on', () => {
+    for (const m of ['predictionLedger', 'betConfidence', 'leanRecord', 'confidence', 'epaModel', 'simulation', 'weatherAdjust', 'injuries']) {
+      expect(importsCleanly(`./src/lib/${m}.js`)).toBe('ok')
+    }
+  })
+
   it('imports the divisional-history graph scripts/fetch-division-history.mjs depends on (divisional -> teams, odds)', () => {
     expect(importsCleanly('./src/lib/divisional.js')).toBe('ok')
   })
