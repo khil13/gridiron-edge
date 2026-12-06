@@ -187,7 +187,11 @@ async function main() {
       line,
       picks
     }
-    const unchanged = prior && JSON.stringify({ ...prior, loggedAt: null, firstLoggedAt: null, versions: null }) === JSON.stringify({ ...body, loggedAt: null, firstLoggedAt: null, versions: null })
+    // Bookkeeping fields are dropped, not nulled, before comparing: nulling
+    // kept them in different key orders on each side, so the strings never
+    // matched and every run logged a new version of every game.
+    const content = ({ loggedAt, firstLoggedAt, versions, ...rest }) => JSON.stringify(rest)
+    const unchanged = prior && content(prior) === content(body)
     if (unchanged) continue
     ledger.entries[k] = { ...body, firstLoggedAt: prior?.firstLoggedAt ?? nowIso, loggedAt: nowIso, versions: (prior?.versions ?? 0) + 1 }
     recorded++
