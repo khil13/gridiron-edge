@@ -8,13 +8,16 @@ import { getTeam } from '../data/teams.js'
 import { teamRecord } from '../lib/ratings.js'
 import { useStore } from '../lib/store.jsx'
 import { useGameSummary, useGameWeather } from '../lib/useDataset.js'
-import { travelMilesFor } from '../data/stadiums.js'
+import { travelMilesFor, stadiumFor } from '../data/stadiums.js'
 import { groupTeamStats } from '../lib/boxscore.js'
 import FieldGraphic from '../components/FieldGraphic.jsx'
 import PropsTab from './PropsTab.jsx'
 import MatchupTab from './MatchupTab.jsx'
 import DivisionalTab from './DivisionalTab.jsx'
 import HistoryTab from './HistoryTab.jsx'
+import InjuriesTab from './InjuriesTab.jsx'
+import { qbChangeText, reportCoversSlate } from '../lib/injuries.js'
+import injuryReport from '../data/generated/injury-report.json'
 import { isDivisional } from '../lib/divisional.js'
 import { windAlertText } from '../lib/windAlert.js'
 import { toSlipLeg } from '../lib/edges.js'
@@ -155,7 +158,7 @@ export default function GameView({ game, data }) {
           { value: 'overview', label: 'Overview' },
           ...(isLive || isFinal ? [{ value: 'stats', label: 'Stats' }] : []),
           { value: 'odds', label: 'Odds', count: game.market?.books?.length },
-          ...(isFinal ? [] : [{ value: 'matchup', label: 'Matchup' }, { value: 'props', label: 'Props' }]),
+          ...(isFinal ? [] : [{ value: 'matchup', label: 'Matchup' }, { value: 'injuries', label: 'Injuries' }, { value: 'props', label: 'Props' }]),
           ...(isDivisional(game.home, game.away) ? [{ value: 'divisional', label: 'Divisional History' }] : []),
           { value: 'history', label: 'History' },
           { value: 'model', label: 'Model' }
@@ -166,6 +169,7 @@ export default function GameView({ game, data }) {
         {tab === 'overview' && <Overview game={game} path={path} data={data} />}
         {tab === 'stats' && <StatsTab game={game} data={data} gameSummary={gameSummary} />}
         {tab === 'matchup' && <MatchupTab game={game} data={data} />}
+        {tab === 'injuries' && <InjuriesTab game={game} data={data} />}
         {tab === 'props' && <PropsTab game={game} data={data} />}
         {tab === 'divisional' && <DivisionalTab game={game} final={isFinal} />}
         {tab === 'history' && <HistoryTab game={game} season={data.season} />}
@@ -295,6 +299,8 @@ function Overview({ game, path, data }) {
           </p>
         </div>
       </section>
+
+      {game.status !== 'final' && <Conditions game={game} data={data} />}
 
       {game.market && (game.market.movement?.length > 0 || game.market.observedOnly) && (
         <section className="panel">
@@ -481,15 +487,47 @@ function OddsTab({ game }) {
   )
 }
 
-const Cell = ({ best, children }) => (best ? <span className="best-price">{children}</span> : <span>{children}</span>)
-
-/** One sentence on a quarterback change: who, why, and who replaces him. */
-function qbChangeText(abbr, c) {
-  const why = c.reason === 'projected-starter'
-    ? `is not listed as this game's starter${c.backup ? ` (nflverse projects ${c.backup})` : ''}`
-    : `is Out${c.injury ? ` (${c.injury})` : ''}${c.backup ? `; ${c.backup} is the likely replacement` : ''}`
-  return `${abbr}'s regular starter ${c.name} ${why}.`
+/**
+ * Game-day conditions on the Overview: the kickoff forecast (the slate's
+ * shared one — the Model tab fetches its own) and how many players each
+ * side has ruled Out or Doubtful on this week's official report.
+ */
+function Conditions({ game, data }) {
+  const roof = stadiumFor(game.home)?.roof ?? null
+  const row = game.neutral ? null : weatherRow({ roof, weather: game.forecast, loading: false, error: null })
+  const covers = reportCoversSlate(injuryReport, data)
+  const counts = covers
+    ? [game.away, game.home].map((t) => {
+        const list = injuryReport.teams?.[t] ?? []
+        const out = list.filter((p) => p.status === 'Out').length
+        const doubtful = list.filter((p) => p.status === 'Doubtful').length
+        const q = list.filter((p) => p.status === 'Questionable').length
+        return `${t}: ${out} out, ${doubtful} doubtful, ${q} questionable`
+      })
+    : null
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <div className="eyebrow">Game-day conditions</div>
+          <h2 style={{ fontSize: 'var(--t-lg)', marginTop: 4 }}>{row ? row[1] : roof === 'dome' ? 'Dome' : 'No forecast yet'}</h2>
+        </div>
+      </div>
+      <div style={{ padding: 'var(--s4)', fontSize: 12, lineHeight: 1.6 }} className="dim">
+        <p style={{ margin: 0 }}>
+          {row ? row[2] : roof === 'dome' ? 'Climate-controlled — weather is not a factor.' : 'Open-Meteo forecasts reach about 16 days out; this kickoff has none on file yet.'}
+        </p>
+        <p style={{ margin: 'var(--s2) 0 0' }}>
+          {counts
+            ? <>Official injury report, week {injuryReport.week}: {counts.join(' · ')}. Practice participation and ESPN&apos;s live designations are on the Injuries tab.</>
+            : <>This week&apos;s official injury report is not on file yet — the Injuries tab shows ESPN&apos;s live designations.</>}
+        </p>
+      </div>
+    </section>
+  )
 }
+
+const Cell = ({ best, children }) => (best ? <span className="best-price">{children}</span> : <span>{children}</span>)
 
 function holdOf(book) {
   const p = (a) => (a > 0 ? 100 / (a + 100) : Math.abs(a) / (Math.abs(a) + 100))
@@ -720,13 +758,18 @@ function weatherRow({ roof, weather, loading, error }) {
   const parts = []
   if (weather.tempF != null) parts.push(`${Math.round(weather.tempF)}°F`)
   if (weather.windMph != null) parts.push(`${Math.round(weather.windMph)} mph wind`)
+  // Gusts only when they say something the sustained wind doesn't.
+  const gust = weather.maxGustMph ?? weather.gustMph
+  if (gust != null && weather.windMph != null && gust >= weather.windMph + 8) parts.push(`gusts to ${Math.round(gust)}`)
   if (weather.precipProbability != null) parts.push(`${Math.round(weather.precipProbability)}% precip`)
+  if (weather.snowIn >= 0.1) parts.push(`${weather.snowIn.toFixed(1)}" snow`)
+  else if (weather.precipIn >= 0.01) parts.push(`${weather.precipIn.toFixed(2)}" rain`)
   const headline = weather.condition
     ? `${weather.condition}${parts.length ? ', ' + parts.join(' · ') : ''}`
     : parts.join(' · ') || '—'
   const note = roof === 'retractable'
     ? "Forecast for kickoff — this venue's roof may close in bad weather, which would remove this as a factor"
-    : 'Forecast for kickoff, from Open-Meteo'
+    : "Forecast for kickoff, from Open-Meteo; gusts and rain/snow totals cover the game's first four hours"
   return ['Weather', headline, weather.source === 'open-meteo-daily' ? `${note} (the daily forecast; a live one could not be fetched)` : note]
 }
 

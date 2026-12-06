@@ -69,3 +69,37 @@ describe('describeWeatherCode', () => {
     expect(describeWeatherCode(999)).toBeNull()
   })
 })
+
+describe('kickoffSummary', () => {
+  it('takes the strongest gust and total rain and snow over the game window', async () => {
+    const { kickoffSummary, GAME_HOURS } = await import('./weatherProvider.js')
+    const time = Array.from({ length: 8 }, (_, i) => `2026-12-06T${String(16 + i).padStart(2, '0')}:00:00Z`)
+    const h = {
+      time,
+      temperature_2m: time.map(() => 30),
+      wind_speed_10m: time.map(() => 12),
+      wind_gusts_10m: [10, 50, 22, 31, 25, 28, 60, 60],
+      precipitation: [1, 0.1, 0.05, 0, 0.2, 0.3, 1, 1],
+      snowfall: [0, 0.4, 0.4, 0, 0.2, 9, 9, 9],
+      precipitation_probability: time.map(() => 70),
+      weather_code: time.map(() => 73)
+    }
+    expect(GAME_HOURS).toBe(4)
+    const s = kickoffSummary(h, 1) // kickoff 17:00 → 17, 18, 19, 20
+    expect(s.gustMph).toBe(50)
+    expect(s.maxGustMph).toBe(50)
+    expect(s.precipIn).toBe(0.35)
+    expect(s.snowIn).toBe(1)
+    expect(s.condition).toBe('Snow')
+    const later = kickoffSummary(h, 2) // 18–21
+    expect(later.maxGustMph).toBe(31)
+  })
+
+  it('leaves totals null when the feed has no precipitation fields', async () => {
+    const { kickoffSummary } = await import('./weatherProvider.js')
+    const s = kickoffSummary({ time: ['2026-12-06T18:00:00Z'], temperature_2m: [40] }, 0)
+    expect(s.precipIn).toBeNull()
+    expect(s.snowIn).toBeNull()
+    expect(s.maxGustMph).toBeNull()
+  })
+})

@@ -64,24 +64,55 @@ const INACTIVE_ROSTER_STATUSES = new Set([
   'commissioner exempt', 'exempt list', 'reserve/covid-19'
 ])
 
-export async function fetchRoster(teamAbbr, { signal, season } = {}) {
+async function fetchRosterJson(teamAbbr, { signal, season, stats = true } = {}) {
   const slug = teamAbbr === 'LA' ? 'lar' : teamAbbr === 'WAS' ? 'wsh' : teamAbbr === 'JAC' ? 'jax' : teamAbbr.toLowerCase()
-
-  let json = null
   let lastError
   for (const host of HOSTS) {
     try {
-      const query = season ? `?season=${season}&enable=stats` : '?enable=stats'
-      const res = await fetch(`${host}/teams/${slug}/roster${query}`, { signal })
+      const params = [season ? `season=${season}` : null, stats ? 'enable=stats' : null].filter(Boolean)
+      const res = await fetch(`${host}/teams/${slug}/roster${params.length ? `?${params.join('&')}` : ''}`, { signal })
       if (!res.ok) throw new Error(`returned ${res.status}`)
-      json = await res.json()
-      break
+      return await res.json()
     } catch (err) {
       if (signal?.aborted) throw err
       lastError = err
     }
   }
-  if (!json) throw new Error(`Roster unavailable (${lastError?.message ?? 'unknown'})`)
+  throw new Error(`Roster unavailable (${lastError?.message ?? 'unknown'})`)
+}
+
+/**
+ * Every player on a team's ESPN roster carrying an injury designation or a
+ * reserve-list status (injured reserve, PUP, suspended, ...), all
+ * positions. ESPN keeps these current between the official report's
+ * Wednesday–Friday releases, so they are shown beside it, never instead of
+ * it. Practice-squad players without an injury are left out.
+ *
+ * @returns {Promise<Array<{name, position, designation, rosterStatus, since}>>}
+ */
+export async function fetchTeamInjuries(teamAbbr, { signal } = {}) {
+  const json = await fetchRosterJson(teamAbbr, { signal, stats: false })
+  const out = []
+  for (const group of json.athletes ?? []) {
+    for (const a of group.items ?? []) {
+      const injury = a.injuries?.[0] ?? null
+      const rosterStatus = a.status?.name || null
+      const reserve = INACTIVE_ROSTER_STATUSES.has(String(rosterStatus || '').toLowerCase()) && !/practice squad/i.test(rosterStatus)
+      if (!injury?.status && !reserve) continue
+      out.push({
+        name: a.displayName || a.fullName || '',
+        position: a.position?.abbreviation || null,
+        designation: injury?.status || rosterStatus,
+        rosterStatus,
+        since: injury?.date || null
+      })
+    }
+  }
+  return out
+}
+
+export async function fetchRoster(teamAbbr, { signal, season } = {}) {
+  const json = await fetchRosterJson(teamAbbr, { signal, season })
 
   const players = []
   for (const group of json.athletes ?? []) {

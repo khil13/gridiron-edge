@@ -27,6 +27,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GAMES_URL, GAME_COLUMNS, fetchCSV, requireColumns, toGame, easternToUtc } from './lib/nflverse.mjs'
 import { stadiumFor } from '../src/data/stadiums.js'
+import { kickoffSummary } from '../src/data/providers/weatherProvider.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const FORECASTS = resolve(__dirname, '../src/data/generated/game-forecasts.json')
@@ -41,9 +42,10 @@ async function forecastsFor(spots) {
   const params = new URLSearchParams({
     latitude: spots.map((s) => s.lat).join(','),
     longitude: spots.map((s) => s.lon).join(','),
-    hourly: 'temperature_2m,precipitation_probability,wind_speed_10m',
+    hourly: 'temperature_2m,precipitation_probability,precipitation,snowfall,wind_speed_10m,wind_gusts_10m,weather_code',
     temperature_unit: 'fahrenheit',
     wind_speed_unit: 'mph',
+    precipitation_unit: 'inch',
     timezone: 'UTC',
     forecast_days: '16'
   })
@@ -63,7 +65,14 @@ async function forecastsFor(spots) {
     })
     if (best < 0 || diff > 90 * 60e3) return null
     const n = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.round(Number(v) * 10) / 10)
-    return { windMph: n(h.wind_speed_10m[best]), tempF: n(h.temperature_2m[best]), precipProbability: n(h.precipitation_probability?.[best]), forecastFor: `${h.time[best]}Z` }
+    // Same fields the app's own forecast request produces (gusts and
+    // rain/snow totals across the game window included).
+    const k = kickoffSummary(h, best)
+    return {
+      windMph: n(k.windMph), gustMph: n(k.gustMph), maxGustMph: n(k.maxGustMph), tempF: n(k.tempF),
+      precipProbability: n(k.precipProbability), precipIn: k.precipIn, snowIn: k.snowIn,
+      condition: k.condition, forecastFor: `${h.time[best]}Z`
+    }
   })
 }
 
