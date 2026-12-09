@@ -8,8 +8,8 @@
    "home": "MIA",
    "away": "CHI",
    "kickoff": "2026-12-13T18:00:00.000Z",
-   "forecastMph": 18.6,
-   "forecastAt": "2026-12-08T03:10:37.650Z",
+   "forecastMph": 16.7,
+   "forecastAt": "2026-12-09T00:19:13.101Z",
    "totalAtAlert": 43.5
   }
  },
@@ -27,6 +27,6 @@
   },
   "pending": 1
  },
- "generatedAt": "2026-12-08T03:10:37.650Z",
+ "generatedAt": "2026-12-09T00:19:13.101Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
