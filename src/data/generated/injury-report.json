@@ -1,12 +1,79 @@
 {
-  "generatedAt": "2026-12-10T04:28:08.798Z",
+  "generatedAt": "2026-12-11T06:45:41.128Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 14,
-  "teams": {},
+  "teams": {
+    "MIN": [
+      {
+        "name": "Andrew Van Ginkel",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Blake Cashman",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Back",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Isaiah Rodgers",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Thigh",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Myles Price",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Groin",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "NE": [
+      {
+        "name": "Drake Maye",
+        "position": "QB",
+        "status": "Out",
+        "injury": "Fibula",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ]
+  },
   "teamsReported": [
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "KC",
+    "LA",
+    "MIA",
     "MIN",
-    "NE"
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
   ],
-  "starterQbOut": {}
+  "starterQbOut": {
+    "NE": {
+      "name": "Drake Maye",
+      "injury": "Fibula"
+    }
+  }
 }
