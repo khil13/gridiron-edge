@@ -8,9 +8,20 @@
    "home": "MIA",
    "away": "CHI",
    "kickoff": "2026-12-13T18:00:00.000Z",
-   "forecastMph": 15.4,
-   "forecastAt": "2026-12-12T06:46:01.675Z",
-   "totalAtAlert": 40.5
+   "forecastMph": 15.2,
+   "forecastAt": "2026-12-13T05:23:05.917Z",
+   "totalAtAlert": 39.5
+  },
+  "2026|2026-12-20|NO@TB": {
+   "season": 2026,
+   "week": 15,
+   "date": "2026-12-20",
+   "home": "TB",
+   "away": "NO",
+   "kickoff": "2026-12-20T18:00:00.000Z",
+   "forecastMph": 23.4,
+   "forecastAt": "2026-12-13T05:23:05.917Z",
+   "totalAtAlert": 42.5
   }
  },
  "summary": {
@@ -25,8 +36,8 @@
    "over": 0,
    "push": 0
   },
-  "pending": 1
+  "pending": 2
  },
- "generatedAt": "2026-12-12T06:46:01.675Z",
+ "generatedAt": "2026-12-13T05:23:05.917Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
