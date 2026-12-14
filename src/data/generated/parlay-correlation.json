@@ -1,50 +1,50 @@
 {
- "generatedAt": "2026-12-11T06:49:10.497Z",
+ "generatedAt": "2026-12-14T04:36:32.351Z",
  "source": "Closing spreads and totals with final scores, every game since 1999 (game-history.json, from nflverse/nfldata games.csv)",
  "from": 1999,
- "through": "2026-12-10",
- "games": 7439,
+ "through": "2026-12-13",
+ "games": 7451,
  "buckets": [
   {
    "lo": 0.5,
    "hi": 3,
-   "n": 2675,
+   "n": 2681,
    "ats": {
     "fav|over": 593,
     "fav|under": 642,
-    "dog|over": 627,
-    "dog|under": 652
+    "dog|over": 631,
+    "dog|under": 654
    },
    "su": {
-    "fav|over": 715,
+    "fav|over": 716,
     "fav|under": 739,
-    "dog|over": 564,
-    "dog|under": 609
+    "dog|over": 567,
+    "dog|under": 611
    },
    "suAts": {
     "favWin|favCover": 1254,
-    "favWin|dogCover": 104,
-    "dogWin|dogCover": 1192
+    "favWin|dogCover": 105,
+    "dogWin|dogCover": 1197
    }
   },
   {
    "lo": 3.5,
    "hi": 7,
-   "n": 3016,
+   "n": 3019,
    "ats": {
-    "fav|over": 718,
-    "fav|under": 719,
+    "fav|over": 720,
+    "fav|under": 720,
     "dog|over": 746,
     "dog|under": 737
    },
    "su": {
-    "fav|over": 1012,
-    "fav|under": 1018,
+    "fav|over": 1014,
+    "fav|under": 1019,
     "dog|over": 472,
     "dog|under": 467
    },
    "suAts": {
-    "favWin|favCover": 1456,
+    "favWin|favCover": 1459,
     "favWin|dogCover": 543,
     "dogWin|dogCover": 952
    }
@@ -52,22 +52,22 @@
   {
    "lo": 7.5,
    "hi": 99,
-   "n": 1748,
+   "n": 1751,
    "ats": {
-    "fav|over": 419,
+    "fav|over": 420,
     "fav|under": 391,
-    "dog|over": 433,
+    "dog|over": 435,
     "dog|under": 457
    },
    "su": {
-    "fav|over": 697,
+    "fav|over": 700,
     "fav|under": 692,
     "dog|over": 165,
     "dog|under": 168
    },
    "suAts": {
-    "favWin|favCover": 823,
-    "favWin|dogCover": 559,
+    "favWin|favCover": 824,
+    "favWin|dogCover": 561,
     "dogWin|dogCover": 338
    }
   }
