@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:21:02.756Z",
+  "generatedAt": "2026-12-14T04:32:30.822Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 14,
@@ -376,6 +376,22 @@
         "practiceStatus": "Did Not Participate In Practice"
       }
     ],
+    "JAC": [
+      {
+        "name": "Parker Washington",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Bhayshul Tuten",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
     "KC": [
       {
         "name": "L'Jarius Sneed",
@@ -604,13 +620,6 @@
     ],
     "NYG": [
       {
-        "name": "Tyrone Tracy Jr.",
-        "position": "RB",
-        "status": "Questionable",
-        "injury": "Hamstring",
-        "practiceStatus": "Limited Participation in Practice"
-      },
-      {
         "name": "Korie Black",
         "position": "CB",
         "status": "Questionable",
@@ -704,6 +713,36 @@
         "status": "Out",
         "injury": "Concussion",
         "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
+    "PIT": [
+      {
+        "name": "Rico Dowdle",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Brandin Echols",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Quadricep",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Jack Sawyer",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Donte Kent",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Full Participation in Practice"
       }
     ],
     "SEA": [
