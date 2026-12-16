@@ -16,6 +16,28 @@
    "result": "over",
    "resultAtAlert": "over",
    "gameTimeWind": null
+  },
+  "2026|2026-12-20|MIA@GB": {
+   "season": 2026,
+   "week": 15,
+   "date": "2026-12-20",
+   "home": "GB",
+   "away": "MIA",
+   "kickoff": "2026-12-20T18:00:00.000Z",
+   "forecastMph": 18.6,
+   "forecastAt": "2026-12-16T06:47:32.900Z",
+   "totalAtAlert": 42.5
+  },
+  "2026|2026-12-21|NE@KC": {
+   "season": 2026,
+   "week": 15,
+   "date": "2026-12-21",
+   "home": "KC",
+   "away": "NE",
+   "kickoff": "2026-12-22T01:15:00.000Z",
+   "forecastMph": 21.2,
+   "forecastAt": "2026-12-16T06:47:32.900Z",
+   "totalAtAlert": 38.5
   }
  },
  "summary": {
@@ -30,8 +52,8 @@
    "over": 1,
    "push": 0
   },
-  "pending": 0
+  "pending": 2
  },
- "generatedAt": "2026-12-15T10:59:14.005Z",
+ "generatedAt": "2026-12-16T06:47:32.900Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
