@@ -1,16 +1,115 @@
 {
-  "generatedAt": "2026-12-16T21:53:41.895Z",
+  "generatedAt": "2026-12-17T18:35:47.661Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 15,
-  "teams": {},
+  "teams": {
+    "LAC": [
+      {
+        "name": "Derwin James",
+        "position": "S",
+        "status": "Questionable",
+        "injury": "Hamstring",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Daiyan Henley",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Kimani Vidal",
+        "position": "RB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Tre Harris",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Back",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Travis Burke",
+        "position": "T",
+        "status": "Questionable",
+        "injury": "Shoulder",
+        "practiceStatus": "Full Participation in Practice"
+      }
+    ],
+    "SF": [
+      {
+        "name": "Mike Evans",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Achilles",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Dre Greenlaw",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Neck",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Deebo Samuel Sr.",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Shoulder",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Deommodore Lenoir",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Dominick Puni",
+        "position": "G",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      }
+    ]
+  },
   "teamsReported": [
+    "ARI",
+    "ATL",
+    "BAL",
     "BUF",
+    "CAR",
     "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAC",
+    "LA",
     "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NO",
+    "NYG",
+    "NYJ",
     "PHI",
+    "PIT",
     "SEA",
-    "SF"
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
   ],
   "starterQbOut": {}
 }
