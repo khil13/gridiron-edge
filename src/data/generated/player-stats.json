@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:24:13.028Z",
+  "generatedAt": "2026-12-18T17:06:51.937Z",
   "source": "https://github.com/nflverse/nflverse-data (stats_player release, regular season)",
   "latestSeason": 2026,
   "seasons": {
@@ -2201,7 +2201,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "foley fatukasi|DT": {
+      "folorunso fatukasi|DT": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -3657,7 +3657,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "mike jackson|CB": {
+      "michael jackson|CB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -9273,7 +9273,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "justin shorter|TE": {
+      "justin shorter|WR": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -10261,7 +10261,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "brian branch|CB": {
+      "brian branch|SAF": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -18737,7 +18737,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "patrick johnson|DE": {
+      "patrick johnson|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
@@ -25536,7 +25536,7 @@
         "passingTouchdowns": 0,
         "passingInterceptions": 0
       },
-      "cody ford|G": {
+      "cody ford|OT": {
         "games": 1,
         "tds": 0,
         "receivingYards": 21,
@@ -26384,11 +26384,11 @@
         "passingInterceptions": 0
       },
       "keenan allen|WR": {
-        "games": 13,
+        "games": 14,
         "tds": 2,
-        "receivingYards": 591,
-        "receptions": 60,
-        "targets": 82,
+        "receivingYards": 604,
+        "receptions": 62,
+        "targets": 85,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -26540,11 +26540,11 @@
         "passingInterceptions": 0
       },
       "mike evans|WR": {
-        "games": 10,
+        "games": 11,
         "tds": 4,
-        "receivingYards": 640,
-        "receptions": 40,
-        "targets": 63,
+        "receivingYards": 746,
+        "receptions": 45,
+        "targets": 70,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -26917,11 +26917,11 @@
         "passingInterceptions": 0
       },
       "demarcus robinson|WR": {
-        "games": 4,
+        "games": 5,
         "tds": 1,
         "receivingYards": 122,
         "receptions": 9,
-        "targets": 11,
+        "targets": 12,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -27164,13 +27164,13 @@
         "passingInterceptions": 0
       },
       "christian mccaffrey|RB": {
-        "games": 13,
-        "tds": 16,
-        "receivingYards": 550,
-        "receptions": 55,
-        "targets": 70,
-        "rushingYards": 787,
-        "rushingAttempts": 171,
+        "games": 14,
+        "tds": 17,
+        "receivingYards": 663,
+        "receptions": 62,
+        "targets": 77,
+        "rushingYards": 826,
+        "rushingAttempts": 186,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -27190,11 +27190,11 @@
         "passingInterceptions": 0
       },
       "george kittle|TE": {
-        "games": 13,
-        "tds": 10,
-        "receivingYards": 724,
-        "receptions": 55,
-        "targets": 82,
+        "games": 14,
+        "tds": 11,
+        "receivingYards": 762,
+        "receptions": 59,
+        "targets": 88,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -27541,11 +27541,11 @@
         "passingInterceptions": 0
       },
       "david njoku|TE": {
-        "games": 6,
+        "games": 7,
         "tds": 0,
-        "receivingYards": 150,
-        "receptions": 15,
-        "targets": 22,
+        "receivingYards": 198,
+        "receptions": 19,
+        "targets": 28,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -29725,13 +29725,13 @@
         "passingInterceptions": 0
       },
       "deebo samuel|WR": {
-        "games": 9,
+        "games": 10,
         "tds": 5,
-        "receivingYards": 424,
-        "receptions": 34,
-        "targets": 43,
-        "rushingYards": 207,
-        "rushingAttempts": 20,
+        "receivingYards": 475,
+        "receptions": 38,
+        "targets": 48,
+        "rushingYards": 211,
+        "rushingAttempts": 21,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -30635,16 +30635,16 @@
         "passingInterceptions": 0
       },
       "justin herbert|QB": {
-        "games": 12,
+        "games": 13,
         "tds": 3,
         "receivingYards": 0,
         "receptions": 0,
         "targets": 1,
-        "rushingYards": 344,
-        "rushingAttempts": 61,
-        "passingYards": 2312,
-        "passingAttempts": 328,
-        "passingTouchdowns": 11,
+        "rushingYards": 352,
+        "rushingAttempts": 64,
+        "passingYards": 2603,
+        "passingAttempts": 373,
+        "passingTouchdowns": 13,
         "passingInterceptions": 14
       },
       "isaiah simmons|SAF": {
@@ -33469,17 +33469,17 @@
         "passingInterceptions": 0
       },
       "brock purdy|QB": {
-        "games": 12,
+        "games": 13,
         "tds": 2,
         "receivingYards": 0,
         "receptions": 0,
         "targets": 0,
-        "rushingYards": 260,
-        "rushingAttempts": 54,
-        "passingYards": 3149,
-        "passingAttempts": 352,
-        "passingTouchdowns": 29,
-        "passingInterceptions": 5
+        "rushingYards": 275,
+        "rushingAttempts": 56,
+        "passingYards": 3476,
+        "passingAttempts": 385,
+        "passingTouchdowns": 32,
+        "passingInterceptions": 6
       },
       "isaiah likely|TE": {
         "games": 13,
@@ -33586,11 +33586,11 @@
         "passingInterceptions": 0
       },
       "charlie kolar|TE": {
-        "games": 10,
-        "tds": 0,
-        "receivingYards": 167,
-        "receptions": 18,
-        "targets": 28,
+        "games": 11,
+        "tds": 1,
+        "receivingYards": 219,
+        "receptions": 23,
+        "targets": 34,
         "rushingYards": 3,
         "rushingAttempts": 1,
         "passingYards": 0,
@@ -33963,13 +33963,13 @@
         "passingInterceptions": 0
       },
       "keaton mitchell|RB": {
-        "games": 12,
+        "games": 13,
         "tds": 1,
-        "receivingYards": 114,
-        "receptions": 20,
-        "targets": 28,
-        "rushingYards": 185,
-        "rushingAttempts": 53,
+        "receivingYards": 117,
+        "receptions": 21,
+        "targets": 30,
+        "rushingYards": 191,
+        "rushingAttempts": 54,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -34119,11 +34119,11 @@
         "passingInterceptions": 0
       },
       "quentin johnston|WR": {
-        "games": 12,
+        "games": 13,
         "tds": 2,
-        "receivingYards": 452,
-        "receptions": 23,
-        "targets": 48,
+        "receivingYards": 514,
+        "receptions": 29,
+        "targets": 57,
         "rushingYards": 9,
         "rushingAttempts": 4,
         "passingYards": 0,
@@ -34353,11 +34353,11 @@
         "passingInterceptions": 0
       },
       "derius davis|WR": {
-        "games": 7,
-        "tds": 1,
-        "receivingYards": 35,
-        "receptions": 3,
-        "targets": 6,
+        "games": 8,
+        "tds": 2,
+        "receivingYards": 79,
+        "receptions": 7,
+        "targets": 11,
         "rushingYards": 1,
         "rushingAttempts": 2,
         "passingYards": 0,
@@ -37200,11 +37200,11 @@
         "passingInterceptions": 0
       },
       "ladd mcconkey|WR": {
-        "games": 10,
+        "games": 11,
         "tds": 4,
-        "receivingYards": 533,
-        "receptions": 36,
-        "targets": 54,
+        "receivingYards": 566,
+        "receptions": 39,
+        "targets": 58,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -38045,11 +38045,11 @@
         "passingInterceptions": 0
       },
       "oronde gadsden|TE": {
-        "games": 12,
+        "games": 13,
         "tds": 2,
-        "receivingYards": 202,
-        "receptions": 22,
-        "targets": 34,
+        "receivingYards": 209,
+        "receptions": 23,
+        "targets": 37,
         "rushingYards": 2,
         "rushingAttempts": 1,
         "passingYards": 0,
@@ -38708,13 +38708,13 @@
         "passingInterceptions": 0
       },
       "omarion hampton|RB": {
-        "games": 13,
+        "games": 14,
         "tds": 6,
-        "receivingYards": 93,
-        "receptions": 16,
-        "targets": 19,
-        "rushingYards": 764,
-        "rushingAttempts": 192,
+        "receivingYards": 115,
+        "receptions": 20,
+        "targets": 24,
+        "rushingYards": 808,
+        "rushingAttempts": 204,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -39709,13 +39709,13 @@
         "passingInterceptions": 0
       },
       "kaelon black|RB": {
-        "games": 13,
-        "tds": 3,
+        "games": 14,
+        "tds": 4,
         "receivingYards": 36,
         "receptions": 8,
-        "targets": 11,
-        "rushingYards": 449,
-        "rushingAttempts": 100,
+        "targets": 12,
+        "rushingYards": 480,
+        "rushingAttempts": 109,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -40788,11 +40788,11 @@
         "passingInterceptions": 0
       },
       "kyle juszczyk|RB": {
-        "games": 9,
-        "tds": 3,
-        "receivingYards": 100,
-        "receptions": 12,
-        "targets": 17,
+        "games": 10,
+        "tds": 4,
+        "receivingYards": 106,
+        "receptions": 14,
+        "targets": 19,
         "rushingYards": 4,
         "rushingAttempts": 2,
         "passingYards": 0,
@@ -41399,13 +41399,13 @@
         "passingInterceptions": 0
       },
       "mac jones|QB": {
-        "games": 4,
+        "games": 5,
         "tds": 0,
         "receivingYards": 0,
         "receptions": 0,
         "targets": 0,
-        "rushingYards": 12,
-        "rushingAttempts": 14,
+        "rushingYards": 10,
+        "rushingAttempts": 16,
         "passingYards": 230,
         "passingAttempts": 36,
         "passingTouchdowns": 2,
@@ -42478,13 +42478,13 @@
         "passingInterceptions": 0
       },
       "jordan james|RB": {
-        "games": 4,
+        "games": 5,
         "tds": 0,
         "receivingYards": 11,
         "receptions": 1,
         "targets": 1,
-        "rushingYards": 39,
-        "rushingAttempts": 10,
+        "rushingYards": 59,
+        "rushingAttempts": 15,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -44324,13 +44324,13 @@
         "passingInterceptions": 0
       },
       "jordan watkins|WR": {
-        "games": 7,
+        "games": 8,
         "tds": 1,
         "receivingYards": 322,
         "receptions": 16,
-        "targets": 20,
-        "rushingYards": 9,
-        "rushingAttempts": 1,
+        "targets": 21,
+        "rushingYards": 23,
+        "rushingAttempts": 2,
         "passingYards": 0,
         "passingAttempts": 0,
         "passingTouchdowns": 0,
@@ -47496,11 +47496,11 @@
         "passingInterceptions": 0
       },
       "keandre lambertsmith|WR": {
-        "games": 4,
+        "games": 5,
         "tds": 0,
-        "receivingYards": 106,
-        "receptions": 7,
-        "targets": 17,
+        "receivingYards": 126,
+        "receptions": 8,
+        "targets": 19,
         "rushingYards": 0,
         "rushingAttempts": 0,
         "passingYards": 0,
@@ -51149,6 +51149,32 @@
         "passingInterceptions": 0
       },
       "jayden loving|DT": {
+        "games": 0,
+        "tds": 0,
+        "receivingYards": 0,
+        "receptions": 0,
+        "targets": 0,
+        "rushingYards": 0,
+        "rushingAttempts": 0,
+        "passingYards": 0,
+        "passingAttempts": 0,
+        "passingTouchdowns": 0,
+        "passingInterceptions": 0
+      },
+      "jalen stroman|SAF": {
+        "games": 0,
+        "tds": 0,
+        "receivingYards": 0,
+        "receptions": 0,
+        "targets": 0,
+        "rushingYards": 0,
+        "rushingAttempts": 0,
+        "passingYards": 0,
+        "passingAttempts": 0,
+        "passingTouchdowns": 0,
+        "passingInterceptions": 0
+      },
+      "lander barton|LB": {
         "games": 0,
         "tds": 0,
         "receivingYards": 0,
