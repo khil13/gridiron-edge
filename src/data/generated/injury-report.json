@@ -1,9 +1,76 @@
 {
-  "generatedAt": "2026-12-17T18:35:47.661Z",
+  "generatedAt": "2026-12-18T18:18:42.222Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 15,
   "teams": {
+    "BUF": [
+      {
+        "name": "Greg Rousseau",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Keleki Latu",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Thumb",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "CHI": [
+      {
+        "name": "Cam Lewis",
+        "position": "S",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Coby Bryant",
+        "position": "S",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Clark Phillips III",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Austin Booker",
+        "position": "DE",
+        "status": "Questionable",
+        "injury": "Oblique",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Colston Loveland",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Ozzy Trapilo",
+        "position": "T",
+        "status": "Out",
+        "injury": "Foot",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Hayden Large",
+        "position": "TE",
+        "status": "Questionable",
+        "injury": "Abdomen",
+        "practiceStatus": "Full Participation in Practice"
+      }
+    ],
     "LAC": [
       {
         "name": "Derwin James",
@@ -39,6 +106,94 @@
         "status": "Questionable",
         "injury": "Shoulder",
         "practiceStatus": "Full Participation in Practice"
+      }
+    ],
+    "PHI": [
+      {
+        "name": "Jonathan Jones",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Dallas Goedert",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Riq Woolen",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Quadricep",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Kelee Ringo",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Darius Cooper",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Mac McWilliams",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Drew Kendall",
+        "position": "C",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
+    "SEA": [
+      {
+        "name": "DeMarcus Lawrence",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Jarran Reed",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Toe",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Ty Okada",
+        "position": "S",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Zach Charbonnet",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Nehemiah Pritchett",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
       }
     ],
     "SF": [
@@ -95,11 +250,13 @@
     "HOU",
     "IND",
     "JAC",
+    "KC",
     "LA",
     "LAC",
     "LV",
     "MIA",
     "MIN",
+    "NE",
     "NO",
     "NYG",
     "NYJ",
