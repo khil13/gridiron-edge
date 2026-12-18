@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:57:42.783Z",
+  "generatedAt": "2026-12-18T17:43:51.393Z",
   "source": "https://github.com/nflverse/nflverse-data (pbp release, regular season)",
   "definitions": {
     "explosivePlayRateOff": "share of offensive plays gaining >=10 yards on a run or >=20 on a pass",
@@ -461,18 +461,18 @@
     },
     "2026": {
       "LAC": {
-        "games": 13,
-        "epaPerPlayOff": -0.113,
-        "epaPerPlayDef": 0.046,
-        "successRateOff": 0.391,
-        "successRateDef": 0.443,
-        "explosivePlayRateOff": 0.09,
-        "thirdDownRateOff": 0.395,
+        "games": 14,
+        "epaPerPlayOff": -0.118,
+        "epaPerPlayDef": 0.052,
+        "successRateOff": 0.393,
+        "successRateDef": 0.444,
+        "explosivePlayRateOff": 0.087,
+        "thirdDownRateOff": 0.374,
         "thirdDownRateDef": 0.429,
-        "redZoneTdRateOff": 0.5,
-        "redZoneTripsAllowedPerGame": 4.2,
+        "redZoneTdRateOff": 0.526,
+        "redZoneTripsAllowedPerGame": 4.3,
         "turnoverRate": 0.031,
-        "playsPerGame": 60.1
+        "playsPerGame": 60.5
       },
       "ARI": {
         "games": 13,
@@ -839,18 +839,18 @@
         "playsPerGame": 64.9
       },
       "SF": {
-        "games": 13,
-        "epaPerPlayOff": 0.194,
-        "epaPerPlayDef": -0.029,
-        "successRateOff": 0.527,
-        "successRateDef": 0.434,
-        "explosivePlayRateOff": 0.126,
-        "thirdDownRateOff": 0.524,
-        "thirdDownRateDef": 0.422,
-        "redZoneTdRateOff": 0.787,
-        "redZoneTripsAllowedPerGame": 3.1,
-        "turnoverRate": 0.013,
-        "playsPerGame": 58.8
+        "games": 14,
+        "epaPerPlayOff": 0.187,
+        "epaPerPlayDef": -0.04,
+        "successRateOff": 0.522,
+        "successRateDef": 0.433,
+        "explosivePlayRateOff": 0.125,
+        "thirdDownRateOff": 0.516,
+        "thirdDownRateDef": 0.397,
+        "redZoneTdRateOff": 0.769,
+        "redZoneTripsAllowedPerGame": 3,
+        "turnoverRate": 0.014,
+        "playsPerGame": 59.4
       },
       "CIN": {
         "games": 13,
