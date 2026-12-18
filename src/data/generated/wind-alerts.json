@@ -24,31 +24,9 @@
    "home": "KC",
    "away": "NE",
    "kickoff": "2026-12-22T01:15:00.000Z",
-   "forecastMph": 23.7,
-   "forecastAt": "2026-12-17T18:38:23.812Z",
+   "forecastMph": 20.8,
+   "forecastAt": "2026-12-18T18:23:24.305Z",
    "totalAtAlert": 37.5
-  },
-  "2026|2026-12-24|HOU@PHI": {
-   "season": 2026,
-   "week": 16,
-   "date": "2026-12-24",
-   "home": "PHI",
-   "away": "HOU",
-   "kickoff": "2026-12-25T01:15:00.000Z",
-   "forecastMph": 21.5,
-   "forecastAt": "2026-12-17T18:38:23.812Z",
-   "totalAtAlert": 41.5
-  },
-  "2026|2026-12-25|GB@CHI": {
-   "season": 2026,
-   "week": 16,
-   "date": "2026-12-25",
-   "home": "CHI",
-   "away": "GB",
-   "kickoff": "2026-12-25T18:00:00.000Z",
-   "forecastMph": 17.9,
-   "forecastAt": "2026-12-17T18:38:23.812Z",
-   "totalAtAlert": 49.5
   }
  },
  "summary": {
@@ -63,8 +41,8 @@
    "over": 1,
    "push": 0
   },
-  "pending": 3
+  "pending": 1
  },
- "generatedAt": "2026-12-17T18:38:23.812Z",
+ "generatedAt": "2026-12-18T18:23:24.305Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
