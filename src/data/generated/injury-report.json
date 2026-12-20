@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:48:07.332Z",
+  "generatedAt": "2026-12-20T17:54:02.184Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 15,
@@ -494,24 +494,10 @@
         "practiceStatus": "Did Not Participate In Practice"
       },
       {
-        "name": "Micheal Clemons",
-        "position": "DE",
-        "status": "Questionable",
-        "injury": "Toe",
-        "practiceStatus": "Full Participation in Practice"
-      },
-      {
         "name": "Will Mallory",
         "position": "TE",
         "status": "Out",
         "injury": "Hamstring",
-        "practiceStatus": "Did Not Participate In Practice"
-      },
-      {
-        "name": "Justin Walley",
-        "position": "CB",
-        "status": "Questionable",
-        "injury": "Hip",
         "practiceStatus": "Did Not Participate In Practice"
       },
       {
@@ -542,6 +528,43 @@
         "position": "LB",
         "status": "Out",
         "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "KC": [
+      {
+        "name": "L'Jarius Sneed",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Jaylon Moore",
+        "position": "T",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Jeffrey Bassa",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Omarr Norman-Lott",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Bryson Eason",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Illness",
         "practiceStatus": "Did Not Participate In Practice"
       }
     ],
@@ -679,6 +702,43 @@
         "status": "Questionable",
         "injury": "Chest",
         "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
+    "NE": [
+      {
+        "name": "Tommy DeVito",
+        "position": "QB",
+        "status": "Questionable",
+        "injury": "Chest",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "DeMario Douglas",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Drake Maye",
+        "position": "QB",
+        "status": "Out",
+        "injury": "Fibula",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "TreVeyon Henderson",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Illness",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Caleb Lomu",
+        "position": "T",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
       }
     ],
     "NO": [
@@ -1076,6 +1136,10 @@
     "JAC": {
       "name": "Trevor Lawrence",
       "injury": "Concussion"
+    },
+    "NE": {
+      "name": "Drake Maye",
+      "injury": "Fibula"
     },
     "NO": {
       "name": "Tyler Shough",
