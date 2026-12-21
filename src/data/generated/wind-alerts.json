@@ -24,8 +24,8 @@
    "home": "KC",
    "away": "NE",
    "kickoff": "2026-12-22T01:15:00.000Z",
-   "forecastMph": 20.9,
-   "forecastAt": "2026-12-20T17:56:48.185Z",
+   "forecastMph": 21.7,
+   "forecastAt": "2026-12-21T21:50:54.950Z",
    "totalAtAlert": 36.5
   }
  },
@@ -43,6 +43,6 @@
   },
   "pending": 1
  },
- "generatedAt": "2026-12-20T17:56:48.185Z",
+ "generatedAt": "2026-12-21T21:50:54.950Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
