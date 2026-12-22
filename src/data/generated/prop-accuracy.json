@@ -1,322 +1,322 @@
 {
-  "generatedAt": "2026-12-18T17:07:13.065Z",
+  "generatedAt": "2026-12-22T18:31:19.311Z",
   "source": "https://github.com/nflverse/nflverse-data (stats_player release) and nflverse/nfldata games.csv",
   "season": 2026,
   "fromWeek": 2,
   "throughWeek": 15,
   "method": "Walk-forward: each week projected from only the weeks before it, through the app's own projection functions, for each team's lead QB, RB, WR and TE. Lead players are identified by prior-weeks opportunity (historical depth charts are not published); game context uses each game's real pre-kickoff market total and spread.",
-  "marketContextGames": 209,
-  "playerWeeks": 1537,
+  "marketContextGames": 224,
+  "playerWeeks": 1657,
   "markets": {
     "passingYards": {
       "label": "Passing yards",
-      "n": 381,
-      "mae": 62.4,
-      "bias": 2.6,
+      "n": 411,
+      "mae": 62.6,
+      "bias": 2.9,
       "range": {
-        "below": 0.22,
-        "inside": 0.514,
-        "above": 0.265
+        "below": 0.226,
+        "inside": 0.506,
+        "above": 0.268
       },
       "calibration": {
-        "gap": 0.0379,
+        "gap": 0.0344,
         "buckets": [
           {
             "predicted": 0.088,
-            "actual": 0.036,
-            "n": 278
+            "actual": 0.041,
+            "n": 294
           },
           {
             "predicted": 0.112,
-            "actual": 0.184,
-            "n": 103
+            "actual": 0.179,
+            "n": 117
           },
           {
             "predicted": 0.26,
-            "actual": 0.278,
-            "n": 381
+            "actual": 0.28,
+            "n": 411
           },
           {
             "predicted": 0.449,
-            "actual": 0.496,
-            "n": 381
+            "actual": 0.491,
+            "n": 411
           },
           {
             "predicted": 0.675,
-            "actual": 0.728,
-            "n": 345
+            "actual": 0.718,
+            "n": 373
           },
           {
-            "predicted": 0.716,
-            "actual": 0.667,
-            "n": 39
+            "predicted": 0.715,
+            "actual": 0.659,
+            "n": 41
           },
           {
-            "predicted": 0.875,
-            "actual": 0.881,
-            "n": 344
+            "predicted": 0.874,
+            "actual": 0.879,
+            "n": 371
           },
           {
             "predicted": 0.905,
-            "actual": 0.839,
-            "n": 31
+            "actual": 0.853,
+            "n": 34
           }
         ]
       }
     },
     "receivingYards": {
       "label": "Receiving yards",
-      "n": 1117,
+      "n": 1204,
       "mae": 22.9,
-      "bias": -0.1,
+      "bias": 0.1,
       "range": {
-        "below": 0.26,
-        "inside": 0.461,
+        "below": 0.261,
+        "inside": 0.46,
         "above": 0.279
       },
       "calibration": {
-        "gap": 0.0341,
+        "gap": 0.0342,
         "buckets": [
           {
             "predicted": 0.177,
-            "actual": 0.197,
-            "n": 559
+            "actual": 0.195,
+            "n": 599
           },
           {
             "predicted": 0.254,
-            "actual": 0.309,
-            "n": 1224
+            "actual": 0.306,
+            "n": 1322
           },
           {
             "predicted": 0.343,
-            "actual": 0.389,
-            "n": 1252
+            "actual": 0.39,
+            "n": 1350
           },
           {
             "predicted": 0.439,
-            "actual": 0.46,
-            "n": 997
+            "actual": 0.462,
+            "n": 1078
           },
           {
-            "predicted": 0.546,
-            "actual": 0.573,
-            "n": 796
+            "predicted": 0.547,
+            "actual": 0.568,
+            "n": 859
           },
           {
             "predicted": 0.649,
-            "actual": 0.647,
-            "n": 493
+            "actual": 0.643,
+            "n": 526
           },
           {
             "predicted": 0.739,
-            "actual": 0.694,
-            "n": 248
+            "actual": 0.684,
+            "n": 269
           }
         ]
       }
     },
     "receptions": {
       "label": "Receptions",
-      "n": 767,
+      "n": 826,
       "mae": 1.9,
       "bias": 0.1,
       "range": {
-        "below": 0.181,
-        "inside": 0.635,
+        "below": 0.184,
+        "inside": 0.632,
         "above": 0.184
       },
       "calibration": {
-        "gap": 0.016,
+        "gap": 0.0168,
         "buckets": [
           {
             "predicted": 0.16,
-            "actual": 0.137,
-            "n": 549
+            "actual": 0.134,
+            "n": 584
           },
           {
             "predicted": 0.257,
-            "actual": 0.265,
-            "n": 505
+            "actual": 0.276,
+            "n": 551
           },
           {
             "predicted": 0.353,
-            "actual": 0.342,
-            "n": 609
+            "actual": 0.343,
+            "n": 653
           },
           {
             "predicted": 0.449,
             "actual": 0.469,
-            "n": 571
+            "n": 622
           },
           {
             "predicted": 0.545,
-            "actual": 0.525,
-            "n": 512
+            "actual": 0.529,
+            "n": 544
           },
           {
             "predicted": 0.65,
-            "actual": 0.625,
-            "n": 534
+            "actual": 0.628,
+            "n": 583
           },
           {
             "predicted": 0.751,
-            "actual": 0.752,
-            "n": 456
+            "actual": 0.751,
+            "n": 486
           },
           {
             "predicted": 0.817,
-            "actual": 0.838,
-            "n": 99
+            "actual": 0.841,
+            "n": 107
           }
         ]
       }
     },
     "rushingYards": {
       "label": "Rushing yards",
-      "n": 691,
+      "n": 743,
       "mae": 21.3,
-      "bias": 0.3,
+      "bias": 0.1,
       "range": {
-        "below": 0.216,
-        "inside": 0.518,
-        "above": 0.266
+        "below": 0.213,
+        "inside": 0.515,
+        "above": 0.272
       },
       "calibration": {
-        "gap": 0.0323,
+        "gap": 0.0357,
         "buckets": [
           {
             "predicted": 0.173,
-            "actual": 0.169,
-            "n": 367
+            "actual": 0.168,
+            "n": 394
           },
           {
             "predicted": 0.259,
-            "actual": 0.293,
-            "n": 876
+            "actual": 0.301,
+            "n": 943
           },
           {
             "predicted": 0.34,
-            "actual": 0.401,
-            "n": 698
+            "actual": 0.405,
+            "n": 749
           },
           {
             "predicted": 0.429,
-            "actual": 0.456,
-            "n": 655
+            "actual": 0.46,
+            "n": 706
           },
           {
             "predicted": 0.552,
-            "actual": 0.57,
-            "n": 442
+            "actual": 0.577,
+            "n": 475
           },
           {
-            "predicted": 0.66,
-            "actual": 0.648,
-            "n": 176
+            "predicted": 0.659,
+            "actual": 0.66,
+            "n": 188
           },
           {
             "predicted": 0.735,
-            "actual": 0.768,
-            "n": 233
+            "actual": 0.762,
+            "n": 252
           }
         ]
       }
     }
   },
   "interceptions": {
-    "n": 383,
+    "n": 413,
     "mae": 0.67,
-    "brier": 0.2496,
+    "brier": 0.25,
     "calibration": {
-      "gap": 0.0207,
+      "gap": 0.0231,
       "buckets": [
         {
-          "predicted": 0.473,
-          "actual": 0.494,
-          "n": 172
+          "predicted": 0.472,
+          "actual": 0.505,
+          "n": 186
         },
         {
-          "predicted": 0.532,
-          "actual": 0.548,
-          "n": 197
+          "predicted": 0.531,
+          "actual": 0.543,
+          "n": 210
         }
       ]
     }
   },
   "touchdowns": {
-    "n": 1544,
-    "brier": 0.1877,
+    "n": 1664,
+    "brier": 0.1894,
     "calibration": {
-      "gap": 0.016,
+      "gap": 0.0187,
       "buckets": [
         {
           "predicted": 0.086,
-          "actual": 0.135,
-          "n": 89
+          "actual": 0.129,
+          "n": 101
         },
         {
           "predicted": 0.148,
-          "actual": 0.152,
-          "n": 414
+          "actual": 0.16,
+          "n": 444
         },
         {
           "predicted": 0.248,
-          "actual": 0.254,
-          "n": 393
+          "actual": 0.261,
+          "n": 422
         },
         {
-          "predicted": 0.349,
-          "actual": 0.349,
-          "n": 367
+          "predicted": 0.348,
+          "actual": 0.351,
+          "n": 396
         },
         {
           "predicted": 0.443,
-          "actual": 0.466,
-          "n": 191
+          "actual": 0.455,
+          "n": 200
         },
         {
           "predicted": 0.542,
-          "actual": 0.679,
-          "n": 84
+          "actual": 0.674,
+          "n": 95
         }
       ]
     }
   },
   "touchdownsAll": {
-    "n": 4387,
-    "brier": 0.1312,
+    "n": 4727,
+    "brier": 0.1317,
     "calibration": {
-      "gap": 0.0093,
+      "gap": 0.008,
       "buckets": [
         {
           "predicted": 0.069,
-          "actual": 0.074,
-          "n": 1447
+          "actual": 0.073,
+          "n": 1554
         },
         {
           "predicted": 0.143,
-          "actual": 0.138,
-          "n": 1482
+          "actual": 0.139,
+          "n": 1602
         },
         {
           "predicted": 0.241,
-          "actual": 0.235,
-          "n": 748
+          "actual": 0.242,
+          "n": 805
         },
         {
-          "predicted": 0.348,
-          "actual": 0.358,
-          "n": 424
+          "predicted": 0.347,
+          "actual": 0.362,
+          "n": 458
         },
         {
-          "predicted": 0.444,
-          "actual": 0.464,
-          "n": 196
+          "predicted": 0.443,
+          "actual": 0.459,
+          "n": 207
         },
         {
           "predicted": 0.542,
-          "actual": 0.679,
-          "n": 84
+          "actual": 0.674,
+          "n": 95
         }
       ]
     }
