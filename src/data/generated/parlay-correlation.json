@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-21T21:50:54.533Z",
+ "generatedAt": "2026-12-22T20:01:19.811Z",
  "source": "Closing spreads and totals with final scores, every game since 1999 (game-history.json, from nflverse/nfldata games.csv)",
  "from": 1999,
- "through": "2026-12-20",
- "games": 7468,
+ "through": "2026-12-21",
+ "games": 7469,
  "buckets": [
   {
    "lo": 0.5,
@@ -52,23 +52,23 @@
   {
    "lo": 7.5,
    "hi": 99,
-   "n": 1754,
+   "n": 1755,
    "ats": {
     "fav|over": 421,
     "fav|under": 392,
-    "dog|over": 436,
+    "dog|over": 437,
     "dog|under": 457
    },
    "su": {
     "fav|over": 702,
     "fav|under": 693,
-    "dog|over": 165,
+    "dog|over": 166,
     "dog|under": 168
    },
    "suAts": {
     "favWin|favCover": 826,
     "favWin|dogCover": 562,
-    "dogWin|dogCover": 338
+    "dogWin|dogCover": 339
    }
   }
  ]
