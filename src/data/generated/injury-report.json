@@ -1,22 +1,148 @@
 {
-  "generatedAt": "2026-12-23T19:40:41.188Z",
+  "generatedAt": "2026-12-24T19:38:45.901Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 16,
-  "teams": {},
+  "teams": {
+    "HOU": [
+      {
+        "name": "Tommy Togiai",
+        "position": "DT",
+        "status": "Out",
+        "injury": "Hip",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Ed Ingram",
+        "position": "G",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Henry To'oTo'o",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Hand",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Tank Dell",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Abdomen",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Marlin Klein",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "PHI": [
+      {
+        "name": "Jonathan Jones",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Saquon Barkley",
+        "position": "RB",
+        "status": "Out",
+        "injury": "Neck",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Riq Woolen",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Quadricep",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Jalen Carter",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Neck",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Byron Young",
+        "position": "DT",
+        "status": "Out",
+        "injury": "Pectoral",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Kelee Ringo",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Hamstring",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Joe Milton III",
+        "position": "QB",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Will Shipley",
+        "position": "RB",
+        "status": "Out",
+        "injury": "Abdomen",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Darius Cooper",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ]
+  },
   "teamsReported": [
+    "ARI",
+    "ATL",
+    "BAL",
     "BUF",
+    "CAR",
     "CHI",
     "CIN",
+    "CLE",
+    "DAL",
     "DEN",
     "GB",
     "HOU",
     "IND",
+    "JAC",
+    "KC",
     "LA",
+    "LAC",
+    "LV",
+    "MIA",
     "MIN",
+    "NE",
+    "NO",
+    "NYJ",
     "PHI",
+    "PIT",
     "SEA",
+    "SF",
+    "TB",
+    "TEN",
     "WAS"
   ],
-  "starterQbOut": {}
+  "starterQbOut": {
+    "PHI": {
+      "name": "Joe Milton III",
+      "injury": "Ankle"
+    }
+  }
 }
