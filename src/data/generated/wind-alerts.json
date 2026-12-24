@@ -32,6 +32,17 @@
    "result": "over",
    "resultAtAlert": "over",
    "gameTimeWind": null
+  },
+  "2026|2026-12-25|GB@CHI": {
+   "season": 2026,
+   "week": 16,
+   "date": "2026-12-25",
+   "home": "CHI",
+   "away": "GB",
+   "kickoff": "2026-12-25T18:00:00.000Z",
+   "forecastMph": 15.6,
+   "forecastAt": "2026-12-24T19:40:27.645Z",
+   "totalAtAlert": 48.5
   }
  },
  "summary": {
@@ -46,8 +57,8 @@
    "over": 2,
    "push": 0
   },
-  "pending": 0
+  "pending": 1
  },
- "generatedAt": "2026-12-23T19:42:24.940Z",
+ "generatedAt": "2026-12-24T19:40:27.645Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
