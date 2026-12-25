@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:21:01.591Z",
+  "generatedAt": "2026-12-25T18:44:01.703Z",
   "source": "https://github.com/nflverse/nflverse-data (pbp release, regular season)",
   "definitions": {
     "explosivePlayRateOff": "share of offensive plays gaining >=10 yards on a run or >=20 on a pass",
@@ -545,18 +545,18 @@
         "playsPerGame": 59.1
       },
       "HOU": {
-        "games": 14,
-        "epaPerPlayOff": 0.016,
-        "epaPerPlayDef": -0.008,
-        "successRateOff": 0.415,
-        "successRateDef": 0.41,
-        "explosivePlayRateOff": 0.091,
-        "thirdDownRateOff": 0.407,
-        "thirdDownRateDef": 0.394,
-        "redZoneTdRateOff": 0.543,
+        "games": 15,
+        "epaPerPlayOff": 0.01,
+        "epaPerPlayDef": -0.023,
+        "successRateOff": 0.412,
+        "successRateDef": 0.404,
+        "explosivePlayRateOff": 0.09,
+        "thirdDownRateOff": 0.403,
+        "thirdDownRateDef": 0.376,
+        "redZoneTdRateOff": 0.542,
         "redZoneTripsAllowedPerGame": 3.1,
         "turnoverRate": 0.012,
-        "playsPerGame": 63.3
+        "playsPerGame": 63.4
       },
       "BUF": {
         "games": 14,
@@ -881,17 +881,17 @@
         "playsPerGame": 63.5
       },
       "PHI": {
-        "games": 14,
-        "epaPerPlayOff": -0.085,
-        "epaPerPlayDef": 0.081,
-        "successRateOff": 0.378,
-        "successRateDef": 0.453,
-        "explosivePlayRateOff": 0.074,
-        "thirdDownRateOff": 0.348,
-        "thirdDownRateDef": 0.419,
-        "redZoneTdRateOff": 0.636,
-        "redZoneTripsAllowedPerGame": 3.8,
-        "turnoverRate": 0.019,
+        "games": 15,
+        "epaPerPlayOff": -0.096,
+        "epaPerPlayDef": 0.072,
+        "successRateOff": 0.374,
+        "successRateDef": 0.447,
+        "explosivePlayRateOff": 0.073,
+        "thirdDownRateOff": 0.333,
+        "thirdDownRateDef": 0.414,
+        "redZoneTdRateOff": 0.611,
+        "redZoneTripsAllowedPerGame": 3.7,
+        "turnoverRate": 0.017,
         "playsPerGame": 57.3
       },
       "WAS": {
