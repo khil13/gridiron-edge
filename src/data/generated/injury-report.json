@@ -1,9 +1,208 @@
 {
-  "generatedAt": "2026-12-24T19:38:45.901Z",
+  "generatedAt": "2026-12-25T19:25:38.110Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 16,
   "teams": {
+    "BUF": [
+      {
+        "name": "Greg Gaines",
+        "position": "DT",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Greg Rousseau",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Landon Jackson",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Keleki Latu",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Thumb",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Zane Durant",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Neck",
+        "practiceStatus": "Full Participation in Practice"
+      }
+    ],
+    "CHI": [
+      {
+        "name": "Buddy Johnson",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Elijah Hicks",
+        "position": "S",
+        "status": "Out",
+        "injury": "Toe",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Kyler Gordon",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Coby Bryant",
+        "position": "S",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Zavier Scott",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Thumb",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Clark Phillips III",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Dillon Thieneman",
+        "position": "S",
+        "status": "Questionable",
+        "injury": "Concussion",
+        "practiceStatus": "Full Participation in Practice"
+      }
+    ],
+    "CIN": [
+      {
+        "name": "Jonathan Allen",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Not injury related - resting player",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Oren Burks",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Groin",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Kyle Dugger",
+        "position": "S",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Chase Brown",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Swayze Bozeman",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Neck",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Cedric Johnson",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Colbie Young",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Ribs",
+        "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
+    "DEN": [
+      {
+        "name": "Alex Singleton",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Mike McGlinchey",
+        "position": "T",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Malcolm Roach",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Illness",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Jonathon Cooper",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "GB": [
+      {
+        "name": "Kamal Hadden",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Collin Oliver",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Calf",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Warren Brinson",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Groin",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Brandon Cisse",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
     "HOU": [
       {
         "name": "Tommy Togiai",
@@ -39,6 +238,68 @@
         "status": "Out",
         "injury": "Concussion",
         "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "IND": [
+      {
+        "name": "Akeem Davis-Gaither",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Justin Walley",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "LA": [
+      {
+        "name": "Davante Adams",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Myles Garrett",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Omar Speights",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "MIN": [
+      {
+        "name": "Kyle Van Noy",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Josh Oliver",
+        "position": "TE",
+        "status": "Out",
+        "injury": "Biceps",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "James Pierre",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Concussion",
+        "practiceStatus": "Full Participation in Practice"
       }
     ],
     "PHI": [
@@ -105,6 +366,66 @@
         "injury": "Knee",
         "practiceStatus": "Did Not Participate In Practice"
       }
+    ],
+    "SEA": [
+      {
+        "name": "Josh Jobe",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Irvin Charles",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Ribs",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Zach Charbonnet",
+        "position": "RB",
+        "status": "Out",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Julian Neal",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Full Participation in Practice"
+      }
+    ],
+    "WAS": [
+      {
+        "name": "Frankie Luvu",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Charles Omenihu",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Calf",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Treylon Burks",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Quadricep",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Quan Martin",
+        "position": "S",
+        "status": "Out",
+        "injury": "Groin",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
     ]
   },
   "teamsReported": [
@@ -118,6 +439,7 @@
     "CLE",
     "DAL",
     "DEN",
+    "DET",
     "GB",
     "HOU",
     "IND",
@@ -130,6 +452,7 @@
     "MIN",
     "NE",
     "NO",
+    "NYG",
     "NYJ",
     "PHI",
     "PIT",
