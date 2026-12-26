@@ -42,23 +42,28 @@
    "kickoff": "2026-12-25T18:00:00.000Z",
    "forecastMph": 15.6,
    "forecastAt": "2026-12-24T19:40:27.645Z",
-   "totalAtAlert": 48.5
+   "totalAtAlert": 48.5,
+   "points": 40,
+   "closingTotal": 47.5,
+   "result": "under",
+   "resultAtAlert": "under",
+   "gameTimeWind": null
   }
  },
  "summary": {
-  "graded": 2,
+  "graded": 3,
   "vsClosing": {
-   "under": 0,
+   "under": 1,
    "over": 2,
    "push": 0
   },
   "vsTotalAtAlert": {
-   "under": 0,
+   "under": 1,
    "over": 2,
    "push": 0
   },
-  "pending": 1
+  "pending": 0
  },
- "generatedAt": "2026-12-25T19:27:40.987Z",
+ "generatedAt": "2026-12-26T18:22:33.401Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
