@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:17:19.837Z",
+  "generatedAt": "2026-12-27T18:33:55.742Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 16,
@@ -78,6 +78,13 @@
         "status": "Questionable",
         "injury": "Concussion",
         "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Jaylinn Hawkins",
+        "position": "S",
+        "status": "Out",
+        "injury": "Back",
+        "practiceStatus": "Full Participation in Practice"
       },
       {
         "name": "Kyle Hamilton",
@@ -307,13 +314,6 @@
         "practiceStatus": "Limited Participation in Practice"
       },
       {
-        "name": "Quincy Williams",
-        "position": "LB",
-        "status": "Questionable",
-        "injury": "Concussion",
-        "practiceStatus": "Limited Participation in Practice"
-      },
-      {
         "name": "Tyson Campbell",
         "position": "CB",
         "status": "Out",
@@ -378,6 +378,64 @@
         "position": "LB",
         "status": "Out",
         "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "DET": [
+      {
+        "name": "Amon-Ra St. Brown",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Ribs",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Isiah Pacheco",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Devin Cochran",
+        "position": "T",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Trevor Nowaske",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Illness",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Tyler Lacy",
+        "position": "DE",
+        "status": "Questionable",
+        "injury": "Shoulder",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Giovanni Manu",
+        "position": "T",
+        "status": "Out",
+        "injury": "Achilles",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Thomas Harper",
+        "position": "S",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Blake Miller",
+        "position": "T",
+        "status": "Out",
+        "injury": "Knee",
         "practiceStatus": "Did Not Participate In Practice"
       }
     ],
@@ -683,6 +741,13 @@
         "practiceStatus": "Limited Participation in Practice"
       },
       {
+        "name": "Christian Gonzalez",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Illness",
+        "practiceStatus": null
+      },
+      {
         "name": "Drake Maye",
         "position": "QB",
         "status": "Out",
@@ -713,6 +778,13 @@
         "practiceStatus": "Did Not Participate In Practice"
       },
       {
+        "name": "Vernon Broughton",
+        "position": "DT",
+        "status": "Questionable",
+        "injury": "Illness",
+        "practiceStatus": null
+      },
+      {
         "name": "Tyler Shough",
         "position": "QB",
         "status": "Out",
@@ -727,11 +799,41 @@
         "practiceStatus": "Did Not Participate In Practice"
       }
     ],
+    "NYG": [
+      {
+        "name": "Jon Runyan",
+        "position": "G",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Darnell Mooney",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Paulson Adebo",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Deonte Banks",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
     "NYJ": [
       {
         "name": "Dylan Parham",
         "position": "G",
-        "status": "Questionable",
+        "status": "Doubtful",
         "injury": "Knee",
         "practiceStatus": "Limited Participation in Practice"
       },
@@ -831,13 +933,6 @@
     ],
     "PIT": [
       {
-        "name": "Chris Boswell",
-        "position": "K",
-        "status": "Questionable",
-        "injury": "Back",
-        "practiceStatus": "Full Participation in Practice"
-      },
-      {
         "name": "Mason Rudolph",
         "position": "QB",
         "status": "Out",
@@ -854,16 +949,9 @@
       {
         "name": "Pat Freiermuth",
         "position": "TE",
-        "status": "Questionable",
+        "status": "Out",
         "injury": "Knee",
         "practiceStatus": "Did Not Participate In Practice"
-      },
-      {
-        "name": "Nick Herbig",
-        "position": "LB",
-        "status": "Questionable",
-        "injury": "Ribs",
-        "practiceStatus": "Full Participation in Practice"
       },
       {
         "name": "Mason McCormick",
