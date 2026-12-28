@@ -48,17 +48,6 @@
    "result": "under",
    "resultAtAlert": "under",
    "gameTimeWind": null
-  },
-  "2026|2027-01-03|BUF@MIA": {
-   "season": 2026,
-   "week": 17,
-   "date": "2027-01-03",
-   "home": "MIA",
-   "away": "BUF",
-   "kickoff": "2027-01-03T18:00:00.000Z",
-   "forecastMph": 15.2,
-   "forecastAt": "2026-12-27T18:35:49.261Z",
-   "totalAtAlert": null
   }
  },
  "summary": {
@@ -73,8 +62,8 @@
    "over": 2,
    "push": 0
   },
-  "pending": 1
+  "pending": 0
  },
- "generatedAt": "2026-12-27T18:35:49.261Z",
+ "generatedAt": "2026-12-28T23:30:49.983Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
