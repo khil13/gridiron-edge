@@ -48,6 +48,17 @@
    "result": "under",
    "resultAtAlert": "under",
    "gameTimeWind": null
+  },
+  "2026|2027-01-04|HOU@GB": {
+   "season": 2026,
+   "week": 17,
+   "date": "2027-01-04",
+   "home": "GB",
+   "away": "HOU",
+   "kickoff": "2027-01-05T01:15:00.000Z",
+   "forecastMph": 15.7,
+   "forecastAt": "2026-12-29T20:57:39.485Z",
+   "totalAtAlert": 41.5
   }
  },
  "summary": {
@@ -62,8 +73,8 @@
    "over": 2,
    "push": 0
   },
-  "pending": 0
+  "pending": 1
  },
- "generatedAt": "2026-12-28T23:30:49.983Z",
+ "generatedAt": "2026-12-29T20:57:39.485Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
