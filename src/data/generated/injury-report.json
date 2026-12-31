@@ -1,15 +1,107 @@
 {
-  "generatedAt": "2026-12-30T20:23:59.328Z",
+  "generatedAt": "2026-12-31T20:39:28.867Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 17,
-  "teams": {},
+  "teams": {
+    "BAL": [
+      {
+        "name": "Ronnie Stanley",
+        "position": "T",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Marlon Humphrey",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Stinger",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Chidobe Awuzie",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Neck",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Kyle Hamilton",
+        "position": "S",
+        "status": "Out",
+        "injury": "Groin",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ],
+    "CIN": [
+      {
+        "name": "Dalton Risner",
+        "position": "G",
+        "status": "Out",
+        "injury": "Illness",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Daxton Hill",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Concussion",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Swayze Bozeman",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Neck",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Cedric Johnson",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Shemar Stewart",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
+    ]
+  },
   "teamsReported": [
+    "ARI",
+    "ATL",
     "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
     "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "IND",
     "JAC",
     "KC",
+    "LA",
     "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
     "WAS"
   ],
   "starterQbOut": {}
