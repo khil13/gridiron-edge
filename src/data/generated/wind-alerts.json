@@ -56,9 +56,9 @@
    "home": "GB",
    "away": "HOU",
    "kickoff": "2027-01-05T01:15:00.000Z",
-   "forecastMph": 18.6,
-   "forecastAt": "2026-12-31T20:41:45.389Z",
-   "totalAtAlert": 40.5
+   "forecastMph": 16.3,
+   "forecastAt": "2027-01-01T21:00:23.283Z",
+   "totalAtAlert": 41.5
   }
  },
  "summary": {
@@ -75,6 +75,6 @@
   },
   "pending": 1
  },
- "generatedAt": "2026-12-31T20:41:45.389Z",
+ "generatedAt": "2027-01-01T21:00:23.283Z",
  "source": "Open-Meteo kickoff forecasts (last run before kickoff); totals and scores from nflverse/nfldata games.csv"
 }
