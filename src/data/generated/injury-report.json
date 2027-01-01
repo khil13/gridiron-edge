@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T20:39:28.867Z",
+  "generatedAt": "2027-01-01T20:58:24.298Z",
   "source": "https://github.com/nflverse/nflverse-data (injuries release)",
   "season": 2026,
   "week": 17,
@@ -70,6 +70,182 @@
         "injury": "Knee",
         "practiceStatus": "Did Not Participate In Practice"
       }
+    ],
+    "JAC": [
+      {
+        "name": "Jessie Bates",
+        "position": "S",
+        "status": "Questionable",
+        "injury": "Concussion",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Ventrell Miller",
+        "position": "LB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Brian Thomas Jr.",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Wyatt Milum",
+        "position": "G",
+        "status": "Out",
+        "injury": "Ankle",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "LeQuint Allen Jr.",
+        "position": "RB",
+        "status": "Questionable",
+        "injury": "Shoulder",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Travis Hunter",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Thumb",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Zach Durfee",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Oblique",
+        "practiceStatus": "Full Participation in Practice"
+      }
+    ],
+    "KC": [
+      {
+        "name": "L'Jarius Sneed",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Felix Anudike-Uzomah",
+        "position": "DE",
+        "status": "Out",
+        "injury": "Elbow",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Xavier Worthy",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Omarr Norman-Lott",
+        "position": "DT",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Jadon Canady",
+        "position": "CB",
+        "status": "Out",
+        "injury": "Shoulder",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "R Mason Thomas",
+        "position": "DE",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
+    "LAC": [
+      {
+        "name": "Deane Leonard",
+        "position": "CB",
+        "status": "Questionable",
+        "injury": "Groin",
+        "practiceStatus": "Full Participation in Practice"
+      },
+      {
+        "name": "Daiyan Henley",
+        "position": "LB",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Tre Harris",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Back",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Isaiah World",
+        "position": "T",
+        "status": "Out",
+        "injury": "Knee",
+        "practiceStatus": "Limited Participation in Practice"
+      }
+    ],
+    "WAS": [
+      {
+        "name": "Stefon Diggs",
+        "position": "WR",
+        "status": "Questionable",
+        "injury": "Illness",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Lucas Patrick",
+        "position": "C",
+        "status": "Questionable",
+        "injury": "Elbow",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Charles Omenihu",
+        "position": "DE",
+        "status": "Questionable",
+        "injury": "Calf",
+        "practiceStatus": "Limited Participation in Practice"
+      },
+      {
+        "name": "Treylon Burks",
+        "position": "WR",
+        "status": "Out",
+        "injury": "Quadricep",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Percy Butler",
+        "position": "S",
+        "status": "Out",
+        "injury": "Hamstring",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Quan Martin",
+        "position": "S",
+        "status": "Out",
+        "injury": "Groin",
+        "practiceStatus": "Did Not Participate In Practice"
+      },
+      {
+        "name": "Brandon Coleman",
+        "position": "T",
+        "status": "Questionable",
+        "injury": "Knee",
+        "practiceStatus": "Did Not Participate In Practice"
+      }
     ]
   },
   "teamsReported": [
@@ -84,6 +260,8 @@
     "DAL",
     "DEN",
     "DET",
+    "GB",
+    "HOU",
     "IND",
     "JAC",
     "KC",
