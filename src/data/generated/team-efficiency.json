@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T19:58:52.540Z",
+  "generatedAt": "2027-01-01T19:53:27.055Z",
   "source": "https://github.com/nflverse/nflverse-data (pbp release, regular season)",
   "definitions": {
     "explosivePlayRateOff": "share of offensive plays gaining >=10 yards on a run or >=20 on a pass",
@@ -465,7 +465,7 @@
         "epaPerPlayOff": -0.107,
         "epaPerPlayDef": 0.04,
         "successRateOff": 0.393,
-        "successRateDef": 0.439,
+        "successRateDef": 0.438,
         "explosivePlayRateOff": 0.086,
         "thirdDownRateOff": 0.386,
         "thirdDownRateDef": 0.417,
@@ -531,18 +531,18 @@
         "playsPerGame": 62.3
       },
       "BAL": {
-        "games": 15,
-        "epaPerPlayOff": -0.024,
-        "epaPerPlayDef": 0.01,
-        "successRateOff": 0.44,
-        "successRateDef": 0.442,
-        "explosivePlayRateOff": 0.102,
+        "games": 16,
+        "epaPerPlayOff": -0.012,
+        "epaPerPlayDef": 0.022,
+        "successRateOff": 0.448,
+        "successRateDef": 0.445,
+        "explosivePlayRateOff": 0.109,
         "thirdDownRateOff": 0.346,
-        "thirdDownRateDef": 0.343,
-        "redZoneTdRateOff": 0.596,
+        "thirdDownRateDef": 0.361,
+        "redZoneTdRateOff": 0.6,
         "redZoneTripsAllowedPerGame": 3.8,
         "turnoverRate": 0.023,
-        "playsPerGame": 60.2
+        "playsPerGame": 60.4
       },
       "HOU": {
         "games": 15,
@@ -562,7 +562,7 @@
         "games": 15,
         "epaPerPlayOff": 0.127,
         "epaPerPlayDef": 0.02,
-        "successRateOff": 0.484,
+        "successRateOff": 0.483,
         "successRateDef": 0.456,
         "explosivePlayRateOff": 0.122,
         "thirdDownRateOff": 0.483,
@@ -853,18 +853,18 @@
         "playsPerGame": 58.9
       },
       "CIN": {
-        "games": 15,
-        "epaPerPlayOff": 0.1,
-        "epaPerPlayDef": 0.026,
-        "successRateOff": 0.492,
-        "successRateDef": 0.457,
-        "explosivePlayRateOff": 0.097,
-        "thirdDownRateOff": 0.48,
-        "thirdDownRateDef": 0.459,
-        "redZoneTdRateOff": 0.633,
+        "games": 16,
+        "epaPerPlayOff": 0.106,
+        "epaPerPlayDef": 0.035,
+        "successRateOff": 0.491,
+        "successRateDef": 0.464,
+        "explosivePlayRateOff": 0.096,
+        "thirdDownRateOff": 0.49,
+        "thirdDownRateDef": 0.453,
+        "redZoneTdRateOff": 0.656,
         "redZoneTripsAllowedPerGame": 3.5,
-        "turnoverRate": 0.014,
-        "playsPerGame": 60.4
+        "turnoverRate": 0.013,
+        "playsPerGame": 61.2
       },
       "TB": {
         "games": 15,
